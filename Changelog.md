@@ -1,3 +1,9 @@
+## 4.1
+- Outfit Studio: Bone weights for FO4 and SSE meshes are now normalized more accurately.
+- Outfit Studio: Added SSE optimization for NIF files. A dialog will ask you to convert them.
+- Outfit Studio: Fixed partition painting for SSE.
+- Outfit Studio: Stability and performance improvements.
+
 ## 4.0
 - General: Skyrim Special Edition support!
 - General: Support for NIF meshes and BSA archives of SSE.
