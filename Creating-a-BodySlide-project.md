@@ -66,7 +66,7 @@ To do that, select the shape that needs fixing, click the edit button next to th
 
 10. Save the project and you will immediately be able to select it, build it and apply your presets to it in the BodySlide part of the program.
 
-11. (optional but recommended) Set up **groups** for your new outfit, so that presets for the specific body group become available for selection. A second, separate group can be used to provide an easy way to choose your projects for a batch build.
+11. Set up **groups** for your new outfit, so that presets for the specific body group become available for selection. A second, separate group can be used to provide an easy way to choose your projects for a batch build.
 
     To add an outfit to one or more groups, use the group manager accessible at the top-right of the BodySlide frame. You can save multiple groups into one XML file inside of the SliderGroups folder.
 
