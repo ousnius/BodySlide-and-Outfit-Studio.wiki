@@ -1,3 +1,9 @@
+## 4.1.1
+- BodySlide: Ungrouped sets now show all presets instead of no presets. You should still create proper groups, though!
+- Outfit Studio: Added UV slider/zap functionality. Diffs are created via OBJ import after a slider was set to UV mode. Instead of morphing the geometry, the move the texture coordinates.
+- Outfit Studio: Fixed loading of custom references that were created using existing references.
+- Outfit Studio: Minor NIF format fixes.
+
 ## 4.1
 - Outfit Studio: Bone weights for FO4 and SSE meshes are now normalized more accurately.
 - Outfit Studio: Added SSE optimization for NIF files. A dialog will ask you to convert them.
