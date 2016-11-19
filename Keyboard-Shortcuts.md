@@ -1,3 +1,9 @@
+## BodySlide
+* Hold **CTRL** while clicking the **Build** button to build to the current working directory.
+* Hold **CTRL** while clicking the **Batch Build** button to select a target directory.
+* Hold **ALT** while clicking the **Build** button to delete the target files.
+* Hold **ALT** while clicking the **Batch Build** button to delete all target files of the batch.
+
 ## Brushing
 * Press **0-6** to select a different brush.
 * Hold **S** and use the mouse wheel to quickly adjust the brush size.
