@@ -1,3 +1,7 @@
+## 4.1.2
+- BodySlide: Fixed batch build causing texture coordinates to go crazy after v4.1.1.
+- BodySlide: Fixed activating zaps causing a crash after v4.1.1.
+
 ## 4.1.1
 - BodySlide: Ungrouped sets now show all presets instead of no presets. You should still create proper groups, though!
 - Outfit Studio: Added UV slider/zap functionality. Diffs are created via OBJ import after a slider was set to UV mode. Instead of morphing the geometry, they move the texture coordinates.
