@@ -1,3 +1,10 @@
+## 4.1.3
+- General: Fixed texture path correction for some very rare cases.
+- General: Improved quality of normal smoothing on meshes. Not customizable just yet.
+- BodySlide: Made group selection in the group manager more clear (disabling panels).
+- Outfit Studio: Improved SK -> SSE NIF optimization stability.
+- Outfit Studio: Duplicating a shape is faster now when there are many loaded.
+
 ## 4.1.2
 - BodySlide: Fixed batch build causing texture coordinates to go crazy after v4.1.1.
 - BodySlide: Fixed activating zaps causing a crash after v4.1.1.
