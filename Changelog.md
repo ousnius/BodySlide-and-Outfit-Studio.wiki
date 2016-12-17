@@ -1,6 +1,9 @@
 ## 4.2
 - General: Rewritten all shaders to make use of normal and specular maps for a more accurate and detailed preview.
 - General: New lighting with three directional lights, one frontal light and an ambient factor.
+- General: Only Skyrim preview renders normal and specular maps right now. FO4 has the new lights.
+- General: Improved alpha rendering. The blending/testing modes and threshold are now taken into account.
+- General: UV offset/scale properties are now taken into account in the shaders.
 - General: Fixed crash related to NiTriStripsData when calculating normals.
 - Outfit Studio: Fixed copying extra data and collision references properly when copying a shape.
 - Outfit Studio: Increased size of the "Load Preset" dialog and made it re-sizable.
