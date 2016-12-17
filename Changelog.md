@@ -1,3 +1,12 @@
+## 4.2
+- General: Rewritten all shaders to make use of normal and specular maps for a more accurate and detailed preview.
+- General: New lighting with three directional lights, one frontal light and an ambient factor.
+- General: Fixed crash related to NiTriStripsData when calculating normals.
+- Outfit Studio: Fixed copying extra data and collision references properly when copying a shape.
+- Outfit Studio: Increased size of the "Load Preset" dialog and made it re-sizable.
+- Outfit Studio: Fixed crash for meshes without vertices/triangles.
+- Outfit Studio: Fixed minor issue related to NIF files of versions prior to SK.
+
 ## 4.1.3
 - General: Fixed texture path correction for some very rare cases.
 - General: Improved quality of normal smoothing on meshes. Not customizable just yet.
