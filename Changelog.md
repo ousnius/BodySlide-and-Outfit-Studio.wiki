@@ -1,3 +1,10 @@
+## 4.2.1
+- General: Fixed crash when loading textures in the ATI2 format (often FO4 normal maps).
+- General: Fixed invisibility issues in the rendering for AMD drivers by temporarily disabling cubemaps.
+- General: Fixed some buffer issues when loading textures from BSA archives (SK).
+- General: Fixed wrong rendering when adding a new mesh while textures or lighting were disabled.
+- BodySlide: Now sets the consistency type to mutable for all meshes built with morphs enabled (SK).
+
 ## 4.2
 - General: Rewritten all shaders to make use of normal and specular maps for a more accurate and detailed preview.
 - General: New lighting with three directional lights, one frontal light and an ambient factor.
