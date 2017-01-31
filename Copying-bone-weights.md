@@ -20,4 +20,4 @@ It should work for any mesh or reference template that has the weights you need 
 
 6. A weight copy settings dialog will pop up, where you can **customize the way the bone weights will be copied** from the reference to the selected shapes. Most of the time, the default settings are sufficient. Check the **[[weight copy options|Weight Copy Options]]** page for details.
 
-7. Finally, use the **File -> Export -> Export NIF** menu item to save your changes. If what you were working on was a BodySlide project, then save that instead.
+7. Finally, use the **File -> Export -> To NIF** menu item to save your changes. If what you were working on was a BodySlide project, then save that instead.
