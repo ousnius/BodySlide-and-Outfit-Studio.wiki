@@ -37,9 +37,9 @@ For this, you will **need 3D software** such as Blender or 3ds Max. Unfortunatel
  
 In the following steps, the **target body** is the body you want to make conversion references for.
 
-1. Load the **NIF file of the target body** into Outfit Studio and export its shape as an OBJ file using the **Shape -> Export Shape to OBJ** menu item.
+1. Load the **NIF file of the target body** into Outfit Studio and export its shape as an OBJ file using the **Shape -> Export -> To OBJ** menu item.
 
-2. Load the **CBBE Body** [[reference template|Reference Templates]] (or similar) into Outfit Studio and export its shape as an OBJ file using the "Shape -> Export Shape to OBJ" menu item.
+2. Load the **CBBE Body** [[reference template|Reference Templates]] (or similar) into Outfit Studio and export its shape as an OBJ file using the "Shape -> Export -> To OBJ" menu item.
 
 3. **Import both of the just exported OBJ files** into your preferred 3D software. CBBE can used as a bridge to convert between various body types in our references, that's why it is used here as well.
 
