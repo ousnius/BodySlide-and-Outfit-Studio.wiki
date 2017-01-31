@@ -70,6 +70,6 @@ _Example: "CBBE Body" or "FemaleBody.nif"_
 
     [![Copy Bone Weights](http://i.imgur.com/xlVgiZhm.png)](http://i.imgur.com/xlVgiZh.png)
 
-10. Export the finished conversion using **File -> Export -> Export NIF With Reference**!
+10. Export the finished conversion using **File -> Export -> To NIF With Reference**!
 
     **For Skyrim:** Replace the high weight variant of the outfit you converted with this file (**_1.nif**). Then, **repeat the entire process** with a different reference to target the low weight variant as well (**_0.nif**).
