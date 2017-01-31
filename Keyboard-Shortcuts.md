@@ -10,6 +10,7 @@
 ### Projects
 * Press **CTRL+N** to show the New Project dialog.
 * Press **CTRL+O** to show the Load Project file selection.
+* Press **CTRL+W** to unload the current project.
 * Press **CTRL+S** to save a project.
 * Press **CTRL+Shift+S** to show the Save Project As dialog.
 
