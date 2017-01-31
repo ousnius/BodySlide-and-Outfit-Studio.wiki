@@ -39,8 +39,8 @@ Enables or disables panning with the left mouse button in Outfit Studio. Bear in
 **BSA Textures**  
 Enables or disables scanning BSA/BA2 archives in the data folder for resources, such as textures for the preview windows.
 
-**Use System Language**  
-This enables the translation of BodySlide for the current system language of the computer, as long as the translation files exist.
+**Language**  
+This enables the selected language for the program, as long as the translation files for it exist and are translated.
 
 ### Data Files
 A selection of all BSA/BA2 archives that are scanned for resources as needed, such as material or texture files. Try to keep these to a minimum for performance reasons.
