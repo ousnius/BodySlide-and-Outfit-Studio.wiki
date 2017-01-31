@@ -1,3 +1,22 @@
+## 4.2.2
+- General: Implemented a language selection in the settings dialog.
+- General: Fixed meshes with connect points getting corrupted on save in both BS and OS (FO4).
+- Outfit Studio: Added 'Delete Vertices' feature for deleting unmasked vertices directly in OS.
+- For BodySlide projects that need parts of the body removed, a zap is still the preferred non-destructible method.
+- Outfit Studio: Added 'Separate Vertices' feature for splitting up one shape into two using a mask.
+- Outfit Studio: 'File -> Import -> From NIF/OBJ/FBX...' can import multiple files at once now.
+- Outfit Studio: 'File -> Export -> To NIF/OBJ/FBX...' now export all shapes of the project into one file.
+- Outfit Studio: You can now export only the currently selected shapes to one NIF/OBJ/FBX file via right-click.
+- Outfit Studio: 'Merge sliders' when loading a ref now works as intended (replaces ref, adds sliders).
+- Outfit Studio: Allow unsetting or directly deleting the reference shape.
+- Outfit Studio: Added 'File -> Unload Project' menu item.
+- Outfit Studio: Duplicating a shape now also copies its controllers and interpolators with it.
+- Outfit Studio: Any unreferenced blocks are now deleted on NIF export.
+- Outfit Studio: Handle NiSkinData properly when it has vertex weights turned off.
+- Outfit Studio: Fixed some triangle index comparisons when updating skin partitions or segments.
+- Outfit Studio: Meshes can now be changed to full precision even without having normals/tangents (FO4).
+- Outfit Studio: Fixed a visual bug where deleted shapes would stay visible until the next frame.
+
 ## 4.2.1
 - General: Fixed crash when loading textures in the ATI2 format (often FO4 normal maps).
 - General: Fixed invisibility issues in the rendering for AMD drivers by temporarily disabling cubemaps.
