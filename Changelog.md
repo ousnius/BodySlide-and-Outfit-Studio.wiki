@@ -1,5 +1,5 @@
 ## 4.2.3
-- General: Updated Chinese translation.
+- General: Updated Chinese and German translations.
 - General: Fixed vertex deletion for SSE meshes.
 - BodySlide: Fixed zap toggle feature for Skyrim and SSE.
 - Outfit Studio: Fixed OBJ export for faces with and without UV maps.
