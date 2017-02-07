@@ -1,3 +1,13 @@
+## 4.2.3
+- General: Updated Chinese translation.
+- General: Fixed vertex deletion for SSE meshes.
+- BodySlide: Fixed zap toggle feature for Skyrim and SSE.
+- Outfit Studio: Fixed OBJ export for faces with and without UV maps.
+- Outfit Studio: Now keeps previously local slider data when merging references.
+- Outfit Studio: Remove empty skin partitions when applying them.
+- Outfit Studio: Fixed skin partitions when exporting only right-click-selected shapes to NIF.
+- Outfit Studio: Fixed error message on OBJ export with one shape (just the message appeared wrong).
+
 ## 4.2.2
 - General: Implemented a language selection in the settings dialog.
 - General: Fixed meshes with connect points getting corrupted on save in both BS and OS (FO4).
