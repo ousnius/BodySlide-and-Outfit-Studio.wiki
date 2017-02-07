@@ -1,6 +1,7 @@
 ## 4.2.3
 - General: Updated Chinese and German translations.
 - General: Fixed vertex deletion for SSE meshes.
+- General: Disabled loading the BA2 archives of the FO4 texture pack. You can enable it in the settings.
 - BodySlide: Fixed zap toggle feature for Skyrim and SSE.
 - Outfit Studio: Fixed OBJ export for faces with and without UV maps.
 - Outfit Studio: Now keeps previously local slider data when merging references.
