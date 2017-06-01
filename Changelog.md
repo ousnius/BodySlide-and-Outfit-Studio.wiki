@@ -1,3 +1,22 @@
+## 4.3
+- General: Added a customizable renderer background color to the settings.
+- General: Fixed triangle deletion (e.g. zaps) for SSE.
+- General: Reset BSMeshLODTriShape to a default LOD size after removing triangles (FO4).
+- General: Increased far clip distance from 100 to 1000 for rendering larger meshes (matches Blender default).
+- General: Lots of code refactoring with stability improvements.
+- BodySlide: Last preview window position and size is now stored in the config file.
+- BodySlide: Fixed already default slider values being saved to presets regardless.
+- BodySlide: Allow extended selection for the checkboxes in the batch build and settings dialogs.
+- Outfit Studio: Pressing the DEL key lets you delete a slider currently in edit mode.
+- Outfit Studio: Renaming both shapes and sliders now keeps all slider data intact.
+- Outfit Studio: Loading existing projects now keeps the original shape order including reference.
+- Outfit Studio: Added 'Sub Index' toggle between BSTriShape and BSSubIndexTriShape (FO4).
+- Outfit Studio: Fixed crash when choosing a single texture in the 'Load Outfit' dialog.
+- Outfit Studio: Fixed loading of loose texture files after assigning them in the shape properties.
+- Outfit Studio: Now always zeroes all sliders before applying a loaded preset.
+- Outfit Studio: Increased scroll rate of the slider view.
+- Outfit Studio: Current width of the slider panel is stored in the config now.
+
 ## 4.2.3
 - General: Updated Chinese and German translations.
 - General: Fixed vertex deletion for SSE meshes.
