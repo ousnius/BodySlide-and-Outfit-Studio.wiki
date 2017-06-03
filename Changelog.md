@@ -1,3 +1,7 @@
+## 4.3.1
+- General: Fixed handling of block pointers, which could corrupt links in NIF files.
+- General: Make triangle deletion for NiTriShapeData/NiTriStripsData work again, which caused crashes (Oldrim, FO3NV).
+
 ## 4.3
 - General: Added a customizable renderer background color to the settings.
 - General: Fixed triangle deletion (e.g. zaps) for SSE.
