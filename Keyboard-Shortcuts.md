@@ -14,11 +14,11 @@
 * Press **CTRL+S** to save a project.
 * Press **CTRL+Shift+S** to show the Save Project As dialog.
 
-## Shapes
+### Shapes
 * Press **Del** to delete the currently selected shape(s).
 * Press **F2** to rename the currently selected shape.
 
-## Sliders
+### Sliders
 * Press **Tab** to show the properties of the slider in edit mode.
 
 ### Brushing
