@@ -5,6 +5,10 @@ The properties only apply to the shape the dialog was opened for. Another term f
 
 There are currently the following three tabs in the shape properties dialog. Click the images for a full view.
 
+[![Shader](http://i.imgur.com/R4ao6aKb.png)](http://i.imgur.com/R4ao6aK.png)
+[![Geometry](http://i.imgur.com/50BYgYZb.png)](http://i.imgur.com/50BYgYZ.png)
+[![Extra Data](http://i.imgur.com/SGoo36jb.png)](http://i.imgur.com/SGoo36j.png)
+
 ## Shader
 * **Name/Material:** The text field at the top of the shader tab lets you set a **shader name**. For Fallout 4, the shader name is used as the file path to the BGSM/BGEM material file instead. In other games, the shader name is usually empty, but you can still set it here.
 * **Type:** Tells the game how to render the shape and which texture slots to use for certain shader features. The most used types are usually **Default**, **Environment Map** and **Face/Skin Tint**, but there are more.
@@ -26,14 +30,10 @@ Note that in **Fallout 4**, when a material file is being used for the shader, t
 
 The properties in the shader tab are **currently not complete** - there are way more variables and flags you can tweak in your shaders for different features and looks. You're advised to use **NifSkope** or other software for this.
 
-[![Shader](http://i.imgur.com/R4ao6aKb.png)](http://i.imgur.com/R4ao6aK.png)
-
 ## Geometry
 * **Full Precision**: Stores the vertex data of the shape in a **full precision (4 byte) format**. Only available for Fallout 4 and only useful, if the shape wasn't saved with half precision before already. Use this carefully and only when the extra precision is absolutely needed.
 * **Sub Index**: Turns **BSTriShape** blocks into **BSSubIndexTriShape** blocks and back to toggle the **segmentation system** for VATS and dismemberment in Fallout 4. Segments need to be painted and assigned to work.
 * **Skinned**: This option toggles the skinned flag of the shape and either removes or adds **any skinning related data**. Unchecking this, clicking OK and checking it again will reset and clear any skinning and bones used.
-
-[![Geometry](http://i.imgur.com/50BYgYZb.png)](http://i.imgur.com/50BYgYZ.png)
 
 ## Extra Data
 This tab lets you **assign extra data information** to the shape, such as **NiStringExtraData** or **NiIntegerExtraData** objects. All extra data has a **name** property and a **value** property.
@@ -42,5 +42,3 @@ This tab lets you **assign extra data information** to the shape, such as **NiSt
 * **NiIntegerExtraData**: Lets you store numbers as a value.
 
 These can then be used later on by certain game features and third party plugins or software.
-
-[![Extra Data](http://i.imgur.com/SGoo36jb.png)](http://i.imgur.com/SGoo36j.png)
