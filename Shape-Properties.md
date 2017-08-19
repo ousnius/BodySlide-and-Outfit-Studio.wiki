@@ -33,7 +33,7 @@ The properties in the shader tab are **currently not complete** - there are way 
 ## Geometry
 * **Full Precision**: Stores the vertex data of the shape in a **full precision (4 byte) format**. Only available for Fallout 4 and only useful, if the shape wasn't saved with half precision before already. Use this carefully and only when the extra precision is absolutely needed.
 * **Sub Index**: Turns **BSTriShape** blocks into **BSSubIndexTriShape** blocks and back to toggle the **segmentation system** for VATS and dismemberment in Fallout 4. Segments need to be painted and assigned to work.
-* **Skinned**: This option toggles the skinned flag of the shape and either removes or adds **any skinning related data**. Unchecking this, clicking OK and checking it again will reset and clear any skinning and bones used.
+* **Skinned**: This option toggles the skinned flag of the shape and either removes or adds **any skinning related data**. Unchecking this, clicking OK and checking it again will reset and clear any skinning and bones used. This can be used to **turn a skinned into a static mesh**.
 
 ## Extra Data
 This tab lets you **assign extra data information** to the shape, such as **NiStringExtraData** or **NiIntegerExtraData** objects. All extra data has a **name** property and a **value** property.
