@@ -16,7 +16,7 @@ Now that you've opened up either a template or existing translation, you can sta
 
 ![Update from template](http://i.imgur.com/C3c8o1L.png)
 
-Make sure to provide both the **.po** (source text) and **.mo** (compiled text) of your translations in **[pull requests](../../pulls)**, so that everyone can benefit from them!
+Make sure to provide both the **.po** (source text) and **.mo** (compiled text) of your translations in **[pull requests](../pulls)**, so that everyone can benefit from them!
 
 ## Using translations
 To actually change the language that's being used, open up the settings dialog and make use of the language choice (see [[Installation and Settings]]).
