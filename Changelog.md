@@ -1,3 +1,20 @@
+## 4.3.2
+- General: All new shaders for FO4 that support normal, specular, glowmaps and more.
+- General: Added cubemap/environment map rendering and soft lighting for all games.
+- General: Fixed alpha channel of BC7 texture files not rendering due to third party library.
+- General: Added 16x MSAA as the default (previously 8x). Fallbacks of 8x/4x/no AA still exist.
+- General: Node and shape transforms are now used in the renderer, mostly useful for static meshes.
+- General: Fixed a bug where closing the preview broke the OS rendering or viceversa.
+- Outfit Studio: Fixed crash when entering slider edit after "Make Conversion Reference".
+- Outfit Studio: Fixed crash when clearing project while partitions tab is active.
+- Outfit Studio: Duplicating a shape now keeps the same parent within the same NIF.
+- Outfit Studio: Meshes in OBJ files with both group and object aren't loaded twice anymore.
+- Outfit Studio: FBX import now finds meshes that aren't under the root node of the file.
+- Outfit Studio: Prevent normals on SK/SSE face tinted meshes after export.
+- Outfit Studio: Clear parallax texture paths and flags for SSE optimization.
+- Misc: Filled the blacklist of BSA archives for FO3 and FONV in the config.
+- Misc: Lots of code refactoring for stability improvements.
+
 ## 4.3.1
 - General: Fixed handling of block pointers, which could corrupt links in NIF files.
 - General: Make triangle deletion for NiTriShapeData/NiTriStripsData work again, which caused crashes (Oldrim, FO3NV).
