@@ -10,7 +10,7 @@
 - Outfit Studio: Duplicating a shape now keeps the same parent within the same NIF.
 - Outfit Studio: Meshes in OBJ files with both group and object aren't loaded twice anymore.
 - Outfit Studio: FBX import now finds meshes that aren't under the root node of the file.
-- Outfit Studio: Prevent normals on SK/SSE face tinted meshes after export.
+- Outfit Studio: Prevent unnecessary normals on SK/SSE face tinted meshes after export.
 - Outfit Studio: Clear parallax texture paths and flags for SSE optimization.
 - Misc: Filled the blacklist of BSA archives for FO3 and FONV in the config.
 - Misc: Lots of code refactoring for stability improvements.
