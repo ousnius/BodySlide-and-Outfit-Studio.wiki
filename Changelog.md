@@ -1,3 +1,7 @@
+## 4.3.3
+- Outfit Studio: Fixed conforming not working on shapes that have transforms (bug in 4.3.2).
+- Outfit Studio: Fixed crash when toggling Sub Index in the shape properties.
+
 ## 4.3.2
 - General: All new shaders for FO4 that support normal, specular, glowmaps and more.
 - General: Added cubemap/environment map rendering and soft lighting for all games.
