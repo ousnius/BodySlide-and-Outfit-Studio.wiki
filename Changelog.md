@@ -1,3 +1,8 @@
+## 4.3.4
+- General: NIF files now have their blocks sorted correctly (nodes before shapes).
+- Outfit Studio: Fixed crash when using connected-only mode of brushes and more.
+- Outfit Studio: Fixed crash when setting reference after renaming it.
+
 ## 4.3.3
 - Outfit Studio: Fixed conforming not working on shapes that have transforms (bug in 4.3.2).
 - Outfit Studio: Fixed crash when toggling Sub Index in the shape properties.
