@@ -5,7 +5,7 @@
 - General: Fixed alpha blending for the alpha value in shaders.
 - General: Fixed loading material files not beginning with "materials" (FO4).
 - General: Uncompressed general (GNRL) BA2 archives can now be loaded (FO4).
-- General: BC4 DDS texture files can now be loaded from DX10 BA2 archives (FO4).
+- General: BC4 and SRGB DDS texture files can now be loaded from DX10 BA2 archives (FO4).
 - BodySlide: Added button to delete single entries from project/preset files.
 - BodySlide: Note that deleting entries won't delete their NIF or OSD files.
 - BodySlide: Added a save prompt to the group manager.
