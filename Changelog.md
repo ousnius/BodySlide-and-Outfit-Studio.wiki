@@ -1,3 +1,27 @@
+## 4.4
+- General: Invalid triangles in NIF files are now removed on load.
+- General: The "Smooth Seam Normals" toggle is now stored in project files.
+- General: Reduced the mesh color variation brightness with textures turned off.
+- General: Fixed alpha blending for the alpha value in shaders.
+- General: Fixed loading material files not beginning with "materials" (FO4).
+- General: Uncompressed general (GNRL) BA2 archives can now be loaded (FO4).
+- General: BC4 DDS texture files can now be loaded from DX10 BA2 archives (FO4).
+- BodySlide: Added button to delete single entries from project/preset files.
+- BodySlide: Note that deleting entries won't delete their NIF or OSD files.
+- BodySlide: Added a save prompt to the group manager.
+- Outfit Studio: Now always keeps all slider data when renaming shapes.
+- Outfit Studio: Added the current project name to the window title.
+- Outfit Studio: Automatically create skinning when copying weights to static meshes.
+- Outfit Studio: Refactored the way the weight brush operates and fixed weight cache.
+- Outfit Studio: Fixed bone/weight assignment for new bone entries.
+- Outfit Studio: FBX import uses the bone transforms of the current reference shape now.
+- Outfit Studio: NiTriStrips(Data) blocks are always converted to NiTriShape(Data) now.
+- Outfit Studio: Fixed a few crash issues with NiTriStrips(Data) with this conversion.
+- Outfit Studio: Fixed crash when dropping invalid files onto sliders.
+- Outfit Studio: Fixed crash when dragging the visible icon instead of the shape entry.
+- Outfit Studio: Fixed triangle order for OBJ slider import with certain meshes.
+- Outfit Studio: Renaming shapes doesn't drop the loaded textures any longer.
+
 ## 4.3.4
 - General: NIF files now have their blocks sorted correctly (nodes before shapes).
 - Outfit Studio: Fixed crash when using connected-only mode of brushes and more.
