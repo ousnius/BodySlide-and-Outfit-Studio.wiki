@@ -13,6 +13,8 @@
 * Press **CTRL+W** to unload the current project.
 * Press **CTRL+S** to save a project.
 * Press **CTRL+Shift+S** to show the Save Project As dialog.
+* Press **CTRL+E** to export a NIF file.
+* Press **CTRL+ALT+E** to export a NIF file including the reference.
 
 ### Shapes
 * Press **Del** to delete the currently selected shape(s).
