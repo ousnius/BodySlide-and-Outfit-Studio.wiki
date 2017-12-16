@@ -13,6 +13,8 @@
 * Press **CTRL+W** to unload the current project.
 * Press **CTRL+S** to save a project.
 * Press **CTRL+Shift+S** to show the Save Project As dialog.
+
+### Files
 * Press **CTRL+E** to export a NIF file.
 * Press **CTRL+ALT+E** to export a NIF file including the reference.
 
