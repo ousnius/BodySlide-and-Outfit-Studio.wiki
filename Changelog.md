@@ -1,3 +1,23 @@
+## 4.4.1
+- General: Added FO4 VR as a target game entry.
+- General: Improved rendering performance by reducing string operations.
+- General: Slider data (e.g. Load Project) loads two times as fast now.
+- General: Textures from BA2 archives are now decompressed 25 times as fast as before (FO4).
+- General: The "Specular" flag in material files is now properly read for rendering (FO4).
+- General: Fixed handling for NIF files without a root node at index 0.
+- General: Mesh normals are removed from NIFs with model space maps instead of ones skin tint now.
+- General: Fixed shape order for rigged FO3/NV meshes (FO3/NV).
+- General: Fixed partition flags for FO3/NV meat caps (FO3/NV).
+- General: Files with names that use UTF-16 characters can now be loaded.
+- General: All XML files are now saved and loaded with UTF-8 encoding.
+- IMPORTANT: Files with encoding that isn't UTF-8 HAVE TO be re-encoded to UTF-8 manually using Notepad++. This is often the case for files that include Chinese characters and were saved on Chinese computers. Starting now, future saved files will all be in UTF-8 by default.
+- Outfit Studio: Added proper list of segment names to segments tab (FO4).
+- Outfit Studio: Added new shortcut CTRL+E for "Export NIF".
+- Outfit Studio: Added new shortcut CTRL+ALT+E for "Export NIF with reference".
+- Outfit Studio: "Unweighted Vertices" dialog now says which shapes are affected.
+- Outfit Studio: Duplicating a shape now selects the new shape.
+- Outfit Studio: Now shows an error when trying to copy weights without a reference.
+
 ## 4.4
 - General: Invalid triangles in NIF files are now removed on load.
 - General: The "Smooth Seam Normals" toggle is now stored in project files.
