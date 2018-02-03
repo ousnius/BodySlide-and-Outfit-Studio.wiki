@@ -1,3 +1,10 @@
+## 4.4.2
+- General: Fixed crash when attempting to load sliders without actual data.
+- BodySlide: Outfit and preset selection is now sorted by alphabet instead of per file.
+- Outfit Studio: Changed "Set Base Shape" to also apply to the base shape itself and keep slider data.
+- Outfit Studio: Fixed segment type selection in the segments tab (FO4).
+- Outfit Studio: Fixed default partition for OBJ import of NiTriShape (Oldrim, FO3NV).
+
 ## 4.4.1
 - General: Added FO4 VR as a target game entry.
 - General: Improved rendering performance by reducing string operations.
