@@ -17,7 +17,7 @@ Following this, you can recreate the shape you want to convert **from**.
 
 5. (Optional) If you need a **reversed conversion reference**, set the slider you made to 100% and use **File -> Make Conversion Reference** again. Name the slider the opposite way, for example "CBBE -> Target Body".
 
-6. **Save the project** (CBBE -> Other Body) using **[[File -> Save Project As|Saving a project]]**. For conversion references, the output paths and file names don't matter, as they're not used in BodySlide.
+6. (Optional) **Save the project** (CBBE -> Other Body) using **[[File -> Save Project As|Saving a project]]**. For conversion references, the output paths and file names don't matter, as they're not used in BodySlide.
 
     The individual text boxes all have tool tips that appear when hovering over them with the mouse. You can simply **enter a display name** and click the **To Project** button.
 
