@@ -3,6 +3,8 @@ Conversion references consist of one or more sliders that morph a mesh **from on
 
 This guide outlines how to create your own conversion reference by **using external 3D software**. Following this, you can recreate the shape you want to convert **from**, which can then be used to convert **both ways**.
 
+Before following this guide, you should see if the normal Outfit Studio method works well enough for you: [[Making a new conversion reference]]
+
 ## Step-by-step example
 To use this method, you will **need 3D software** such as Blender or 3ds Max. Unfortunately I can't explain how to use these programs here as it's out of scope, sorry. :wink:
 
