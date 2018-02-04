@@ -23,7 +23,9 @@ For this example, we are going to say that our base body is CBBE. That means, we
     #### Blender Shrinkwrap example
     ![Shrinkwarp](http://i.imgur.com/HvEksIQ.png)
 
-5. Export the resulting shaped base body (the one that was wrapped around the other body) as an OBJ file. Make sure both the **vertex count and vertex order stay the same** by checking the export options of your program.
+5. Export the resulting shaped base body (the one that was wrapped around the other body) as an OBJ file.
+
+    Make sure both the **vertex count and vertex order stay the same** by checking the export options of your program.
 
 6. ![New Project](http://i.imgur.com/KxNNU2K.png) Create a **new project** in Outfit Studio using the same reference you used in step 2.
 
