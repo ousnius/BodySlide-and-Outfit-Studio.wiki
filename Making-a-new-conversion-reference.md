@@ -6,7 +6,7 @@ This guide outlines how to create your own conversion reference by **making use 
 ## Step-by-step example
 1. **Load up a [[reference template|Reference Templates]]** with sliders, for example the **CBBE Body** template. This will be the target body that you want to **convert to**.
 
-2. Use the sliders to create a shape that looks as much as your source body as possible. This is the body you want to **convert from**. Don't forget that you can type in negative slider values or values above 100% as well.
+2. Use the sliders to create a shape that looks closest to the source body. This is the shape to **convert from**. Don't forget that you can type in negative slider values or values above 100% as well.
 
 3. When you're done, use the **File -> Make Conversion Reference** menu item and give the slider a name, such as "Other Body -> CBBE".
 
@@ -16,7 +16,7 @@ This guide outlines how to create your own conversion reference by **making use 
 
 5. (Optional) If you need a **reversed conversion reference**, set the slider you made to 100% and use **File -> Make Conversion Reference** again. Name the slider the opposite way, for example "CBBE -> Target Body".
 
-6. (Optional) **Save the project** (CBBE -> Other Body) using **[[File -> Save Project As|Saving a project]]**. For conversion references, the output paths and file names don't matter, as they're not used in BodySlide.
+6. (Optional) **Save the reversed project** (CBBE -> Other Body) using **[[File -> Save Project As|Saving a project]]**. For conversion references, the output paths and file names don't matter, as they're not used in BodySlide.
 
     The individual text boxes all have tool tips that appear when hovering over them with the mouse. You can simply **enter a display name** and click the **To Project** button.
 
