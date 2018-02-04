@@ -10,6 +10,7 @@
 * [[Adding zaps to projects]]
 * [[Updating projects for new sliders]]
 * [[Making a new conversion reference]]
+* [[Making a new conversion reference (external tools)]]
 
 #### Documentation
 * [[Keyboard Shortcuts]]
