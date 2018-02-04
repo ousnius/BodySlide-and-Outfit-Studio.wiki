@@ -1,8 +1,7 @@
 ## Introduction
 Conversion references consist of one or more sliders that morph a mesh **from one shape to another**.
 
-This guide outlines how to create your own conversion reference by **making use of existing sliders**.  
-Following this, you can recreate the shape you want to convert **from**.
+This guide outlines how to create your own conversion reference by **making use of existing sliders**. Following this, you can recreate the shape you want to convert **from**, which can then be used to convert both ways.
 
 ## Step-by-step example
 1. **Load up a [[reference template|Reference Templates]]** with sliders, for example the **CBBE Body** template. This will be the target body that you want to **convert to**.
