@@ -10,7 +10,7 @@ For this example, we are going to say that our base body is CBBE. That means, we
 
 1. Load the **NIF file of the other body** into Outfit Studio and export it as an OBJ file using the **Shape -> Export -> To OBJ** menu item.
 
-2. Load the **CBBE Body** [[reference template|Reference Templates]] (or similar) into Outfit Studio and export it as an OBJ file using the "Shape -> Export -> To OBJ" menu item.
+2. Load the **CBBE Body** [[reference template|Reference Templates]] (or similar) into Outfit Studio and export it as an OBJ file using the **Shape -> Export -> To OBJ** menu item.
 
 3. **Import both of these OBJ files** into your preferred 3D software. Bodies like CBBE can used as a bridge to convert between various body types in our references, which is why it's being used here.
 
@@ -23,7 +23,7 @@ For this example, we are going to say that our base body is CBBE. That means, we
 
 5. Export the resulting shaped base body (the one that was wrapped around the other body) as an OBJ file. Make sure both the **vertex count and vertex order stay the same** by checking the export options of your program.
 
-6. ![New Project](http://i.imgur.com/KxNNU2K.png) Create a **new project** in Outfit Studio using the same reference template you used in step 2.
+6. ![New Project](http://i.imgur.com/KxNNU2K.png) Create a **new project** in Outfit Studio using the same reference you used in step 2.
 
 7. Create a new slider using the **Slider -> New Slider** menu item.
 
