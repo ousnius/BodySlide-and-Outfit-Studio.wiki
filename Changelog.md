@@ -1,3 +1,16 @@
+## 4.5
+- General: Separated BodySlide and Outfit Studio into their own executable files.
+- General: Fix attempt for previews not working for users with HDR monitors.
+- General: Better handling for NIF files without any root nodes.
+- BodySlide: Presets without any changed sliders now load and save regardless.
+- BodySlide: "Refresh Outfits" now reloads the currently active outfit as well.
+- Outfit Studio: .osp and .nif files can be loaded directly into OS now ("Open With" in Windows Explorer).
+- Outfit Studio: Reload shader/materials/textures when closing the shape properties dialog.
+- Outfit Studio: Allow toggling the visibility state of multiple selected shapes at once.
+- Outfit Studio: NiFloatExtraData blocks can be edited and added in the shape properties now.
+- Outfit Studio: Don't refresh shape list when deleting vertices or inverting UVs anymore.
+- Outfit Studio: Ignore vertex weights of 0.0 when loading NIFs using NiSkinData (FO3NV/SK/SSE).
+
 ## 4.4.2
 - General: Fixed crash when attempting to load sliders without actual data.
 - BodySlide: Outfit and preset selection is now sorted by alphabet instead of per file.
