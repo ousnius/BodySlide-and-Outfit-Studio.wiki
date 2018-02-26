@@ -1,3 +1,6 @@
+## 4.5.1
+- General: Fixed depth buffer not working in previews for AMD drivers (bug in v4.5).
+
 ## 4.5
 - General: Separated BodySlide and Outfit Studio into their own executable files.
 - General: Fix attempt for previews not working for users with HDR monitors.
