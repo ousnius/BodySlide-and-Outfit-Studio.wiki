@@ -1,3 +1,12 @@
+## 4.5.2
+- General: Fixed issue that caused new textures to not appear (changing material or texture).
+- General: Strings from NIFs above the maximum string index are loaded properly now.
+- General: Enabled crash reports that go to the temp folder.
+- Outfit Studio: Creating skinning now adds a default partition (FO3NV/SK/SSE).
+- Outfit Studio: "Clear Slider Data" and "Delete Slider" now works on all selected sliders.
+- Outfit Studio: Allow hidden sliders to be selected for toggles in the slider properties.
+- Outfit Studio: Added Behemoth segment types to the selection (FO4).
+
 ## 4.5.1
 - General: Fixed depth buffer not working in previews for AMD drivers (bug in v4.5).
 
