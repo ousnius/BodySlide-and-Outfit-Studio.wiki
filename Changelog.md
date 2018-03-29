@@ -1,3 +1,9 @@
+## 4.5.3
+- General: Fixed slider data not loading when one of multiple OSD files isn't found.
+- Outfit Studio: Fixed 'merge sliders' sometimes not adding slider data when loading references.
+- Outfit Studio: Fixed enter key activating the offset button in the 'Move Shape' dialog.
+- Outfit Studio: Fixed crash when adding or cloning shapes without shader properties.
+
 ## 4.5.2
 - General: Fixed issue that caused new textures to not appear (changing material or texture).
 - General: Strings from NIFs above the maximum string index are loaded properly now.
