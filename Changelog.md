@@ -1,3 +1,9 @@
+## 4.5.4
+- General: Added Skyrim VR as a target game.
+- General: Fixed warning with certain monitors due to ICC profile present in the OutfitStudio.png file.
+- Outfit Studio: Fill default partition correctly when creating skinning.
+- Outfit Studio: Fixes for bones/weights sometimes not being deleted from the NIF correctly.
+
 ## 4.5.3
 - General: Fixed slider data not loading when one of multiple OSD files isn't found.
 - Outfit Studio: Fixed 'merge sliders' sometimes not adding slider data when loading references.
