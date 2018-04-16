@@ -1,5 +1,7 @@
 ## 4.5.4
 - General: Added Skyrim VR as a target game.
+- General: Fixed more Unicode conversion issues with shape and slider names.
+- General: Fixed crash when choosing FO4 cloth data with Unicode characters in the path.
 - General: Fixed warning with certain monitors due to ICC profile present in the OutfitStudio.png file.
 - Outfit Studio: Fill default partition correctly when creating skinning.
 - Outfit Studio: Fixes for bones/weights sometimes not being deleted from the NIF correctly.
