@@ -1,3 +1,20 @@
+## 4.6.0
+- BodySlide: Added a button located next to the outfit name for loading a project directly into a new Outfit Studio process.
+- BodySlide: Double-clicking entries in the group manager now moves them into or out of the selected group.
+- Outfit Studio: Implemented a new "Mask Less/More" feature under the "Tool" menu (hotkeys are A and D) for decreasing or increasing the current mask. This works the same as "Select Less/More" in Blender or "Shrink/Grow" in 3ds Max.
+- Outfit Studio: Default values of zaps are now set up with a checkbox in the slider properties dialog, instead of two value fields.
+- Outfit Studio: Deleting a slider now clears the slider toggles with it as well. Previously the toggle data was kept.
+- Outfit Studio: Fixed OBJ import not loading all types of group setups correctly.
+- Outfit Studio: Fixed OBJ import merging vertices by UVs/normals the wrong way. Meshes should keep their hard and smooth edges correctly now.
+- Outfit Studio: Fixed issues with importing meshes from OBJ/FBX that exceed max vertex/triangle counts. Instead, an empty mesh is created now.
+- Outfit Studio: Fixed crash when exporting OBJ without vertices, UVs or normals.
+- Outfit Studio: OBJ export now sets a default smoothing group for loading into Blender.
+- Outfit Studio: Implemented a "Shape -> Lock Normals" toggle to keep mesh normals intact during both OS and BS. Outfit Studio makes sure not to smooth normals before they can be locked. This is useful for meshes where keeping custom normals is absolutely needed. This toggle is saved to the project files.
+- Outfit Studio: Fixed smooth/lock normals toggles not saving if a shape had no slider data to it.
+- Outfit Studio: Fixed partitions tab showing colors of last selected bone.
+- Outfit Studio: Eliminated the need for blank skeletons (the SkeletonBlank_*.nif files).
+- Outfit Studio: Fixed loading OBJ into empty project adding bogus bones. These came from the blank skeleton files that were loaded into the project behind the hood.
+
 ## 4.5.4
 - General: Added Skyrim VR as a target game.
 - General: Fixed more Unicode conversion issues with shape and slider names.
