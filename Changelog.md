@@ -1,3 +1,10 @@
+## 4.6.1
+- Outfit Studio: Show 'Build Morphs' checkbox for SSE (RaceMenu BodyMorph).
+- Outfit Studio: Fixed crash by reloading partitions/segments after deleting/separating vertices.
+- Outfit Studio: Fixed cursor/brush collision with mesh in certain cases (hidden meshes, multi select).
+- Outfit Studio: Fixed not being able to use the mask/weight brush when slider values are set.
+- Outfit Studio: Mask brush now sets the mask to values of 0 or 1 only (fully unmasked or masked).
+
 ## 4.6.0
 - BodySlide: Added a button located next to the outfit name for loading a project directly into a new Outfit Studio process.
 - BodySlide: Double-clicking entries in the group manager now moves them into or out of the selected group.
