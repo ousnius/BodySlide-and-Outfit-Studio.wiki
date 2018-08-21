@@ -1,3 +1,7 @@
+## 4.6.2
+- BodySlide: UV morphs now get stored in TRI files for RaceMenu SE in-game morphing.
+- Outfit Studio: Prevent the creation of multiple sliders with the same name.
+
 ## 4.6.1
 - BodySlide: Show 'Build Morphs' checkbox for SSE (RaceMenu BodyMorph).
 - Outfit Studio: Mask brush now sets the mask to values of 0 or 1 only (fully unmasked or masked).
