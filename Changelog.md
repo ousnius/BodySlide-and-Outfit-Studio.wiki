@@ -1,3 +1,11 @@
+## 4.7.0
+- BodySlide: Fixed low weight checkbox of zaps not applying to batch builds.
+- BodySlide: Prevent progress bar lockups during batch build.
+- Outfit Studio: Added a pivot mode that shows a point that can be moved and makes it the center of mesh operations like rotation and scale.
+- Outfit Studio: Added mirroring of meshes on the XYZ axis.
+- Outfit Studio: Added 'Add Project' feature that merges shapes and slider data into the current project.
+- Outfit Studio: Added new tab 'Colors' for editing vertex colors and vertex alpha when enabled on the shape.
+
 ## 4.6.2
 - BodySlide: UV morphs now get stored in TRI files for RaceMenu SE in-game morphing.
 - Outfit Studio: Prevent the creation of multiple sliders with the same name.
