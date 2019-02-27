@@ -1,3 +1,11 @@
+## 4.7.1
+- BodySlide: Added an optional output path setting for builds.
+- Outfit Studio: Limit bones per partition to 80 for SSE.
+- Outfit Studio: Inject new bone nodes into the right position of the hierarchy.
+- Outfit Studio: Fixed crash when adding a shape while in segment mode.
+- Outfit Studio: Fixed move and scale menus marking all vertices as modified in slider edit.
+- Outfit Studio: Refresh only affected meshes on mirror or UV inversion.
+
 ## 4.7.0
 - BodySlide: Fixed low weight checkbox of zaps not applying to batch builds.
 - BodySlide: Prevent progress bar lockups during batch build.
