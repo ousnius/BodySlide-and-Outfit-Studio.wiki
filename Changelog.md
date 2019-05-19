@@ -1,3 +1,10 @@
+## 4.7.2
+- General: Updated Chinese translation.
+- Outfit Studio: Added a highlight to bone names that have weights for the selected shape(s).
+- Outfit Studio: Fixed crash when toggling sub indices on a shape.
+- Outfit Studio: Fixed crash with invalid meshes when entering slider edit.
+- Outfit Studio: Fixed NIF export of selected shapes only.
+
 ## 4.7.1
 - BodySlide: Added an optional output path setting for builds.
 - Outfit Studio: Limit bones per partition to 80 for SSE.
