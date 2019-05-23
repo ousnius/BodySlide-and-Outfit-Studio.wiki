@@ -11,7 +11,7 @@ Before trying to configure the program, make sure you have set up a proper insta
 ## Target Game
 When running the executable for the first time, the following dialog window will show.
 
-[![Target Game](http://i.imgur.com/i1K4gn0m.png)](http://i.imgur.com/i1K4gn0.png)
+[![Target Game](https://i.imgur.com/B2bocmem.png)](https://i.imgur.com/B2bocme.png)
 
 Select the "Data" folder of the game you want to use both BodySlide and Outfit Studio for and continue.
 
@@ -20,7 +20,7 @@ Games that are found in the registry will automatically have their paths filled 
 ## Settings
 The settings dialog of the program can be accessed from the main BodySlide window.
 
-[![Settings](http://i.imgur.com/XgFCuDlm.png)](http://i.imgur.com/XgFCuDl.png)
+[![Settings](https://i.imgur.com/AaTBoawm.png)](https://i.imgur.com/AaTBoaw.png)
 
 ### Game
 **Target Game**  
@@ -28,6 +28,9 @@ The game you intend to use both BodySlide and Outfit Studio for. Changing this o
 
 **Game Data Path**  
 This path is supposed to point to the "Data" folder of the active target game. It is used for telling the program where to load resources from and build the output files of projects to.
+
+**Advanced: Output Path**  
+Optional override for the path to build output files to. When filled, the game data path is used to load resources from and the output path is used for building in BodySlide.
 
 ### General
 **Override Warning**  
@@ -43,7 +46,11 @@ Enables or disables scanning BSA/BA2 archives in the data folder for resources, 
 This enables the selected language for the program, as long as the translation files for it exist and are translated.
 
 ### Data Files
-A selection of all BSA/BA2 archives that are scanned for resources as needed, such as material or texture files. Try to keep these to a minimum for performance reasons.
+A selection of all BSA/BA2 archives that are scanned for resources as needed, such as material or texture files. Try to keep these to a minimum for performance reasons. You can disable archives that contain sound files only, for example.
+
+### Rendering
+**Background Color**  
+The background color for the render window of both BodySlide and Outfit Studio.
 
 ### Reference Skeleton
 **File**  
@@ -53,7 +60,7 @@ This is the reference skeleton file that Outfit Studio uses to create a list of 
 The root node name can differ from game to game. It needs to be correctly set up in order for Outfit Studio to know where to start reading the list of bones from.
 
 ## Config.xml
-A few options are currently only found in the Config.xml file directly.
+A few options are currently only found in the Config.xml file itself.
 
 **GroupAliases**  
 Group aliases provide a way for presets saved under older group names to still apply when a group has been renamed. You can also merge several groups into one by linking them to eachother.
