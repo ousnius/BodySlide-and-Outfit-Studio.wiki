@@ -6,6 +6,11 @@
 * Hold **ALT** while clicking the Batch Build button to delete all target files of the batch.
 * You can de-/select all sets in the batch build window with a right-click.
 
+### Rendering
+* Press **W** to toggle the wireframe mode.
+* Press **T** to toggle texture rendering.
+* Press **L** to toggle the lighting.
+
 ## Outfit Studio
 ### Projects
 * Press **CTRL+N** to show the New Project dialog.
