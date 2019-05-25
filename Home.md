@@ -19,7 +19,7 @@ You can customize the addons you installed using sliders to create your personal
 ## What is Outfit Studio?
 Outfit Studio lets you convert outfits between bodies using conversion references, create your own sliders for BodySlide, correct animation weights and edit meshes with brushes or transform tools.
 
-You can load already existing BodySlide projects and tweak them or create entirely new ones. It is also possible to create mashups of various outfits you like by loading them all into the program, keeping the shapes you like and deleting the ones you don't.
+You can load already existing BodySlide projects and tweak them or create entirely new ones. It is also possible to create mashups of various outfits by loading them all into the program, keeping the shapes you like and deleting the ones you don't.
 
 If you know what you're doing, you can even edit static meshes.
 There are features for import and export of .FBX, .OBJ and .NIF files of both meshes and sliders.
