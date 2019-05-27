@@ -25,5 +25,3 @@ If you know what you're doing, you can even edit static meshes.
 There are features for import and export of .FBX, .OBJ and .NIF files of both meshes and sliders.
 
 [![Outfit Studio](http://i.imgur.com/A09pIgZb.png)](http://i.imgur.com/A09pIgZ.png)
-
-test
