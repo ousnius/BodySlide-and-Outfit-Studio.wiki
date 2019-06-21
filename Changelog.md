@@ -1,3 +1,14 @@
+## 4.7.3
+- General: Render culling from NiStencilProperty for FO3/NV.
+- General: Fixed crash with long strings in NIF files.
+- General: Fixed NiPSysData link when saving in a lower version.
+- General: Updated third party libraries (SOIL2, TinyXML-2, GLI, GLM, LZ4).
+- Outfit Studio: Added import and export of .tri (head) files used by the game (not body morphs).
+- Outfit Studio: Always restore previous shape selection and visibility when performing certain actions.
+- Outfit Studio: Changed hotkey 'G' to toggle visibility mode of all selected shapes.
+- Outfit Studio: Fixed bones being removed from within a hierarchy when saving without reference.
+- Outfit Studio: Fixed pivot position not being initialized properly when turning on transform mode.
+
 ## 4.7.2
 - General: Updated Chinese translation.
 - Outfit Studio: Added a highlight to bone names that have weights for the selected shape(s).
