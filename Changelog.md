@@ -1,3 +1,8 @@
+## 4.7.4
+- General: Fixed multiple bugs of the last version caused by errors in the config storage.
+- Outfit Studio: Fixed issues with loading and saving some .tri (head) files.
+- Outfit Studio: Added batch export of all sliders to individual OBJ files.
+
 ## 4.7.3
 - General: Render culling from NiStencilProperty for FO3/NV.
 - General: Fixed crash with long strings in NIF files.
