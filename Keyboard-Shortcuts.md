@@ -52,6 +52,6 @@
 * Press **W** to toggle the wireframe mode.
 * Press **T** to toggle texture rendering.
 * Press **L** to toggle the lighting.
-* Press **G** to toggle the ghost mode.
+* Press **G** to toggle the visibility mode of the selected shape(s).
 * Press **Shift+1/2/3/4** to change the view to Front/Back/Left/Right.
 * Press **Shift+5** to toggle the perspective mode.
