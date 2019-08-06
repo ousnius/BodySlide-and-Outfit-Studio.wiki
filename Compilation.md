@@ -1,6 +1,6 @@
 ## Compilation Requirements:
 * Microsoft Visual C++ 2017 or later
-* wxWidgets 3.1.2 or later
+* wxWidgets 3.1.3 or later
 * FBX SDK for VS 2017 or later
 
 ## Compilation with Visual Studio:
