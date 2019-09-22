@@ -1,3 +1,14 @@
+## 4.8.0
+- General: Now uses absolute paths for everything. The working directory no longer matters, just the .exe location.
+- Outfit Studio: New dialog for packing projects up into a folder or archive (File -> Pack Projects).
+- Outfit Studio: New conforming dialog with customization options for even movement and range.
+- Outfit Studio: Fixed crash when deleting all vertices (no mask).
+- Outfit Studio: Further prevent crashes for work after having deleted a shape.
+- Outfit Studio: Further prevent crashes that can happen after undo/redo actions.
+- Outfit Studio: Fixed crash when creating NiGeometryData without UVs.
+- Outfit Studio: Fixed shape mirror not mirroring the normals/tangents as well.
+- Outfit Studio: Fixed custom text size compatibility of the "Load Preset" dialog.
+
 ## 4.7.4
 - General: Fixed multiple bugs of the last version caused by errors in the config storage.
 - Outfit Studio: Fixed issues with loading and saving some .tri (head) files.
