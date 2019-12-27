@@ -1,3 +1,13 @@
+## 4.9.0
+- BodySlide: Remember last "Build Morphs" selection in the config file.
+- Outfit Studio: Added UV editor for manipulating and viewing texture coordinates (Shape -> UV -> Edit...).
+- Outfit Studio: Reference templates now load from a folder "RefTemplates", allowing them to be shipped with mods.
+- Outfit Studio: Shapes can be converted between BSDynamicTriShape/BSTriShape in the shape properties now.
+- Outfit Studio: Don't render the overall skin transform anymore (not rendered in-game).
+- Outfit Studio: Zero out root node, shape and overall skin transform for skinned meshes (not rendered in-game).
+- Outfit Studio: Support for UTF-16 file paths when loading and saving OBJ files.
+- Outfit Studio: Updated reference skeletons for SK and SSE.
+
 ## 4.8.0
 - General: Now uses absolute paths for everything. The working directory no longer matters, just the .exe location.
 - Outfit Studio: New dialog for packing projects up into a folder or archive (File -> Pack Projects).
