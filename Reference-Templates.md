@@ -1,6 +1,8 @@
 ## What are reference templates?
 Reference templates are defined in the [RefTemplates.xml](../blob/dev/RefTemplates.xml) file and will appear in the **Load Reference** dialog.
 
+They can also reside in a "RefTemplates" folder so that entries can be shipped alongside mods.
+
 ![Template](http://i.imgur.com/RirpEsF.png)
 
 They are shortcuts to loading specific shapes of existing projects into Outfit Studio as a [[conversion reference|Conversion references and using them]]. However, don't confuse these to be the actual project files - they are merely linking to them.
