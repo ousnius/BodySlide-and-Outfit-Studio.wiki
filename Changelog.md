@@ -1,3 +1,13 @@
+## 4.9.1
+- Outfit Studio: Revert skin transform change and added a new menuitem "Reset Transforms" instead.
+- Outfit Studio: Updated reference skeletons for SK and SSE to fix wrong finger positioning.
+- Outfit Studio: Slider data is now copied when duplicating a shape or setting a reference.
+- Outfit Studio: Fixed rare cases where renaming a shape caused a loss of slider data.
+- Outfit Studio: Fixed nodes with children but without weights being deleted.
+- Outfit Studio: Fixed crash when conforming and copying weights multiple times.
+- Outfit Studio: Fixes for converting between BSDynamicTriShape and BSTriShape.
+- Outfit Studio: Added tooltips to the toolbar in the UV editor.
+
 ## 4.9.0
 - BodySlide: Remember last "Build Morphs" selection in the config file.
 - Outfit Studio: Added UV editor for manipulating and viewing texture coordinates (Shape -> UV -> Edit...).
