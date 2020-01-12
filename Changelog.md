@@ -1,5 +1,5 @@
 ## 4.9.1
-- Outfit Studio: Revert skin transform change and added a new menuitem "Reset Transforms" instead.
+- Outfit Studio: Revert skin transform change and added a new menuitem "Edit -> Reset Transforms" instead.
 - Outfit Studio: Updated reference skeletons for SK and SSE to fix wrong finger positioning.
 - Outfit Studio: Slider data is now copied when duplicating a shape or setting a reference.
 - Outfit Studio: Fixed rare cases where renaming a shape caused a loss of slider data.
