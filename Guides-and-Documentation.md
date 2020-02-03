@@ -9,6 +9,7 @@
 * [[Copying bone weights]]
 * [[Adding zaps to projects]]
 * [[Updating projects for new sliders]]
+* [[Packing projects for sharing]]
 * [[Making a new conversion reference]]
 * [[Making a new conversion reference (external tools)]]
 
