@@ -1,3 +1,25 @@
+## 5.0.0
+- BodySlide: Enabled morphs checkbox for SSE VR (by ousnius)
+- BodySlide: Added "Invert Selection" to the batch build context menu (by ousnius)
+- BodySlide: Fixed missing UTF-8 conversions for outputting files (by ousnius)
+- Outfit Studio: Added save/load of masks under names (not saved to project) (by ousnius)
+- Outfit Studio: Added live weight normalization to the weight brushes (by sts1skj)
+- Outfit Studio: Added icons to the bones list for toggling bone normalization (by sts1skj)
+- Outfit Studio: Added mirrored weighting to a selected (or automatically matched) bone (by sts1skj)
+- Outfit Studio: Added posing functionality (bones with parents, no true rig) (by sts1skj)
+- Outfit Studio: Added support for editing sliders at any value (by sts1skj)
+- Outfit Studio: Added slot selection for FO4 sub segments (by ousnius)
+- Outfit Studio: Added some links to the toolbar (by ousnius)
+- Outfit Studio: Added "loadAll" attribute to reference template definition files (load all shapes) (by ousnius)
+- Outfit Studio: Added shared undo history for base and slider edits (by sts1skj)
+- Outfit Studio: Added entering and leaving slider edit being its own undo step (by sts1skj)
+- Outfit Studio: Improved smooth brush for better results and more reliability for seams (by sts1skj)
+- Outfit Studio: Improved move brush to prevent moving into opposite direction and fixed X-center crossing (by sts1skj)
+- Outfit Studio: Improved dialog for adding and editing custom bones (by sts1skj)
+- Outfit Studio: Fixed manually entering slider values on Windows (by ousnius)
+- Outfit Studio: Fixed sliders doubling on unsetting reference (by sts1skj)
+- Outfit Studio: Fixed move brush corrupting slider data in rare cases (by sts1skj)
+
 ## 4.9.1
 - Outfit Studio: Revert skin transform change and added a new menuitem "Edit -> Reset Transforms" instead.
 - Outfit Studio: Updated reference skeletons for SK and SSE to fix wrong finger positioning.
