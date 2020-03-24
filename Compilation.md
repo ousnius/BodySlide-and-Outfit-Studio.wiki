@@ -11,6 +11,7 @@
 5. Set **/MT** for the **Release**, both **Win32** and **x64**, configurations of all projects in the solution.
 6. Build the **Debug** and **Release** configurations of the solution.
 7. Get the **GL/glext.h** header file from https://www.khronos.org/registry/OpenGL/api/GL/glext.h and copy it to your current Windows SDK folder, for example **%ProgramFiles(x86)%\Windows Kits\10\Include\<version>\um\gl**
+7. Get the **KHR/khrplatform.h** header file from https://www.khronos.org/registry/EGL/api/KHR/khrplatform.h and copy it to your current Windows SDK folder, for example **%ProgramFiles(x86)%\Windows Kits\10\Include\<version>\um\KHR**
 8. Download the FBX SDK from https://www.autodesk.com/products/fbx/overview
 9. Install to your projects directory and remove the version number, for example just: **..\FBX SDK**
 10. Open up the BodySlide solution in Visual Studio and build it.
