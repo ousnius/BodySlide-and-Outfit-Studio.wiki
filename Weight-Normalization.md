@@ -11,7 +11,7 @@ With live normalization on (see "Normalize Weights" checkbox), instead of waitin
 
 If you increase the weight for a bone on a vertex, weight is taken away from other bones for that vertex. If you decrease the weight, it is added to other bones. Adding weight to other bones that already have some weight is preferred over adding weight to bones that have zero weight.
 
-You can control which bones have weight taken away or added by toggling the "modify during normalization" flag next to the bone.
+You can control which bones have weight taken away or added by toggling the "modify during normalization" flag next to the bone.  
 ![Bone Toggles](https://i.imgur.com/8JW093S.png)
 
 There are two main modes of operation for these flags:
