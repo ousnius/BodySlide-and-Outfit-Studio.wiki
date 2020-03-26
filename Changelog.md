@@ -1,3 +1,9 @@
+## 5.0.1
+- Outfit Studio: Fixed toolbar toggle buttons.
+- Outfit Studio: Fixed transform tool not applying to slider edit.
+- Outfit Studio: Added conversion of NiSkinInstance to BSDismemberSkinInstance when applying partitions.
+- Outfit Studio: Added "Normalize Weights" checkbox and disabled live normalization by default.
+
 ## 5.0.0
 - BodySlide: Enabled morphs checkbox for SSE VR (by ousnius)
 - BodySlide: Added "Invert Selection" to the batch build context menu (by ousnius)
