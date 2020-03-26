@@ -17,6 +17,7 @@
 * [[Keyboard Shortcuts]]
 * [[Saving a project]]
 * [[Weight Copy Options]]
+* [[Weight Normalization]]
 * [[Brushes and Tools]]
 * [[Shape Properties]]
 * [[Defining reference templates|Reference Templates]]
