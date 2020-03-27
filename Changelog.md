@@ -1,3 +1,6 @@
+## 5.0.2
+- Outfit Studio: Fixed weight painting not clamping the weights between 0 and 1 with normalize off.
+
 ## 5.0.1
 - Outfit Studio: Fixed toolbar toggle buttons.
 - Outfit Studio: Fixed transform tool not applying to slider edit.
