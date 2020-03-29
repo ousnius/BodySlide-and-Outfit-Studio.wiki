@@ -1,3 +1,12 @@
+## 5.0.3
+- General: Support UTF-16 paths for config files.
+- Outfit Studio: Added menu item "Edit -> Remove Skinning" for disabling skinning for all shapes.
+- Outfit Studio: Fixed crash when painting weights without having any bone selected.
+- Outfit Studio: Fixed FBX import not setting up bones properly.
+- Outfit Studio: Fixed crash when importing FBX into an empty project and then unloading it.
+- Outfit Studio: Fixed rules for node output and added removal of unused nodes within a hierarchy.
+- Outfit Studio: Fixed pose showing outside of bones tab to prevent mesh issues.
+
 ## 5.0.2
 - Outfit Studio: Fixed weight painting not clamping the weights between 0 and 1 with normalize off.
 
