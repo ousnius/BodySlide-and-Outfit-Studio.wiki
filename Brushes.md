@@ -48,40 +48,6 @@ The color brush can only be selected while you're in the **colors tab** of Outfi
 #### ![Alpha](https://i.imgur.com/1kUetrF.png) Alpha Brush (8)
 The alpha brush can only be selected while you're in the **colors tab** of Outfit Studio. There you can edit the vertex alpha (transparency) for one or multiple shapes. For vertex alpha to work, it needs to be enabled in the shader properties and the shape needs to have an alpha property assigned.
 
-#### ![Collapse Vertex](https://i.imgur.com/xRYZ0kG.png) Collapse Vertex
-This tool allows you to click on a mesh vertex to delete. The vertex must have no more than three connections to other vertices. If it has exactly three connections, a triangle is added connecting them, so no hole is created.
-
-Before  
-![Before](https://i.imgur.com/pk6gzG4.png)  
-After  
-![After](https://i.imgur.com/o0vfLx6.png)
-
-Before  
-![Before](https://i.imgur.com/AGbioQx.png)  
-After  
-![After](https://i.imgur.com/EE1Z83T.png)
-
-#### ![Flip Edge](https://i.imgur.com/mS4jfga.png) Flip Edge
-This tool allows you to click on a mesh edge to flip. The edge must not be on the boundary of the surface or on a weld. The two triangles to either side of the edge are replaced with two new triangles such that the opposite pair of vertices is connected.
-
-Before  
-![Before](https://i.imgur.com/ghQwnKF.png)  
-After  
-![After](https://i.imgur.com/OiHwAIb.png)
-
-#### ![Split Edge](https://i.imgur.com/HpMM2LL.png) Split Edge
-This tool allows you to click on a mesh edge to split in two with a new vertex. Neighboring triangles are also split in two. The new vertex will be at the midpoint of the edge, adjusted for surface curvature.
-
-Before  
-![Before](https://i.imgur.com/MpaoHHm.png)  
-After  
-![After](https://i.imgur.com/v14SWJn.png)
-
-Before  
-![Before](https://i.imgur.com/7KHGSKR.png)  
-After  
-![After](https://i.imgur.com/PascrIx.png)
-
 ## Options
 #### ![X-Mirror](http://i.imgur.com/Lqe91Uj.png) X-Mirror (X)
 While X-Mirror is enabled, all brush actions on a mesh will be **mirrored across the X-axis** of the scene. Turn this off, if you want to edit one side at a time only.
@@ -91,13 +57,3 @@ With this option enabled, brush actions only affect all vertices that are direct
 
 #### ![Global Brush Collision](http://i.imgur.com/czoL9zQ.png) Global Brush Collision (B)
 When you have multiple shapes selected at the same time, this option will decide if you can use the brushes on **all of them at once**, or merely the single **last selected shape**. With it turned off, the cursor/brush won't collide with the other meshes anymore.
-
-## ![Transform Tool](http://i.imgur.com/PiYJAb4.png) Transform Tool (F)
-The transform tool allows you to move, rotate and scale meshes in all 3 dimensions. Drag the **arrows to move, the circles to rotate and the cubes to scale** the selected shapes.
-
-[![Transform Tool](http://i.imgur.com/rl3KvqBb.png)](http://i.imgur.com/rl3KvqB.png)
-
-## ![Vertex Edit](http://i.imgur.com/qiGhRPw.png) Vertex Edit (Q)
-This mode, like the mask brush, allows you to select and deselect single vertices. Drag the mouse over vertices to **unmask/select** them and hold down the CTRL key to **mask/unselect** them.
-
-[![Vertex Edit](http://i.imgur.com/JUticrPb.png)](http://i.imgur.com/JUticrP.png)
