@@ -48,6 +48,40 @@ The color brush can only be selected while you're in the **colors tab** of Outfi
 #### ![Alpha](https://i.imgur.com/1kUetrF.png) Alpha Brush (8)
 The alpha brush can only be selected while you're in the **colors tab** of Outfit Studio. There you can edit the vertex alpha (transparency) for one or multiple shapes. For vertex alpha to work, it needs to be enabled in the shader properties and the shape needs to have an alpha property assigned.
 
+#### ![Collapse Vertex](https://i.imgur.com/xRYZ0kG.png) Collapse Vertex
+This tool allows you to click on a mesh vertex to delete. The vertex must have no more than three connections to other vertices. If it has exactly three connections, a triangle is added connecting them, so no hole is created.
+
+Before  
+![Before](https://i.imgur.com/pk6gzG4.png)  
+After  
+![After](https://i.imgur.com/o0vfLx6.png)
+
+Before  
+![Before](https://i.imgur.com/AGbioQx.png)  
+After  
+![After](https://i.imgur.com/EE1Z83T.png)
+
+#### ![Flip Edge](https://i.imgur.com/mS4jfga.png) Flip Edge
+This tool allows you to click on a mesh edge to flip. The edge must not be on the boundary of the surface or on a weld. The two triangles to either side of the edge are replaced with two new triangles such that the opposite pair of vertices is connected.
+
+Before  
+![Before](https://i.imgur.com/ghQwnKF.png)  
+After  
+![After](https://i.imgur.com/OiHwAIb.png)
+
+#### ![Split Edge](https://i.imgur.com/HpMM2LL.png) Split Edge
+This tool allows you to click on a mesh edge to split in two with a new vertex. Neighboring triangles are also split in two. The new vertex will be at the midpoint of the edge, adjusted for surface curvature.
+
+Before  
+![Before](https://i.imgur.com/MpaoHHm.png)  
+After  
+![After](https://i.imgur.com/v14SWJn.png)
+
+Before  
+![Before](https://i.imgur.com/7KHGSKR.png)  
+After  
+![After](https://i.imgur.com/PascrIx.png)
+
 ## Options
 #### ![X-Mirror](http://i.imgur.com/Lqe91Uj.png) X-Mirror (X)
 While X-Mirror is enabled, all brush actions on a mesh will be **mirrored across the X-axis** of the scene. Turn this off, if you want to edit one side at a time only.
