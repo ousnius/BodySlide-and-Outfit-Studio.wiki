@@ -18,7 +18,8 @@
 * [[Saving a project]]
 * [[Weight Copy Options]]
 * [[Weight Normalization]]
-* [[Brushes and Tools]]
+* [[Brushes]]
+* [[Tools]]
 * [[Shape Properties]]
 * [[Defining reference templates|Reference Templates]]
 
