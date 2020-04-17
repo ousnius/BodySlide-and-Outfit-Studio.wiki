@@ -42,6 +42,12 @@ The weight brush can only be selected while you're in the **bones tab** of Outfi
 
 Holding down the ALT key, you can weaken the weighting. With the SHIFT key, the brush will even out the weights and act like the smooth brush, just for weights instead.
 
+#### ![Color](https://i.imgur.com/8q7MNve.png) Color Brush (7)
+The color brush can only be selected while you're in the **colors tab** of Outfit Studio. There you can choose a color for the brush and edit the vertex colors for one or multiple shapes. For vertex colors to work, they need to be enabled in the shader properties.
+
+#### ![Alpha](https://i.imgur.com/1kUetrF.png) Alpha Brush (8)
+The alpha brush can only be selected while you're in the **colors tab** of Outfit Studio. There you can edit the vertex alpha (transparency) for one or multiple shapes. For vertex alpha to work, it needs to be enabled in the shader properties and the shape needs to have an alpha property assigned.
+
 ## Options
 #### ![X-Mirror](http://i.imgur.com/Lqe91Uj.png) X-Mirror (X)
 While X-Mirror is enabled, all brush actions on a mesh will be **mirrored across the X-axis** of the scene. Turn this off, if you want to edit one side at a time only.
