@@ -3,7 +3,7 @@ The transform tool allows you to move, rotate and scale meshes in all 3 dimensio
 
 [![Transform Tool](http://i.imgur.com/rl3KvqBb.png)](http://i.imgur.com/rl3KvqB.png)
 
-## ![Vertex Edit](http://i.imgur.com/qiGhRPw.png) Vertex Edit (Q)
+## ![Vertex Selection](http://i.imgur.com/qiGhRPw.png) Vertex Selection (Q)
 This mode, like the mask brush, allows you to select and deselect single vertices. Drag the mouse over vertices to **unmask/select** them and hold down the CTRL key to **mask/unselect** them.
 
 [![Vertex Edit](http://i.imgur.com/JUticrPb.png)](http://i.imgur.com/JUticrP.png)
