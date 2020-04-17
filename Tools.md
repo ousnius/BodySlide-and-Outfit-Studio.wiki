@@ -1,0 +1,44 @@
+## ![Transform Tool](http://i.imgur.com/PiYJAb4.png) Transform Tool (F)
+The transform tool allows you to move, rotate and scale meshes in all 3 dimensions. Drag the **arrows to move, the circles to rotate and the cubes to scale** the selected shapes.
+
+[![Transform Tool](http://i.imgur.com/rl3KvqBb.png)](http://i.imgur.com/rl3KvqB.png)
+
+## ![Vertex Edit](http://i.imgur.com/qiGhRPw.png) Vertex Edit (Q)
+This mode, like the mask brush, allows you to select and deselect single vertices. Drag the mouse over vertices to **unmask/select** them and hold down the CTRL key to **mask/unselect** them.
+
+[![Vertex Edit](http://i.imgur.com/JUticrPb.png)](http://i.imgur.com/JUticrP.png)
+
+## Mesh Editing
+#### ![Collapse Vertex](https://i.imgur.com/xRYZ0kG.png) Collapse Vertex
+This tool allows you to click on a mesh vertex to delete. The vertex must have no more than three connections to other vertices. If it has exactly three connections, a triangle is added connecting them, so no hole is created.
+
+Before  
+![Before](https://i.imgur.com/pk6gzG4.png)  
+After  
+![After](https://i.imgur.com/o0vfLx6.png)
+
+Before  
+![Before](https://i.imgur.com/AGbioQx.png)  
+After  
+![After](https://i.imgur.com/EE1Z83T.png)
+
+#### ![Flip Edge](https://i.imgur.com/mS4jfga.png) Flip Edge
+This tool allows you to click on a mesh edge to flip. The edge must not be on the boundary of the surface or on a weld. The two triangles to either side of the edge are replaced with two new triangles such that the opposite pair of vertices is connected.
+
+Before  
+![Before](https://i.imgur.com/ghQwnKF.png)  
+After  
+![After](https://i.imgur.com/OiHwAIb.png)
+
+#### ![Split Edge](https://i.imgur.com/HpMM2LL.png) Split Edge
+This tool allows you to click on a mesh edge to split in two with a new vertex. Neighboring triangles are also split in two. The new vertex will be at the midpoint of the edge, adjusted for surface curvature.
+
+Before  
+![Before](https://i.imgur.com/MpaoHHm.png)  
+After  
+![After](https://i.imgur.com/v14SWJn.png)
+
+Before  
+![Before](https://i.imgur.com/7KHGSKR.png)  
+After  
+![After](https://i.imgur.com/PascrIx.png)
