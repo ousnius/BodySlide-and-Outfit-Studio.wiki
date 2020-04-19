@@ -1,22 +1,22 @@
 ## 5.0.4
-**Improvements:**
-- Outfit Studio: Implemented new tools: Collapse Vertex, Flip Edge and Split Edge (see wiki for details) (by sts1skj)
+### Improvements:
+- **Outfit Studio:** Implemented new tools: Collapse Vertex, Flip Edge and Split Edge (see wiki for details) (by sts1skj)
   - Icons for the new tools were provided by Hana
   - Check the wiki for details on the new tools
-- Outfit Studio: Added wireframe color selection to the settings (by ousnius)
-- Outfit Studio: Remember last selected reference template and sort them alphabetically (by ousnius)
-- Outfit Studio: Implemented new coordinates tab in the shape properties (by sts1skj)
-- Outfit Studio: Copy skin transforms with weights (by sts1skj)
-- Outfit Studio: Render FO4 skin-to-global transform and removed fake camera offset (by sts1skj)
-- Outfit Studio: Turned "Delete Unreferenced Nodes" into a manual action (by ousnius)
-- Outfit Studio: Implemented undo for delete vertices and separate vertices (by sts1skj)
-- Outfit Studio: Don't delete empty partitions before export anymore (by sts1skj)
+- **Outfit Studio**: Added wireframe color selection to the settings (by ousnius)
+- **Outfit Studio**: Remember last selected reference template and sort them alphabetically (by ousnius)
+- **Outfit Studio**: Implemented new coordinates tab in the shape properties (by sts1skj)
+- **Outfit Studio**: Copy skin transforms with weights (by sts1skj)
+- **Outfit Studio**: Render FO4 skin-to-global transform and removed fake camera offset (by sts1skj)
+- **Outfit Studio**: Turned "Delete Unreferenced Nodes" into a manual action (by ousnius)
+- **Outfit Studio**: Implemented undo for delete vertices and separate vertices (by sts1skj)
+- **Outfit Studio**: Don't delete empty partitions before export anymore (by sts1skj)
 
-**Fixes:**
-- General: Fixed vertex deletion in segments (FO4 CBBE Reduced crash) (by ousnius)
-- Outfit Studio: Fixed "Invert Selection" in Batch Build not working as intended (by ousnius)
-- Outfit Studio: Fixed some helper child nodes getting removed (by ousnius)
-- Outfit Studio: Fixed incorrect behavior of single clicks with the inflate/deflate brush (by sts1skj)
+### Fixes:
+- **General**: Fixed vertex deletion in segments (FO4 CBBE Reduced crash) (by ousnius)
+- **Outfit Studio**: Fixed "Invert Selection" in Batch Build not working as intended (by ousnius)
+- **Outfit Studio**: Fixed some helper child nodes getting removed (by ousnius)
+- **Outfit Studio**: Fixed incorrect behavior of single clicks with the inflate/deflate brush (by sts1skj)
 
 ## 5.0.3
 - General: Support UTF-16 paths for config files.
