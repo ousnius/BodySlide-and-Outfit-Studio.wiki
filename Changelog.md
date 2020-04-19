@@ -1,3 +1,10 @@
+## 5.0.5
+### Fixes:
+- **BodySlide**: Fixed crash when zapping with preview opened up.
+- **Outfit Studio**: Fixed wireframe being affected by alpha treshold.
+- **Outfit Studio**: Fixed several crashes when deleting vertices or using the new tools.
+- **Outfit Studio**: Fixed X-Mirror not reactivating and its toolbar appearance.
+
 ## 5.0.4
 ### Improvements:
 - **Outfit Studio:** Implemented new tools: Collapse Vertex, Flip Edge and Split Edge (see wiki for details) (by sts1skj)
