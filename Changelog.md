@@ -1,3 +1,11 @@
+## 5.0.6
+### Fixes:
+- **BodySlide**: Fixed preview crashing for meshes without UVs when using a slider.
+- **Outfit Studio**: Fixed UVs and more being lost after vertex deletions for LE.
+- **Outfit Studio**: Fixed slider corruption when using Split Edge after loading a reference.
+- **Outfit Studio**: Fixed potential crashes when undoing changes (AABB tree data being lost).
+- **Outfit Studio**: Fixed several conflicts between the UV editor and the main renderer.
+
 ## 5.0.5
 ### Fixes:
 - **BodySlide**: Fixed crash when zapping with preview opened up.
