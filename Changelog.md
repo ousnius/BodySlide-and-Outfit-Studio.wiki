@@ -1,3 +1,20 @@
+## 5.0.7
+### Improvements:
+- **Outfit Studio**: Implemented "Copy Geometry" (merging shapes) with error checking (by sts1skj).
+- **Outfit Studio**: UV Edit - Added box deselection while holding the Alt key.
+- **Outfit Studio**: UV Edit - Added "Invert Selection".
+- **Outfit Studio**: UV Edit - Added vertex selection tool (Alt to deselect).
+- **Outfit Studio**: UV Edit - Added "Select Less/More" action (A and D keys) for UV islands.
+- **Outfit Studio**: Implemented two toolbars and split up the existing tools.
+- **Outfit Studio**: Partitions/segments now render as sub meshes for better color indication.
+- **Outfit Studio**: Minor frame performance improvements.
+
+### Fixes:
+- **Outfit Studio**: Fixed various bugs of Split Edge (by sts1skj).
+- **Outfit Studio**: Fixed trimming of FO4 material paths in the shape properties.
+- **Outfit Studio**: Fixed crash with static meshes when adding triangles (Split Edge, Flip Edge).
+- **Outfit Studio**: Fixed saving meshes with partitions that make use of strips.
+
 ## 5.0.6
 ### Fixes:
 - **BodySlide**: Fixed preview crashing for meshes without UVs when using a slider.
