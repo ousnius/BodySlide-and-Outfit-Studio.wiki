@@ -22,6 +22,7 @@
 * [[Tools]]
 * [[Shape Properties]]
 * [[Defining reference templates|Reference Templates]]
+* [[Mesh Editing Examples (intermediate and advanced)|Mesh Editing Examples (intermediate and advanced)]]
 
 ## Videos
 * [In-depth installation and usage guide for BodySlide](https://www.youtube.com/watch?v=Wkwtgp3x25s) by Gopher
