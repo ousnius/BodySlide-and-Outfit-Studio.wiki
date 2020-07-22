@@ -2,12 +2,14 @@ Written by sts1skj for Outfit Studio 5.0.7.
 
 * [Example 1 (Intermediate): Collapsing a vertex with more than three connections](#example-1-intermediate-collapsing-a-vertex-with-more-than-three-connections)
 * [Example 2 (Intermediate): Closing a one-triangle hole](#example-2-intermediate-closing-a-one-triangle-hole)
-* [Example 3](#example-3-intermediate-creating-a-one-triangle-hole)
-* [Example 4](#example-4-advanced-regularizing-a-mesh-to-remove-texture-distortion)
-* [Example 5](#example-5-advanced-cutting-out-a-lattice)
-* [Example 6](#example-6-advanced-refining-a-coarse-low-polygon-region)
-* [Example 7](#example-7-advanced-restoring-a-small-accidentally-deleted-portion-of-a-surface)
-* [Example 8](#example-8-advanced-smoothing-a-surface-by-shortening-edges-with-edge-flipping)
+* [Example 3 (Intermediate): Creating a one-triangle hole](#example-3-intermediate-creating-a-one-triangle-hole)
+* [Example 4 (Advanced): Regularizing a mesh to remove texture distortion](#example-4-advanced-regularizing-a-mesh-to-remove-texture-distortion)
+* [Example 5 (Advanced): Cutting out a lattice](#example-5-advanced-cutting-out-a-lattice)
+* [Example 6 (Advanced): Refining a coarse, low-polygon region](#example-6-advanced-refining-a-coarse-low-polygon-region)
+* [Example 7 (Advanced): Restoring a small accidentally-deleted portion of a surface
+](#example-7-advanced-restoring-a-small-accidentally-deleted-portion-of-a-surface)
+* [Example 8 (Advanced): Smoothing a surface by shortening edges with edge-flipping
+](#example-8-advanced-smoothing-a-surface-by-shortening-edges-with-edge-flipping)
 
 ***
 ### Example 1 (Intermediate): Collapsing a vertex with more than three connections
