@@ -1,3 +1,17 @@
+## 5.1.0
+### Improvements:
+- **BodySlide**: Remember last choices that were made in the batch build override dialog.
+- **BodySlide**: Added double-click functionality to rename a group in the group manager.
+- **Outfit Studio**: Implemented "Undiff Brush" to selectively remove slider data (move vertices towards base position).
+
+### Fixes:
+- **BodySlide**: Fixed several issues with encoded characters in game data path.
+- **BodySlide**: Fixed loading presets from folders with UTF-16 encoded characters.
+- **BodySlide**: Fixed command-line group build not having all presets available.
+- **Outfit Studio**: Fixed UV editor only saving changes for the currently selected vertices.
+- **Outfit Studio**: Fixed crash when changing the shape type of the reference.
+- **Outfit Studio**: Fixed close vertices sometimes not welding.
+
 ## 5.0.7
 ### Improvements:
 - **Outfit Studio**: Implemented "Copy Geometry" (merging shapes) with error checking (by sts1skj).
