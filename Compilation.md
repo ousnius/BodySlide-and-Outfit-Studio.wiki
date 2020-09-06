@@ -1,7 +1,7 @@
 ## Compilation Requirements:
 * Microsoft Visual C++ 2017 or later
 * wxWidgets 3.1.3 or later
-* FBX SDK 2019.5 for VS 2017 (or matching VS version)
+* FBX SDK 2019.5 for VS 2017 (or matching VS version): https://www.autodesk.com/developer-network/platform-technologies/fbx-sdk-2019-5
 
 ## Compilation with Visual Studio:
 1. Download the wxWidgets source archive from https://www.wxwidgets.org/
