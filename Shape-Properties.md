@@ -42,3 +42,11 @@ This tab lets you **assign extra data information** to the shape, such as **NiSt
 * **NiIntegerExtraData**: Lets you store numbers as a value.
 
 These can then be used later on by certain game features and third party plugins or software.
+
+## Coordinates
+Here you can change or clear the **global-to-skin transform** of a shape.
+This is the difference between the static and skinned position/rotation/scale of a shape.
+
+To clear the global-to-skin transform, first make sure the mesh is correctly aligned. Then, set the origin to 0,0,0 and make sure the checkbox "_Recalculate geometry's coordinates so it doesn't move_" is checked.
+
+FO4 meshes don't store this transform in the file, so it is guessed based on existing bone positions. It shouldn't be cleared as "under-the-ground" meshes make for a higher precision in FO4 (unskinned vertex position).
