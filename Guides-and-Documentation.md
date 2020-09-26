@@ -12,6 +12,7 @@
 * [[Packing projects for sharing]]
 * [[Making a new conversion reference]]
 * [[Making a new conversion reference (external tools)]]
+* [[Clearing all transforms]]
 
 #### Documentation
 * [[Keyboard Shortcuts]]
