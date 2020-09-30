@@ -1,3 +1,20 @@
+## 5.2.0
+### Improvements:
+- **Outfit Studio**: Added axis selection to conform along specific axes only.
+- **Outfit Studio**: Added "No Squeeze" conform option.
+- **Outfit Studio**: Improved close confirmation of group manager.
+- **Outfit Studio**: Added checks for applying geometry transforms for OBJ and FBX import/export.
+- **Outfit Studio**: Reference templates that load multiple shapes now keep all slider data external.
+- **Outfit Studio**: Don't copy slider data into the project when toggling subindex/dynamic.
+- **Outfit Studio**: Allow loading multiple files from the command line.
+
+### Fixes:
+- **Outfit Studio**: Fixed inconsistent weighting in-game after using the smooth weight brush without normalization.
+- **Outfit Studio**: Fixed custom bone transforms not updating when changing global transform.
+- **Outfit Studio**: Improved rounding precision for rendering bone transforms.
+- **Outfit Studio**: Fixed shape renaming for FBX import.
+- **Outfit Studio**: Fixed rare crashes after deleting shapes.
+
 ## 5.1.0
 ### Improvements:
 - **BodySlide**: Remember last choices that were made in the batch build override dialog.
