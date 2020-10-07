@@ -8,5 +8,5 @@ Sometimes, when meshes are aligned in Outfit Studio **but transforms aren't deal
 
 ### One way to clear them is to:
 1. Make sure the shapes appear correctly aligned with a clean reference mesh (such as the body) in Outfit Studio. If they do not, use the transform tool or "Shape -> Move" to align them.
-2. Then, clear the global-to-skin transform by going to the shape properties of each individual shape and setting the origin/rotation to 0,0,0 and the scale to 1.0. Make sure the "_Recalculate geometry's coordinates so it doesn't move_" is checked and click OK. Repeat this for each shape.
+2. Then, clear the global-to-skin transform by going into the [[Shape Properties]] ("Coordinates" tab) of each individual shape and setting the origin/rotation to 0,0,0 and the scale to 1.0. Make sure the "_Recalculate geometry's coordinates so it doesn't move_" is checked and click OK. Repeat this for each shape.
 3. To update bone transforms and clear the static shape transforms, use the "Edit -> Reset Transforms" command once (it affects all shapes).
