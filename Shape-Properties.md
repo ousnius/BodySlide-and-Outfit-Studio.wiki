@@ -3,11 +3,12 @@ When you double-click on an entry in the shape list in Outfit Studio, or use the
 
 The properties only apply to the shape the dialog was opened for. Another term for shape would be mesh or object.
 
-There are currently the following three tabs in the shape properties dialog. Click the images for a full view.
+There are currently the following four tabs in the shape properties dialog. Click the images for a full view.
 
 [![Shader](http://i.imgur.com/R4ao6aKb.png)](http://i.imgur.com/R4ao6aK.png)
 [![Geometry](http://i.imgur.com/50BYgYZb.png)](http://i.imgur.com/50BYgYZ.png)
 [![Extra Data](http://i.imgur.com/SGoo36jb.png)](http://i.imgur.com/SGoo36j.png)
+[![Coordinates](https://i.imgur.com/ApCWZwqb.png)](https://i.imgur.com/ApCWZwq.png)
 
 ## Shader
 * **Name/Material:** The text field at the top of the shader tab lets you set a **shader name**. For Fallout 4, the shader name is used as the file path to the BGSM/BGEM material file instead. In other games, the shader name is usually empty, but you can still set it here.
