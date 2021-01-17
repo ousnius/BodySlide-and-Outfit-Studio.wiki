@@ -1,3 +1,29 @@
+## 5.3.0
+### Improvements:
+- **General**: Added ability for modders to lock individual normals through a NiIntegersExtradata "LOCKEDNORM" in the NIF.
+- **Outfit Studio**: Added slider filter (search bar).
+- **Outfit Studio**: Added "Mask Weighted Vertices" for currently selected bones in the bones tab.
+- **Outfit Studio**: Added basic node rendering (bones or other NiNodes). Can be activated in the toolbar.
+- **Outfit Studio**: Added basic floor rendering. Can be activated in the toolbar.
+- **Outfit Studio**: Added button to permanently apply a pose to meshes.
+- **Outfit Studio**: Added outfit/project filter to Group Manager and Pack Projects dialogs.
+- **Outfit Studio**: Added ability to copy shader/texture paths/alpha properties from another shape in the shape properties.
+- **Outfit Studio**: Added warning when vertex or triangle count is exceeded from OBJ/FBX import.
+- **Outfit Studio**: Changed OBJ import to always start out as static meshes. Copying or painting weights will make them skinned.
+- **Outfit Studio**: Changed each brush to remember its own x-mirror setting now.
+- **Outfit Studio**: Changed "Reset Transforms" to apply global transform to prevent some shapes from moving out of place.
+
+### Fixes:
+- **Rendering**: Fixed some textures not repeating correctly for coordinates outside of the 0-1 range.
+- **Outfit Studio**: Fixed rare crashes while brushing and undoing.
+- **Outfit Studio**: Fixed deleting/separating vertices on reference not making slider data local (corrupted sliders).
+- **Outfit Studio**: Fixed wrong skinning when exporting only the selected shapes after having deleted vertices.
+- **Outfit Studio**: Fixed duplicated/separated shapes not using newly painted or copied weights of the source.
+- **Outfit Studio**: Limit normals updating while brushing for better performance on slower systems.
+- **Outfit Studio**: Fixed gaps in segments causing the segmentation to be applied incorrectly (FO4).
+- **Outfit Studio**: Fixed not being able to enter SSF file path correctly using the keyboard (FO4).
+- **Outfit Studio**: Fixed some rare transforms causing invisible meshes.
+
 ## 5.2.0
 ### Improvements:
 - **Outfit Studio**: Added axis selection to conform along specific axes only.
