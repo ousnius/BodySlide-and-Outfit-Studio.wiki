@@ -1,3 +1,11 @@
+## 5.3.1
+### Improvements:
+- **General**: Added advanced "Project Path" setting to control where data (projects, presets, ...) is loaded from and saved to.
+
+### Fixes:
+- **Outfit Studio**: Fixed modifier keys and capslock not working in certain dialogs.
+- **Outfit Studio**: Fixed floor and nodes not showing when loading project too early.
+
 ## 5.3.0
 ### Improvements:
 - **General**: Added ability for modders to lock individual normals through a NiIntegersExtradata "LOCKEDNORM" in the NIF.
