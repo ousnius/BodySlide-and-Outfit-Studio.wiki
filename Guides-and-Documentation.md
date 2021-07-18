@@ -22,6 +22,7 @@
 * [[Brushes]]
 * [[Tools]]
 * [[Shape Properties]]
+* [[Merging Geometry]]
 * [[Defining reference templates|Reference Templates]]
 * [[Mesh Editing Examples (intermediate and advanced)|Mesh Editing Examples (intermediate and advanced)]]
 
