@@ -1,3 +1,55 @@
+## 5.4.0
+### New Features:
+- **General**: Added Oblivion as a target game.
+- **Outfit Studio**: Added shortcut 'Ctrl+Space' to enter slider edit mode.
+- **Outfit Studio**: Added shortcut 'Ctrl+Mouse Wheel' to quickly move between sliders.
+- **Outfit Studio**: Added ability to name and save poses to XML files. Pose files can be shared with others.
+- **Outfit Studio**: Store recently loaded projects for quick loading.
+- **Outfit Studio**: Added search filter to the bones tab.
+- **Outfit Studio**: Added ability to change the camera rotation center (shortcut 'Shift+R').
+- **Outfit Studio**: Hold the 'ALT' key and right-click-drag a vertex to make it the camera rotation center.
+- **Outfit Studio**: Added "Show Bones" (shortcut 'Shift+B') for rendering active bone connections.
+- **Outfit Studio**: Added "solid" conforming mode for small solid parts.
+
+### Improvements:
+- **General**: Added French translation by Hana.
+- **BodySlide**: Load slider data when preview is opened only (performance improvement).
+- **BodySlide CLI**: /gbuild command can now contain multiple group names separated by a comma.
+- **BodySlide CLI**: /targetdir was missing the last backslash on Windows (escaping issue).
+- **BodySlide CLI**: UI and last active outfit aren't loaded anymore before building via CLI.
+- **Outfit Studio**: Redesign brush settings as a popup window (shortcut 'Space' key).
+- **Outfit Studio**: Added unsaved changes indicator and warning dialog.
+- **Outfit Studio**: Respect mask on reference shape when conforming sliders.
+- **Outfit Studio**: Added shortcuts '1' to '5' to the UV editor.
+- **Outfit Studio**: Highlight UV seam edges while the UV editor is open.
+- **Outfit Studio**: Remember last used standard tool when switching tabs.
+- **Outfit Studio**: Added labels showing total and selected shapes bone counts.
+- **Outfit Studio**: Added button to open slider properties in slider edit.
+- **Outfit Studio**: Added undo/redo buttons to the toolbar.
+- **Outfit Studio**: "Move/Rotate/Scale Shape" and moving a vertex with 'V' are now undoable.
+- **Outfit Studio**: Added origin selection to "Rotate/Scale Shape" dialogs.
+- **Outfit Studio**: "Rotate Shape" dialog can now be used on slider data.
+- **Outfit Studio**: Added X/Y/Z mirror to the "Move Shape" dialog.
+- **Outfit Studio**: Allow saving to sub dirs of "SliderSets" with the save project dialog.
+
+### Fixes:
+- **Outfit Studio**: Fixed rig for FBX exports (orientation = YZX).
+- **Outfit Studio**: Fixed some rotations not being rendered correctly.
+- **Outfit Studio**: Rendering fixes for alpha blending and culling.
+- **Outfit Studio**: Fixed DEL key not working in some text fields.
+- **Outfit Studio**: Sync mirror states of the main brushes.
+- **Outfit Studio**: Fixed "Move Vertex" function for X axis values in slider edit.
+- **Outfit Studio**: Fixed multiple zaps getting created with multiple shapes selected.
+- **Outfit Studio**: Fixed "Mask Affected" crash when slider data mismatches vertex count.
+- **Outfit Studio**: Prevent using transform tool with non-zero sliders outside of slider edit.
+- **Outfit Studio**: Improve handling of seam/lock normals checkboxes for shape multi-select.
+
+### Other Changes:
+- **Outfit Studio**: Changed "Show Nodes" shortcut to 'Shift+N'.
+- **Outfit Studio**: Changed shape visibility shortcut from 'G' to 'E' and added floor grid shortcut 'G'.
+- **Outfit Studio**: Moved "Apply to Mesh" pose button and added more confirmation dialogs.
+- **Outfit Studio**: Added confirmation dialogs for unapplied changes in partition/segment tab.
+
 ## 5.3.1
 ### Improvements:
 - **General**: Added advanced "Project Path" setting to control where data (projects, presets, ...) is loaded from and saved to.
