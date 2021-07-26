@@ -1,3 +1,17 @@
+## 5.4.1
+### Improvements:
+- **Outfit Studio**: Improved new brush settings popup. Location is now fixed by default. ESC or Space keys will close it.
+- **Outfit Studio**: Added setting for opening brush popup near the mouse cursor.
+- **Outfit Studio**: Added shortcuts for deleting vertices (Shift+Del) and separating vertices (Shift+S).
+- **Outfit Studio**: Allow editing static shape transform in shape properties.
+
+### Fixes:
+- **Outfit Studio**: Fixed .osp location when saving projects with relative paths.
+- **Outfit Studio**: Fixed crash when moving cursor too soon after loading project while holding the right mouse button.
+- **Outfit Studio**: Fixed loading FO4 meshes with BSClothExtraData blocks.
+- **Outfit Studio**: Fixed various issues with the pending changes indicator/dialog.
+- **Outfit Studio**: Fixed texture plane in the UV editor.
+
 ## 5.4.0
 ### New Features:
 - **General**: Added Oblivion as a target game.
