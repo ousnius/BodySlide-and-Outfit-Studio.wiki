@@ -1,3 +1,11 @@
+## 5.4.2
+### Fixes:
+- **BodySlide**: Fixed slider data not being applied for "Build" without having opened the preview.
+- **Outfit Studio**: Fixed deletion of unused nodes.
+- **Outfit Studio**: Fixed crash due to out-of-bounds slider data on certain references.
+- **Outfit Studio**: Fixed checks for maximum vertex/triangle counts on OBJ import.
+- **Outfit Studio**: Fixed coordinates display of highlighted point (vertex under brush).
+
 ## 5.4.1
 ### Improvements:
 - **Outfit Studio**: Improved new brush settings popup. Location is now fixed by default. ESC or Space keys will close it.
