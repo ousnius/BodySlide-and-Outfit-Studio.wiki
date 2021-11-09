@@ -1,13 +1,13 @@
 ## Compilation Requirements:
-* Microsoft Visual C++ 2017 or later
-* wxWidgets 3.1.3 or later
-* FBX SDK 2019.5 for VS 2017 (or matching VS version):  
-https://www.autodesk.com/developer-network/platform-technologies/fbx-sdk-2019-5
+* Microsoft Visual C++ 2019 or later
+* wxWidgets 3.1.5 or later
+* FBX SDK 2020.2.1 for VS 2019 (or matching VS version):  
+https://www.autodesk.com/developer-network/platform-technologies/fbx-sdk-2020-2-1
 
 ## Compilation with Visual Studio:
 1. Download the wxWidgets source archive from https://www.wxwidgets.org/
 2. Unpack it into a folder **wxWidgets** in your projects directory.
-3. Open up **..\wxWidgets\build\msw\wx_vc15.sln** or similar in Visual Studio.
+3. Open up **..\wxWidgets\build\msw\wx_vc16.sln** or similar in Visual Studio.
 4. Set **/MTd** for the **Debug**, both **Win32** and **x64**, configurations of all projects in the solution.
 5. Set **/MT** for the **Release**, both **Win32** and **x64**, configurations of all projects in the solution.
 6. Build the **Debug** and **Release** configurations of the solution.
