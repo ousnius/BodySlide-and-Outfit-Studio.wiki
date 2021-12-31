@@ -1,12 +1,12 @@
 ## Installation
-Simply download the program from one of its mod pages and extract it to your game's data folder.
+Simply download the program to your mod manager from one of its mod pages on Nexus Mods.
 
-Making use of mod managers is recommended, as well as keeping the program in the default folder provided with the download for the specific game, as this will make installing addons easier.
+Manual installationg is possible, but making use of mod managers is recommended, as well as keeping the program in the default folder provided with the download for the specific game, as this will make installing addons easier.
 
 Before trying to configure the program, make sure you have set up a proper installation.
 
-* When using mod managers, please follow the instructions provided on the mod pages for running BodySlide.
-* Generally, make sure to read the description of the mod page you downloaded BodySlide from.
+* When using mod managers, please follow the following instructions for installing and running BodySlide.
+* Generally, make sure to read the description of the mod page you downloaded BodySlide or a body mod from.
 
 ***
 
