@@ -1,3 +1,6 @@
+## General
+* [[Installation and Settings]]
+
 ## BodySlide
 #### Documentation
 * [[Group Manager]]
