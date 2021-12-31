@@ -8,6 +8,35 @@ Before trying to configure the program, make sure you have set up a proper insta
 * When using mod managers, please follow the instructions provided on the mod pages for running BodySlide.
 * Generally, make sure to read the description of the mod page you downloaded BodySlide from.
 
+***
+
+#### Manual Installation
+1. Simply download the file and extract into your game installation's "Data" folder using 7-zip.
+2. Make sure the folder structure is correct: "_\<game folder\>/Data/CalienteTools/BodySlide"_ for Skyrim and "_\<game folder\>/Data/Tools/BodySlide"_ for FO4/others.
+3. After you're done, the executable for you to launch can be found in aforementioned folder.
+
+#### Vortex
+1. Download and install the archive to Vortex like you would do with any other mod and enable it.
+2. Make sure your Vortex deploys correctly by clicking the "Deploy Mods" toolbar button in the "Mods" section.
+3. In the dashboard, go to "Add Tool".
+4. In the "Target" field, choose the "BodySlide x64.exe" file from your game installation's real data folder, **NOT** the Vortex mods folder: _"\<game folder\>/Data/CalienteTools/BodySlide"_ for Skyrim and _"\<game folder\>/Data/Tools/BodySlide"_ for FO4/others.
+5. Install any BodySlide addons such as body mods and outfits to Vortex as well.
+
+[GIF of the Vortex installation process](https://staticdelivery.nexusmods.com/mods/1704/images/201/201-1537370120-1864925415.gif)
+
+#### Mod Organizer
+1. Download and install the archive to MO like you would do with any other mod and enable it.
+2. Add a shortcut to the "BodySlide x64.exe" file from the "Data" tab and set it to run from your game's real data folder, **NOT** the MO mods folder: _"\<game folder\>/Data/CalienteTools/BodySlide"_ for Skyrim and _"\<game folder\>/Data/Tools/BodySlide"_ for FO4/others.
+3. Install any BodySlide addons such as body mods and outfits to MO as well.
+
+#### Troubleshooting
+* Make sure you've installed the body mod for the matching game (download CBBE SE for Skyrim SE/AE, not CBBE LE).
+* If using mod managers such as Vortex and MO, first confirm that other mods are generally working in-game.
+* If using mod managers such as Vortex and MO, set up your BodySlide shortcut to point to the real game folder (Steam folder) instead of the Vortex/MO specific mods folders.
+* For further help with mod managers, please ask for guidance in their respective communities.
+
+***
+
 ## Target Game
 When running the executable for the first time, the following dialog window will show.
 
