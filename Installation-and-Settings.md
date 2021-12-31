@@ -61,6 +61,9 @@ This path is supposed to point to the "Data" folder of the active target game. I
 **Advanced: Output Path**  
 Optional override for the path to build output files to. When filled, the game data path is used to load resources from and the output path is used for building in BodySlide.
 
+**Advanced: Project Path**  
+Optional override for the path to load files related to BodySlide projects from. If empty, the executable's directory will be used instead.
+
 ### General
 **Override Warning**  
 Enables or disables the selection dialog that appears when multiple projects in a batch build are overriding the same output files.
