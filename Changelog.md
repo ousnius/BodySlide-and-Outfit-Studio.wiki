@@ -1,3 +1,49 @@
+## 5.5.0
+### Improvements:
+- **General**: Performance optimizations and platform updates. (@daz001, @ousnius)
+- **General**: Improved loading times of outfits/projects. (@daz001, @ousnius)
+- **BodySlide**: Show conflicts for outfits with the same output path. (@Iloei)
+- **BodySlide**: Batch Build options with already resolved conflicts are unchecked by default. (@ousnius)
+- **BodySlide**: Added (de)selection text field to batch build override dialog. (@ousnius)
+- **BodySlide**: Reintroduce regex outfit filtering as an option in the context menu. (@ousnius)
+- **BodySlide**: "Save Preset" is now greyed out when there's no changes to sliders. (@ousnius)
+- **BodySlide**: Added several hotkeys:
+  - F5 = refresh outfit list from disk
+  - PgUp = go to previous preset
+  - PgDown = go to next preset
+  - Ctrl+A = clear search filters
+  - Ctrl+PgUp = go to previous outfit
+  - Ctrl+PgDown = go to next outfit
+  - Ctrl+O = open project in Outfit Studio
+  - Ctrl+S = save changes to preset
+  - Ctrl+Alt+S = save new preset
+  - Ctrl+G = open group manager
+  - Ctrl+P = open preview
+- **Outfit Studio**: Improve brush settings popup (wider, text fields, better dismiss handling). (@ousnius)
+- **Outfit Studio**: Added "Refine Mesh" command for increasing poly count to the shape menu. (@sts1skj)
+- **Outfit Studio**: Added "File -> Convert / Replace Reference" wizard. (@daz001)
+- **Outfit Studio**: Added import dialog with OSD/TRI files to allow choosing sliders. (@daz001)
+- **Outfit Studio**: Added toggle for rendering vertex colors outside of "Colors" tab. (@daz001)
+- **Outfit Studio**: Added "Alpha Test" and "Alpha Blend" toggles to the shape properties. (@daz001)
+- **Outfit Studio**: Added "Merge Zaps" and "Merge Sliders" options to the Load Reference dialog. (@daz001)
+- **Outfit Studio**: Added "Max Value" clamp slider for the vertex alpha brush. (@daz001)
+
+### Fixes:
+- **BodySlide**: Fixed changing slider using text field not marking slider as "changed" for builds. (@ousnius)
+- **Outfit Studio**: Fixed saving project with subfolders in "SliderSets" (again). (@ousnius)
+- **Outfit Studio**: Fixed slider data sometimes being partially lost when merging geometry. (@ousnius)
+- **Outfit Studio**: Several fixes for merging sliders. (@daz001, @ousnius)
+- **Outfit Studio**: Fixes for vertex collapse tool. (@ousnius)
+- **Outfit Studio**: Fixed applying segments with empty segment(s) at the end (FO4). (@ousnius)
+- **Outfit Studio**: Fixed order of "Recent Projects" list sometimes being inverted. (@ousnius)
+
+### Other Changes:
+- **BodySlide**: Activate rendering of vertex colors by default. (@daz001)
+- **Outfit Studio**: Increased size of the shape textures dialog/grid. (@daz001)
+- **Outfit Studio**: Improved interpolation of progress bars (@daz001)
+- **Outfit Studio**: Disable specular strength field for FO3/NV. (@ousnius)
+- **Outfit Studio**: Reduce lighting interpolation artifacts in rendering. (@Candoran2)
+
 ## 5.4.2
 ### Fixes:
 - **BodySlide**: Fixed slider data not being applied for "Build" without having opened the preview.
