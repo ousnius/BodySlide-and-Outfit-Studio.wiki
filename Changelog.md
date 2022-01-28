@@ -1,3 +1,7 @@
+## 5.5.1
+### Fixes:
+- **General**: Fixed language warning on startup. (@ousnius)
+
 ## 5.5.0
 ### Improvements:
 - **General**: Performance optimizations and platform updates. (@daz001, @ousnius)
