@@ -1,8 +1,8 @@
 ## 5.5.2
 ### Fixes:
-- **General**: Fixed crash when building/saving some NIF files.
-- **Outfit Studio**: Fixed not being able to reorder shapes (didn't save).
-- **Outfit Studio**: Further improved brush settings popup dismissal.
+- **General**: Fixed crash when building/saving some NIF files. (@ousnius)
+- **Outfit Studio**: Fixed not being able to reorder shapes (didn't save). (@ousnius)
+- **Outfit Studio**: Further improved brush settings popup dismissal. (@ousnius)
 
 ## 5.5.1
 ### Fixes:
