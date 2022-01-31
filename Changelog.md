@@ -1,3 +1,9 @@
+## 5.5.2
+### Fixes:
+- **General**: Fixed crash when building/saving some NIF files.
+- **Outfit Studio**: Fixed not being able to reorder shapes (didn't save).
+- **Outfit Studio**: Further improved brush settings popup dismissal.
+
 ## 5.5.1
 ### Fixes:
 - **General**: Fixed language warning on startup. (@ousnius)
