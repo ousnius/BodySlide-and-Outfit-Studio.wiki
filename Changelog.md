@@ -1,3 +1,26 @@
+## 5.6.1
+### New:
+- **BodySlide**: Zap options are now remembered for each outfit (including batch builds).
+- **OS**: Implemented disabling of undo history for masking actions (see settings).
+- **Rendering**: Perspective view option is now stored in the settings.
+
+### Improvements:
+- **OS**: Allow merging geometry with mismatching cut offsets (FO4).
+- **OS**: Made color brush respect the current mask.
+
+### Fixes:
+- **BodySlide**: Fixed slider names when multiple files are adding to one category.
+- **OS**: Fixed slider data corruption when merging sliders with mismatching reference.
+- **OS**: Fixed applying a pose causing slight distortion on the mesh.
+- **OS**: Fixed loading NiSkinData w/o vertex weights but Num Vertices > 0.
+- **OS**: Fixed block pointers sometimes not updating when cloning.
+- **OS**: Fixed brush strength of smooth mask brush (shift key).
+- **OS**: Fixed slider effect/checkbox not being set when having many sliders.
+- **Rendering**: Fixed alpha testing being rendered for all meshes.
+
+### Other Changes:
+- Updated Turkish translation. (@predaturk)
+
 ## 5.6.0
 ### New:
 - **General**: Added support for NIF file version 155. (@ousnius)
