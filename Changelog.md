@@ -1,3 +1,12 @@
+## 5.6.2
+### New:
+- **BodySlide**: Added a slider filter to search by name or category.
+- **OS**: Allow editing some shape properties for multiple selected shapes.
+
+### Fixes:
+- **BodySlide**: Fixed preview not clearing the previous outfit.
+- **OS**: Fixed UV editor not rendering anymore (issue with UI framework).
+
 ## 5.6.1
 ### New:
 - **BodySlide**: Zap options are now remembered for each outfit (including batch builds).
