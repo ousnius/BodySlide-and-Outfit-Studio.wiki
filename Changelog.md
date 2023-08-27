@@ -1,3 +1,14 @@
+## 5.6.3
+### New:
+- **OS**: Added way to add multiple custom bones in a parent chain at once.
+- **OS**: Added "Double Sided" checkbox to shape properties.
+- **OS**: Include loaded loose file name in window title.
+
+### Fixes:
+- **BodySlide**: Fixed toggles for zaps that are zapped by default.
+- **OS**: Fixed OBJ and FBX import preview not rendering (issue with UI framework).
+- **OS**: Fixed stuttering in UV editor and import previews.
+
 ## 5.6.2
 ### New:
 - **BodySlide**: Added a slider filter to search by name or category.
