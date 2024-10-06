@@ -1,3 +1,60 @@
+## 5.7.0
+### New Features:
+- **General**: Added support for the new BA2 archive versions of FO4 and SF.
+- **Bodyslide**: List only outfits with zap options using 'Filter -> Has Zap Options'.
+- **BodySlide**: Open the 'ShapeData' folder of the current outfit in file explorer using 'Filter -> Browse outfit folder...'.
+- **OS**: Brush settings are now remembered between sessions. A 'Reset' button has been added.
+- **OS**: Inflate or deflate a mesh or slider along its normals.
+- **OS**: Mask the UV editor selection in the main viewport (select by UV).
+- **OS**: Added 'Slider -> Clone Slider' to clone existing sliders.
+- **OS**: Added 'Edit -> Disable Normals Calculation' to lock all mesh normals.
+  - Unlike 'Lock Normals', this does not lock normals in BodySlide.
+  - This option remains active between Outfit Studio sessions (stored in config).
+- **OS**: Allow adjustment of the seam smoothing angle for mesh normals on a per-shape basis.
+- **OS**: Added project option to keep fully zapped shapes in the BodySlide-built NIF file.
+  - Useful when the shape order and count matters, like for retextures using texture sets.
+- **OS**: Added project option to prevent writing body morph .tri files when building.
+- **OS**: Utilize 'SliderMinimum' and 'SliderMaximum' config settings in Outfit Studio.
+- **OS**: Show a gradient on meshes when hovering over a slider while holding the CTRL key.
+- **OS**: Support multiple reference data folders for new projects.
+  - References with external extra sliders (second data folder) would lose the link to slider data when saved as new projects. This affected The Wasteland Body (TWB).
+  - Both data folders are linked to the reference shape in the resulting outfit project now, so the link is not lost.
+- **OS**: Partial Starfield support:
+  - Import NIF and mesh files (export and skinning not supported).
+  - Import/export morph.dat files (custom normals and vertex colors not supported).
+  - Searches for mesh files in BA2 archives.
+  - No loading of materials or textures.
+
+### Improvements:
+- **General**: Enhanced startup performance with faster BSA/BA2 loading.
+- **BodySlide**: Enabled multi-selection in the group filter dialog using the spacebar.
+- **OS**: Account for gradient masking when conforming to sliders.
+  - Lower mask values now blend the old morph with the new one based on the mask factor.
+  - This allows partial adjustments or the use of multiple references.
+- **OS**: Improved X-mirroring for the move brush on centered vertices.
+- **OS**: Multi-select slider checkboxes by holding the Shift key.
+- **OS**: Apply posing to unpresent bones when selecting a saved pose.
+- **OS**: Improved XYZ mirroring of shapes:
+  - Added an option to swap left/right (L/R) bones when mirroring along the X-axis.
+  - Mirroring shapes is now included in the undo history.
+- **OS**: Retain masks when using 'Shape -> Set Reference'.
+- **OS**: Remove empty diffs after using the undiff brush for cleaner slider data.
+- **OS**: Set the environment mapping shader flag when changing shader type in shape properties.
+- **OS**: Automatically check the 'Show Pose' checkbox when changing poses or values.
+- **OS**: Changed the hotkey for deleting sliders from 'Delete' to 'CTRL+Delete'.
+
+### Fixes:
+- **General**: Resolved various NIF-related issues with FO76 and older Oblivion files.
+- **BodySlide**: Fixed zap toggles of saved zap choices not applying during batch builds.
+- **BodySlide**: Prevent headpart/CharGen .tri files from being replaced by body morph files during the build process.
+- **OS**: Fixed mesh actions unintentionally adding new data, like vertex colors.
+- **OS**: Fixed incorrect shape order when exporting only selected shapes.
+- **OS**: Fixed a rare crash in the brush collision code.
+- **OS**: Fixed crash when adding shader to geometry types that cannot have a shader.
+- **OS**: Fixed locked normal indices (NiIntegersExtraData) being ignored for NiTriShapeData.
+- **OS**: Fixed archive blacklisting in Outfit Studio for better startup performance.
+- **OS**: Oblivion: Use NiSkinInstance over BSDismemberSkinInstance and hide unused 'Partitions' tab.
+
 ## 5.6.3
 ### New:
 - **OS**: Added way to add multiple custom bones in a parent chain at once.
