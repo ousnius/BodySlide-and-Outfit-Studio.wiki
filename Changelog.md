@@ -1,7 +1,45 @@
+## 5.7.1
+### New Features:
+- **General**: Enable Windows DPI awareness in manifest (PerMonitorHighDPIAware).
+- **BodySlide**: Added preset filter.
+- **BodySlide**: Added buttons to jump to slider categories in the list.
+- **BodySlide**: New output conflict dialog with (just) slightly better UX.
+- **OS**: Load Reference: Option to not append new sliders that are not already in the list.
+- **OS**: Added vertex color picker and mask similar vertex colors.
+  - Press 'V' key in bones tab to pick a vertex color from a mesh.
+- **OS**: Split edges while holding shift to disable curvature/smoothing.
+- **OS**: Added green pencil icon for sliders with data for one of the selected shapes.
+- **OS**: Added configurable colors for vertex points in settings.
+- **OS**: Added max project history count to config file (attribute "ProjectHistory.maxcount").
+### Improvements:
+- **General**: Stability and performance improvements.
+- **General**: Made default background color setting darker.
+- **General**: Updated Chinese translation (@Eyre11)
+- **BodySlide**: Auto expand filter group/outfits fields to be wider.
+- **OS**: Improve rendering of points on meshes in vertex view. Fade size based on depth.
+- **OS**: Fill current shape name in rename/duplicate/separate shape dialogs.
+- **OS**: Improved number entry in uniform scale/inflate dialog.
+- **OS**: Improved label of Invert X/Y in UV edit.
+### Fixes:
+- **General**: Fix several Unicode file name and UI issues.
+- **OS**: Fixed reference templates with multiple shapes having slider data localized.
+- **OS**: Delete shape with identical name on reference load to prevent issues.
+- **OS**: Various fixes for renaming shapes with special slider data.
+- **OS**: Fixes for pose reset and export when unpresent bones are posed.
+- **OS**: Fixed swapping left/right (L/R) bones for meshes without the other bone.
+- **OS**: Fixed head part .tri files being exported without slider data for reference shape.
+- **OS**: Fixed texture path cleanup with multiple "textures\" occurrences.
+- **OS**: Fixed issue with vertex colors on merge/undo for sources without color data.
+- **NIF**: Make "Keep zapped shapes" option set "Hidden" flag on shape only (prevent game crashes).
+- **NIF**: Fixed child blocks of BSShaderPPLightingProperty/NiMaterialProperty not always being removed.
+- **NIF**: Fixed brush collision with mesh after moving a slider.
+### Deprecations:
+- **OS**: Removed FBX SDX from 32-bit builds of Outfit Studio (support was removed).
+
 ## 5.7.0
 ### New Features:
 - **General**: Added support for the new BA2 archive versions of FO4 and SF.
-- **Bodyslide**: List only outfits with zap options using 'Filter -> Has Zap Options'.
+- **BodySlide**: List only outfits with zap options using 'Filter -> Has Zap Options'.
 - **BodySlide**: Open the 'ShapeData' folder of the current outfit in file explorer using 'Filter -> Browse outfit folder...'.
 - **OS**: Brush settings are now remembered between sessions. A 'Reset' button has been added.
 - **OS**: Inflate or deflate a mesh or slider along its normals.
