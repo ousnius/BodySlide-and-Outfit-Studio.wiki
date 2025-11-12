@@ -29,6 +29,7 @@
 
 ### Sliders
 * Press **Tab** to show the properties of the slider in edit mode.
+* Hold **CTRL** and use the mouse wheel to toggle edit mode of the next or previous slider.
 
 ### Brushing
 * Press **0-6** to select a different brush.
