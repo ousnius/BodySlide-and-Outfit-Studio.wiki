@@ -1,6 +1,7 @@
 # BodySlide and Outfit Studio - Wiki
 * [[Installation and Settings]]
 * [[Guides and Documentation]]
+* [[Command‐line arguments]]
 * [[Localization]]
 * [[Releases]]
 * [[Changelog]]
