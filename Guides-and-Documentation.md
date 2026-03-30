@@ -1,5 +1,6 @@
 ## General
 * [[Installation and Settings]]
+* [[Command‐line arguments]]
 
 ## BodySlide
 #### Documentation
