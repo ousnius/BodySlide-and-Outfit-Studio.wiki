@@ -1,5 +1,6 @@
 * [[Home]]
 * [[Installation and Settings]]
+* [[Command-line arguments]]
 * [[Guides and Documentation]]
 * [[Localization]]
 * [[Releases]]
