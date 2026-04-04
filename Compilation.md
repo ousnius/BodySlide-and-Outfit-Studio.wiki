@@ -15,6 +15,9 @@
   * Install it to the same directory as this repository and remove the version number, for example just: **..\FBX SDK**
 * Open up the BodySlide solution in Visual Studio and build it.
 
+## Release packaging
+* Make sure to ship an up-to-date `res` folder with the release for UI files, shaders and more.
+
 ## Troubleshooting
 * wxWidgets
   * If wxWidgets isn't linking, make sure all builds were successful and check the `setup.h` headers are correctly set up.
