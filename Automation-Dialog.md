@@ -22,7 +22,7 @@ Up to 10 variables can be defined. Variables are saved with the script.
 
 ### Executing
 
-- **Execute All**: Runs every active (checked) step in order on the current project. If a batch mode is enabled, it repeats the steps for each batch item.
+- **Execute**: Runs every active (checked) step in order on the current project. If a batch mode is enabled, it repeats the steps for each batch item.
 - **Execute Selected** (right-click a step): Runs only that single step on the current project. This does not use batch mode.
 
 If a step fails, you are prompted whether to continue with the remaining steps or abort.
@@ -81,9 +81,9 @@ Type a new name into the script dropdown and click **Save** to create a new scri
 
 Right-click the step list to open the context menu:
 
-- **Add Step**: Adds a new step at the end of the list.
+- **Add Step**: Inserts a new step below the currently selected step. If no step is selected, adds to the end of the list.
 - **Remove Step**: Deletes the selected step.
-- **Move Up / Move Down**: Reorders the selected step.
+- **Move Up / Move Down**: Reorders the selected step. You can also press **Ctrl+Up** / **Ctrl+Down** in the step list.
 - **Execute Selected**: Runs only the selected step (without batch mode).
 
 Each step has an **Active** checkbox. Inactive steps are skipped during execution.
