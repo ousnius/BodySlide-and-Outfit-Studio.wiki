@@ -29,6 +29,7 @@
 * [[Merging Geometry]]
 * [[Defining reference templates|Reference Templates]]
 * [[Mesh Editing Examples (intermediate and advanced)|Mesh Editing Examples (intermediate and advanced)]]
+* [[Automation Dialog]]
 
 ## Videos
 * [In-depth installation and usage guide for BodySlide](https://www.youtube.com/watch?v=Wkwtgp3x25s) by Gopher
