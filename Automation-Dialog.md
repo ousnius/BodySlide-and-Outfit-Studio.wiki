@@ -212,7 +212,7 @@ Sets slider values without baking them into geometry.
 | Option | Description |
 |---|---|
 | **Slider Names** | Comma-separated list of slider names to set. Leave empty to set all sliders. |
-| **Value** | The value to set (0.0 to 1.0, where 1.0 = 100%). |
+| **Value** | The value to set (0% to 100%). |
 
 ##### Conform Sliders
 Generates slider data for target shapes by conforming them to the reference shape's slider deformations.
