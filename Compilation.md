@@ -1,6 +1,6 @@
 ## Compilation Requirements:
-* Microsoft Visual C++ 2022 or later
-* wxWidgets 3.3.0 or later: https://www.wxwidgets.org/
+* Microsoft Visual C++ 2026 or later
+* wxWidgets 3.3.2 or later: https://www.wxwidgets.org/
 * **Outfit Studio only:** FBX SDK 2020.3.7 or later for VS 2022 (or matching VS version): https://aps.autodesk.com/developer/overview/fbx-sdk
 
 ## Compilation with Visual Studio:
@@ -15,8 +15,14 @@
   * Install it to the same directory as this repository and remove the version number, for example just: **..\FBX SDK**
 * Open up the BodySlide solution in Visual Studio and build it.
 
+## Compilation with CMake
+You can also use the included CMake lists for compilation on Windows or Linux.
+
+CMake should find wxWidgets libraries or packages and other dependencies automatically.  
+You might still need to get OpenGL headers.
+
 ## Release packaging
-* Make sure to ship an up-to-date `res` folder with the release for UI files, shaders and more.
+* Make sure to ship an up-to-date `res` and `lang` folder with the release for UI files, shaders and more.
 
 ## Troubleshooting
 * wxWidgets
