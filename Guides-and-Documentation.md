@@ -4,6 +4,7 @@
 
 ## BodySlide
 #### Documentation
+* [[Body Presets]]
 * [[Group Manager]]
 
 ## Outfit Studio
