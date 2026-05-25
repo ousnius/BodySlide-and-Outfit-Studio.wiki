@@ -1,11 +1,13 @@
 # BodySlide and Outfit Studio - Wiki
 * [[Installation and Settings]]
-* [[Guides and Documentation]]
 * [[Command‐line arguments]]
+* [[Guides and Documentation]]
 * [[Localization]]
 * [[Releases]]
 * [[Changelog]]
-* [[Compilation Instructions|Compilation]]
+* [[Building on Windows (Visual Studio or CMake)]]
+* [[Building on Linux]]
+* [[Installation on Linux]]
 
 ## What is BodySlide?
 BodySlide provides an easy way to customize outfits and bodies without the need to edit mesh files yourself. The project files for BodySlide are created in Outfit Studio.
