@@ -5,4 +5,6 @@
 * [[Localization]]
 * [[Releases]]
 * [[Changelog]]
-* [[Compilation Instructions|Compilation]]
+* [[Building on Windows (Visual Studio or CMake)]]
+* [[Building on Linux]]
+* [[Installation on Linux]]
