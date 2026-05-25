@@ -1,6 +1,6 @@
 # Installing BodySlide and Outfit Studio on Linux
 
-This page is for end users installing an existing Linux build of BodySlide and Outfit Studio. If you want to build from source, see [Building BodySlide and Outfit Studio on Linux](Building-BodySlide-and-Outfit-Studio-on-Linux).
+This page is for end users installing an existing Linux build of BodySlide and Outfit Studio. If you want to build from source, see [Building BodySlide and Outfit Studio on Linux](https://github.com/ousnius/BodySlide-and-Outfit-Studio/wiki/Building-on-Linux).
 
 ## Install runtime dependencies
 
