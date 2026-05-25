@@ -1,7 +1,7 @@
 ## Installation
 Simply download the program to your mod manager from one of its mod pages on Nexus Mods.
 
-Manual installationg is possible, but making use of mod managers is recommended, as well as keeping the program in the default folder provided with the download for the specific game, as this will make installing addons easier.
+Manual installation is possible, but making use of mod managers is recommended, as well as keeping the program in the default folder provided with the download for the specific game, as this will make installing addons easier.
 
 Before trying to configure the program, make sure you have set up a proper installation.
 
