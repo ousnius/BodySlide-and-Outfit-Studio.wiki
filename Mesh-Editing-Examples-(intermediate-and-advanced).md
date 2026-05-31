@@ -1,4 +1,4 @@
-Written by sts1skj for Outfit Studio 5.0.7.
+Originally written by sts1skj for Outfit Studio 5.0.7. The example workflows still apply to current releases, but newer versions include additional tools and quality-of-life options around the same mesh-editing workflow.
 
 * [Example 1 (Intermediate): Collapsing a vertex with more than three connections](#example-1-intermediate-collapsing-a-vertex-with-more-than-three-connections)
 * [Example 2 (Intermediate): Closing a one-triangle hole](#example-2-intermediate-closing-a-one-triangle-hole)

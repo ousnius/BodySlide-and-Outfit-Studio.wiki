@@ -32,7 +32,7 @@ _Example: "CBBE Body"_
 3. Choose the **file of the outfit/mesh** you want to convert and click next.  
 _Example: "outfit.nif"_
 
-    **For Skyrim:** The high weight variants you need have the "_1" suffix attached to their file name. Other Bethesda games, such as Fallout 3 or Fallout 4, do not have weight variants.
+    **For games with weight variants:** make sure you pick the correct mesh for the variant you are working from. Skyrim-family meshes commonly use `_0` and `_1` suffixes for low/high weight files, while other games may only ship a single mesh.
 
     ![Outfit](http://i.imgur.com/GC8l0Ar.png)
 

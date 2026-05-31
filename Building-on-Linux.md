@@ -8,15 +8,23 @@ This page is for developers building BodySlide and Outfit Studio from source on 
 - A C++17 compiler and normal build tools.
 - wxWidgets 3.2 or newer, including the OpenGL component.
 - OpenGL, GLU, and GLEW development files.
+- DirectX-Headers development files.
 - Optional: Autodesk FBX SDK for Outfit Studio FBX import/export support.
+- Optional: Catch2 3.x if you want to build the `BSOSTests` target.
 
-On Ubuntu 24.04, the development packages are typically:
+If you want a CI-like Linux dependency set on Ubuntu, install:
 
 ```sh
-sudo apt install build-essential cmake libwxgtk3.2-dev libwxgtk-gl3.2-dev libglew-dev libgl-dev libglu1-mesa-dev
+sudo apt install build-essential cmake directx-headers-dev gcc g++ libglew-dev libgl1-mesa-dev libglu1-mesa-dev libwxgtk3.2-dev ninja-build pkg-config
 ```
 
-Package names vary by distribution. The important parts are wxWidgets 3.2 or newer, wxWidgets OpenGL support, and GLEW.
+If you want to build the tests as well, add Catch2:
+
+```sh
+sudo apt install catch2
+```
+
+Package names vary by distribution. The important parts are wxWidgets 3.2 or newer, wxWidgets OpenGL support, GLEW, and the DirectX-Headers package used by the current Linux build.
 
 ## wxWidgets notes
 
@@ -68,6 +76,17 @@ cmake -S . -B Release -DCMAKE_BUILD_TYPE=Release
 cmake --build Release --parallel
 ```
 
+To match the Linux CI configuration more closely:
+
+```sh
+cmake -S . -B build/ubuntu-gcc-relwithdebinfo \
+	-G Ninja \
+	-DCMAKE_BUILD_TYPE=RelWithDebInfo \
+	-DBSOS_ENABLE_FBXSDK=OFF
+
+cmake --build build/ubuntu-gcc-relwithdebinfo --parallel
+```
+
 The possible values for `CMAKE_BUILD_TYPE` are:
 
 - `Release`
@@ -82,6 +101,29 @@ Useful build options:
 cmake --build Release --verbose
 cmake --build Release --parallel 4
 ```
+
+## Building and running tests
+
+The optional Catch2-based test target is disabled by default.
+
+Enable it during configure:
+
+```sh
+cmake -S . -B build/ubuntu-gcc-relwithdebinfo \
+	-G Ninja \
+	-DCMAKE_BUILD_TYPE=RelWithDebInfo \
+	-DBSOS_BUILD_TESTS=ON \
+	-DBSOS_ENABLE_FBXSDK=OFF
+```
+
+Then build and run the tests:
+
+```sh
+cmake --build build/ubuntu-gcc-relwithdebinfo --target BSOSTests --parallel
+ctest --test-dir build/ubuntu-gcc-relwithdebinfo --output-on-failure
+```
+
+For more details, see [Running Tests](https://github.com/ousnius/BodySlide-and-Outfit-Studio/wiki/Running-Tests).
 
 ## Selecting a compiler
 

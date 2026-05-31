@@ -18,6 +18,7 @@
 * Press **CTRL+W** to unload the current project.
 * Press **CTRL+S** to save a project.
 * Press **CTRL+Shift+S** to show the Save Project As dialog.
+* Press **CTRL+Shift+A** to open the Automation dialog.
 
 ### Files
 * Press **CTRL+E** to export a NIF file.
@@ -29,6 +30,7 @@
 
 ### Sliders
 * Press **Tab** to show the properties of the slider in edit mode.
+* Press **CTRL+Del** to delete the active slider.
 * Hold **CTRL** and use the mouse wheel to toggle edit mode of the next or previous slider.
 
 ### Brushing
@@ -47,7 +49,9 @@
 * Press **B** to toggle the Global Brush Collision for multiple shapes.
 * Press **Q** to toggle the vertex selection mode.
 * Press **F** to toggle the transform tool.
-* Press **V** to show a dialog for moving only the single vertex your mouse currently is on.
+* Press **V** to pick the hovered vertex color when you are in the **Colors** tab.
+* Press **V** to open the Move Vertex dialog for the hovered vertex in other tabs.
+* Hold **Shift** while splitting an edge to disable curvature/smoothing.
 
 ### Rendering
 * Press **W** to toggle the wireframe mode.

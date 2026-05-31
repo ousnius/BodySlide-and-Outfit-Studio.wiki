@@ -2,6 +2,12 @@
 * [[Installation and Settings]]
 * [[Command‐line arguments]]
 
+## Development
+* [[Building on Windows (Visual Studio or CMake)]]
+* [[Building on Linux]]
+* [[Running Tests]]
+* [[Installation on Linux]]
+
 ## BodySlide
 #### Documentation
 * [[Body Presets]]

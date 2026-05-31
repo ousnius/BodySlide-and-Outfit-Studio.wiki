@@ -3,6 +3,20 @@ The transform tool allows you to move, rotate and scale meshes in all 3 dimensio
 
 [![Transform Tool](http://i.imgur.com/rl3KvqBb.png)](http://i.imgur.com/rl3KvqB.png)
 
+## Move Vertex
+The move vertex tool lets you drag a single vertex directly in the viewport.
+
+It works with the tool options shown on the toolbar:
+
+* **Merge Vertex** snaps to a nearby vertex on the same mesh and fills any gap.
+* **Weld Vertex** snaps to a nearby vertex while keeping separate UV coordinates.
+* **Edge Slide** slides the selected vertex along a connected edge.
+* **Restrict To Surface**, **Restrict To Plane**, and **Restrict To Normal** limit how the dragged vertex can move.
+
+When using **Merge Vertex** or **Weld Vertex**, Outfit Studio warns you if the selected points are not on a mesh boundary, because boundary vertices are usually the safer targets.
+
+If you only need numeric single-vertex editing instead of drag editing, press **V** outside the **Colors** tab to open the Move Vertex dialog.
+
 ## ![Vertex Selection](http://i.imgur.com/qiGhRPw.png) Vertex Selection (Q)
 This mode, like the mask brush, allows you to select and deselect single vertices. Drag the mouse over vertices to **unmask/select** them and hold down the CTRL key to **mask/unselect** them.
 

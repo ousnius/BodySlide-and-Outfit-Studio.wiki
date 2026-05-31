@@ -52,6 +52,8 @@ BodySlide --preview "project.osp?MySet,extra.nif"
 
 The `--preview` option supports both `.nif` and `.osp` (BodySlide project) files. File behavior depends on the extension and whether explicit slider-set names are provided.
 
+The outer file list is split on commas, semicolons, or pipes. Inside a single `.osp` entry, `?` separates the project path from one or more explicit slider-set names.
+
 **NIF files**
 
 Plain `.nif` paths are loaded directly into the preview window as meshes.
@@ -81,7 +83,7 @@ path/to/file.osp?SetNameA?SetNameB
 ### Synopsis
 
 ```
-OutfitStudio [--project <name>] [--single-instance <yes|no>] [<file> ...]
+OutfitStudio [--project <name>] [--single-instance <yes|no>] [--automation <script>] [<file> ...]
 ```
 
 ### Options
@@ -90,8 +92,8 @@ OutfitStudio [--project <name>] [--single-instance <yes|no>] [<file> ...]
 |-------|------|------|-------------|
 | `-proj` | `--project` | `string` | Name of the project to load on launch. |
 | `-single` | `--single-instance` | `string` | Force single-instance behavior. `yes` sends files to an already-running instance; `no` always opens a new instance. If omitted, the application uses its default/configured behavior. |
-| `-a` | `--automation` | `string` | Run an automation script by name (no .xml extension); positional args are batch inputs. |
-| | *(positional)* | `string` | One or more file paths to open. Multiple files can be specified. These are loaded after the application initializes (and optionally forwarded to an existing instance when single-instance mode is active). |
+| `-a` | `--automation` | `string` | Run an automation script by name (without the `.xml` extension) in headless mode. |
+| | *(positional)* | `string` | One or more file paths to open. Multiple files can be specified. When `--automation` is used, these become batch inputs for batch-mode scripts instead. |
 
 ### Usage Examples
 
@@ -120,8 +122,15 @@ OutfitStudio file1.nif file2.nif file3.obj
 OutfitStudio --automation "ConvertFromBodyAtoB" file1.nif file2.nif
 ```
 
+**Run a folder-scan automation against a directory:**
+```
+OutfitStudio --automation "ProcessFolder" "D:\Meshes"
+```
+
 ### Notes
 
 - Positional file arguments are optional and support multiple files.
 - When `--single-instance yes` is used and an instance is already running, files are forwarded to it via IPC (DDE on Windows, TCP elsewhere).
 - The `--project` option specifies which project within the loaded files to select.
+- When `--automation` is used, positional arguments are treated as batch inputs: file paths or directories for **Folder Scan**, or slider set project names for **Slider Sets**.
+- Non-batch automation scripts ignore positional arguments.

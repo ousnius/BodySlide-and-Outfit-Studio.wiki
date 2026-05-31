@@ -7,4 +7,5 @@
 * [[Changelog]]
 * [[Building on Windows (Visual Studio or CMake)]]
 * [[Building on Linux]]
+* [[Running Tests]]
 * [[Installation on Linux]]

@@ -8,6 +8,11 @@ Before trying to configure the program, make sure you have set up a proper insta
 * When using mod managers, please follow the following instructions for installing and running BodySlide.
 * Generally, make sure to read the description of the mod page you downloaded BodySlide or a body mod from.
 
+### Related Documentation
+* For command-line startup and automation options, see [[Command‐line arguments]].
+* For Outfit Studio automation scripts, see [[Automation Dialog]].
+* For source builds and automated test setup, see [[Running Tests]].
+
 ***
 
 #### Manual Installation

@@ -45,6 +45,8 @@ Holding down the ALT key, you can weaken the weighting. With the SHIFT key, the 
 #### ![Color](https://i.imgur.com/8q7MNve.png) Color Brush (7)
 The color brush can only be selected while you're in the **colors tab** of Outfit Studio. There you can choose a color for the brush and edit the vertex colors for one or multiple shapes. For vertex colors to work, they need to be enabled in the shader properties.
 
+While you are in the **colors tab**, press **V** to pick a vertex color directly from the mesh under your cursor.
+
 #### ![Alpha](https://i.imgur.com/1kUetrF.png) Alpha Brush (8)
 The alpha brush can only be selected while you're in the **colors tab** of Outfit Studio. There you can edit the vertex alpha (transparency) for one or multiple shapes. For vertex alpha to work, it needs to be enabled in the shader properties and the shape needs to have an alpha property assigned.
 
