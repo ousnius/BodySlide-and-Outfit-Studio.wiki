@@ -27,6 +27,21 @@ Up to 10 variables can be defined. Variables are saved with the script.
 
 If a step fails, you are prompted whether to continue with the remaining steps or abort.
 
+### Headless Execution
+
+Saved scripts can also be run without opening the dialog by using the command-line automation flag:
+
+```text
+OutfitStudio --automation "Script Name" [batch inputs...]
+```
+
+Use the saved script name without the `.xml` extension. For batch scripts, positional arguments become batch inputs:
+
+- **Folder Scan**: files or directories to process.
+- **Slider Sets**: slider set or project names to process.
+
+Non-batch scripts ignore positional arguments.
+
 ### Batch Operations
 
 Expand the **Batch Operation** panel to process multiple files or slider sets automatically. Choose a mode:
@@ -100,7 +115,11 @@ Every step has these fields:
 | **Regex** | If checked, the target meshes field is treated as a regular expression matched against shape names. |
 | **Note** | A free-text note for your reference. Shown in error messages if the step fails. |
 
+For **Set Extra Data** and **Delete Extra Data**, leaving **Target Meshes** empty targets the NIF root node instead of all non-reference shapes.
+
 ### Step Types
+
+The dialog currently exposes **39** step types.
 
 #### Project & Reference
 
@@ -130,11 +149,12 @@ Adds shapes and sliders from another slider set project file into the current pr
 | **Append New Sliders** | Add new sliders that aren't already in the project. |
 
 ##### Set Reference Shape
-Designates an existing shape in the project as the reference (base) shape.
+Designates an existing shape in the project as the reference (base) shape, or clears the current reference when **Unset Reference** is enabled.
 
 | Option | Description |
 |---|---|
-| **Shape Name** | Name of the shape to set as reference. |
+| **Shape Name** | Name of the shape to set as reference. Ignored if **Unset Reference** is enabled. |
+| **Unset Reference** | Clears the current reference instead of selecting a shape. |
 
 ##### Clear Reference
 Removes the current reference shape from the project, keeping all other shapes and slider data intact.
@@ -159,6 +179,30 @@ Creates a copy of target shapes with a new name.
 |---|---|
 | **New Name** | Name for the duplicated shape. If duplicating multiple shapes, the original name is appended to avoid conflicts. |
 
+##### Change Partitions
+Changes target shape triangle assignments from one body partition to another.
+
+| Option | Description |
+|---|---|
+| **Source Partition** | Existing partition/body part to change from. |
+| **Destination Partition** | Partition/body part to change to. |
+
+Matching triangle assignments are updated and any empty partitions are removed afterward.
+
+##### Fix Bad Bones
+Runs Outfit Studio's bad-bones fixer and applies the recommended corrections automatically to bones with inconsistent NIF transforms.
+
+##### Fix Clipping
+Pushes target geometry or slider morphs outward to reduce clipping against the current reference shape.
+
+| Option | Description |
+|---|---|
+| **Mode** | **Shapes** fixes the current base geometry of target shapes. **Sliders** fixes each slider's morph data individually. |
+| **Strength** | Clipping-fix strength (0% to 100%). |
+| **Slider Names** | In **Sliders** mode, optional comma-separated list of sliders to process. Leave empty to process all non-zap/non-UV sliders. |
+
+Requires a reference shape.
+
 ##### Mirror Shape
 Mirrors target shapes along one or more axes.
 
@@ -174,6 +218,34 @@ Imports a mesh file into the project as a new shape.
 |---|---|
 | **File Path** | Path to a `.nif`, `.obj`, or `.fbx` file. |
 | **From Folder** | If checked, imports all supported files from the specified folder. |
+| **Load before batch file (step #1 only)** | In **Folder Scan** batch mode, if this is the first step, imports this file before each batch file so its root node and blocks become the base. |
+
+##### Set Geometry Properties
+Toggles geometry flags on target shapes.
+
+| Option | Description |
+|---|---|
+| **Properties** | Add one or more property rows. Supported properties are `Skinned`, `Dynamic`, `Full Precision`, and `Sub Index`. |
+
+`Skinned` adds or removes skinning data. `Dynamic` only applies to stream 100 NIFs. `Sub Index` requires stream 130 or newer. `Full Precision` only works on editable `BSTriShape` geometry.
+
+##### Set Extra Data
+Sets or creates named extra data blocks on target shapes, or on the NIF root node when **Target Meshes** is empty.
+
+| Option | Description |
+|---|---|
+| **Block Type** | `NiStringExtraData`, `NiIntegerExtraData`, `NiFloatExtraData`, or `NiBooleanExtraData`. |
+| **Name** | Extra data name. |
+| **Value** | Value text. Boolean values accept `true/false`, `yes/no`, `on/off`, or `1/0`. |
+
+If a block with the same name and type already exists, its value is updated. If the name already exists with a different type, automation logs a warning and does not create a duplicate block.
+
+##### Delete Extra Data
+Deletes named extra data blocks from target shapes, or from the NIF root node when **Target Meshes** is empty.
+
+| Option | Description |
+|---|---|
+| **Name** | Extra data name to remove. |
 
 ##### Refine Mesh
 Subdivides all shape meshes by splitting every triangle edge, increasing vertex and triangle density. Useful before conforming for better detail.
@@ -221,17 +293,33 @@ Generates slider data for target shapes by conforming them to the reference shap
 |---|---|
 | **Proximity Radius** | Search radius for finding nearby reference vertices. |
 | **Max Results** | Maximum number of nearby vertices to consider. |
+| **Smooth Results** | Smooth the generated result deltas after conforming. |
+| **Smoothing Iterations** | Number of smoothing passes to run when **Smooth Results** is enabled. |
+| **Smoothing Strength** | Strength used for smoothing result deltas. |
 | **No Squeeze** | Prevent vertices from being pushed inward. |
 | **Solid Mode** | Treat the reference as a solid volume instead of a surface. |
 | **Axis X / Y / Z** | Which axes to conform along. |
-| **Slider Names** | Comma-separated list of specific sliders to conform. Leave empty for all. |
+| **Fix Clipping** | Run clipping fix immediately after conforming each shape/slider delta. |
+| **Clipping Strength** | Strength percentage used by the conform-time clipping fix. |
+| **Slider Names** | Comma-separated list of specific sliders to conform. Leave empty for all non-zap/non-UV sliders. |
+
+##### Set Slider Properties
+Sets metadata and default values on existing sliders.
+
+| Option | Description |
+|---|---|
+| **Slider Names** | Comma-separated list of sliders to update. Leave empty to apply to all sliders. |
+| **Zap** | Mark matching sliders as zap sliders, or leave unchanged. |
+| **Hidden** | Mark matching sliders as hidden, or leave unchanged. |
+| **Default (Small) / Default (Big)** | Default values for regular sliders. Leave blank for no change. |
+| **Default Zapped** | Shown when **Zap** is set to **Yes**. Controls whether matching zap sliders are zapped by default. |
 
 ##### Delete Slider
 Removes a slider from the project.
 
 | Option | Description |
 |---|---|
-| **Slider Name** | Name of the slider to delete. |
+| **Slider Names** | Comma-separated list of slider names to delete. |
 | **Regex** | If checked, treats the name as a regular expression and deletes all matching sliders. |
 
 ##### Import Slider Data
@@ -299,6 +387,27 @@ Applies a loaded pose to the mesh geometry, permanently deforming it.
 |---|---|
 | **Pose Name** | Name of the pose (must be loaded in Outfit Studio's pose list). |
 
+#### Shaders
+
+##### Set Shader Properties
+Sets one or more shader values on target shapes.
+
+| Option | Description |
+|---|---|
+| **Properties** | Add one or more property rows. Supported properties are `Shader Type`, `Specular Color`, `Specular Strength`, `Specular Power`, `Emissive Color`, `Emissive Multiple`, `Alpha`, `Env Map Scale`, `Eye Cubemap Scale`, `UV Offset`, `UV Scale`, `Lighting Effect 1`, `Lighting Effect 2`, `Skin Tint Color`, `Hair Tint Color`, and `Refraction Strength`. |
+
+Properties that do not apply to the current shader or NIF version are skipped.
+
+##### Set Texture Paths
+Sets one or more texture slots on target shapes.
+
+| Option | Description |
+|---|---|
+| **Paths** | Add one or more texture rows, each with a texture slot and path. |
+| **Texture Slots** | Named slots include `Diffuse`, `Normal`, `Glow/Skin`, `Parallax`, `Environment`, `Env Mask`, and `Specular`. Raw slots `6` and `8` through `12` are also available for version-specific shaders. |
+
+Only shapes with a `BSShaderTextureSet`-capable shader, and only slots valid for the current NIF version, are updated.
+
 #### Saving & Exporting
 
 ##### Save Project
@@ -341,7 +450,10 @@ Exports the project to a file.
 |---|---|
 | **Use original file path** | Export directly to the path of the file that was loaded by the batch, overwriting it. |
 
-#### Other
+#### Masks
+
+##### Clear Mask
+Clears the current vertex mask on target shapes. Uses **Target Meshes** to choose which shapes to clear.
 
 ##### Load Mask
 Loads a vertex mask from a mask file and applies it to target shapes.
@@ -350,6 +462,11 @@ Loads a vertex mask from a mask file and applies it to target shapes.
 |---|---|
 | **Mask File** | Path to the mask file. |
 | **Mask Name** | Name of the mask within the file. Must match the file's stored mask name. |
+
+#### Nodes
+
+##### Remove Unused Nodes
+Deletes unreferenced NIF nodes from the current project.
 
 ---
 
