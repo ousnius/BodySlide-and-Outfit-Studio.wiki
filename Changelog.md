@@ -1,3 +1,74 @@
+## 5.8.0
+### New Features:
+- BS (BodySlide): Expanded Starfield support with Build Morphs output to morph.dat and project settings for the Starfield morph path and morph target shape.
+- Starfield hint: BodySlide support is not as useful in SF. The in-game morphing with the morph.dat file is better. Using Outfit Studio is enough.
+- BS: Preview now lives inside the main window, but can be popped out into its own window, or be launched directly from the command line (-preview). See Wiki.
+- BS: Added an automatic clipping fixer with a strength control for previews and builds.
+- BS: Added favorites for outfits and presets (star icon button).
+- BS: Batch-build conflicts can be compared in a 3D preview popup.
+- BS: Added option to load reference body in preview (for new projects only).
+- BS: Added "Lock Shape" button in preview to create a slider preset from the currently previewed weight.
+- BS: Added a way to edit group assignments in existing presets.
+- OS (Outfit Studio): Expanded Starfield support with internal or external mesh export options and Starfield material and texture preview support.
+- OS: New automation system with shareable XML scripts, many built-in steps, and headless command-line execution. See https://github.com/ousnius/BodySlide-and-Outfit-Studio/wiki/Automation-Dialog.
+- OS: Added a clipping-fix tool plus conform-time clipping fixing and smoothing controls.
+- OS: New weight-copy dialog with preview and bone selection.
+- OS: Added slider-data location management so data can be inspected and switched between local and external storage.
+- OS: Added full shader field and shader flag editing, along with broader extra-data editing in shape properties.
+- OS: Added undo support for shape deletion.
+- OS: Added project notes saved inside .osp files.
+- OS: Added XML mask import/export.
+- OS: Added bone and node editing with transform gizmo with undo/redo support.
+- OS: Added pose editing with transform gizmo.
+- OS: Support for loading native HKX poses from Skyrim LE/SE and Fallout 4.
+- OS: Support for loading ScreenArcherMenu poses from YAML and JSON formats.
+- OS: New modeling tools: Edge Slide with UV correction, rope selection in UV editor, and UV template export.
+- OS: New viewport tools: Frame Selected, hover highlighting for shapes in the tree, and per-partition and per-segment visibility toggles.
+
+### Improvements:
+- General: Added long-path awareness on Windows 10 and 11 when enabled in Windows and improved DPI handling.
+- General: Made data loading less dependent on the current working directory (Linux).
+- General: Improved crash logging with stack traces.
+- General: Improved performance for large slider-data files, conforming, clipping correction, and several rendering paths.
+- BS: Made the Output Path setting easier to reach and cleaned up preset and group handling in the UI.
+- BS: Command-line group builds now honor saved Build Selection choices.
+- OS: Open files into an already running instance.
+- OS: Improved partition/segment editing behavior for triangle assignment.
+- OS: Weight-copy now respects masks on reference shape (source).
+- OS: Highlight bad edges during mesh refinement.
+- OS: Reduced wireframe z-fighting.
+- OS: Allow mesh and slider editing in the Bones tab while posing.
+- OS: Sync pose panel bone selection with active bone.
+- OS: "Add Project" now keeps added slider data external by default.
+- OS: Project files (*.osp) now store information about the reference shape used.
+
+### Fixes:
+- BS: Fixed saved zap choices not always updating correctly.
+- OS: Fixed several clipping and rendering issues.
+- OS: Added toggle to make near-plane depth clipping visible for fixing meshes.
+- OS: Added customizable point rendering behavior (Config.xml gains PointSizeMin/PointSizeMax/PointSizeScale settings).
+- OS: Fixed smooth weight and mask brush problems on vertices that share the same position.
+- OS: Fixed slider target-name conflicts and target handling for non-reference shapes.
+- OS: Fixed lone partition triangles sometimes displaying incorrectly or moving to the wrong partition.
+- OS: Fixed a crash in the convert dialog when no shapes are available.
+- BS: Fixed morph files being generated for unintended games.
+- BS: Fixed morph checkbox visibility, category clearing and stale outfit selection when switching target games.
+- OS: Use NiStencilProperty for double-sidedness in shape properties on FO3/NV.
+- OS: Fixed Starfield mesh rotation, bone positioning, and NIF export issues.
+
+### Other Changes:
+- Removed 32-bit executables.
+- Removed the "x64" suffix from .exe file names. Please update your mod manager shortcuts!
+- Updated several third-party libraries.
+- Updated German translation. Please help with more languages: https://github.com/ousnius/BodySlide-and-Outfit-Studio/wiki/Localization
+- Dev stuff: Modernized the build, packaging, CI, and optional Catch2 test setup.
+
+### Credits:
+- DJLegends for work on Starfield support
+- SulfurNitride for some fixes and initial Linux improvements
+- Gibbed for Fallout 4 and Starfield material and CDB decoding
+- MaximusMaxy for Starfield material and CDB code
+
 ## 5.7.1
 ### New Features:
 - **General**: Enable Windows DPI awareness in manifest (PerMonitorHighDPIAware).
