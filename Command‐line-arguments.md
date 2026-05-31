@@ -90,6 +90,7 @@ OutfitStudio [--project <name>] [--single-instance <yes|no>] [<file> ...]
 |-------|------|------|-------------|
 | `-proj` | `--project` | `string` | Name of the project to load on launch. |
 | `-single` | `--single-instance` | `string` | Force single-instance behavior. `yes` sends files to an already-running instance; `no` always opens a new instance. If omitted, the application uses its default/configured behavior. |
+| `-a` | `--automation` | `string` | Run an automation script by name (no .xml extension). |
 | | *(positional)* | `string` | One or more file paths to open. Multiple files can be specified. These are loaded after the application initializes (and optionally forwarded to an existing instance when single-instance mode is active). |
 
 ### Usage Examples
