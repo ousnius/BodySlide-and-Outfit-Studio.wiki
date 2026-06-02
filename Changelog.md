@@ -1,3 +1,18 @@
+## 5.8.1
+### Improvements:
+- **BS (BodySlide):** Added a "Preview Always Detached" setting.
+- **BS:** Added Starfield material texture support to BodySlide preview.
+- **OS (Outfit Studio):** Highlight bones with weights in copy bone weights dialog.
+
+### Fixes:
+- **General:** Ignore skin-tinted shapes with clipping fixer (such as private parts).
+- **General:** DPI-aware default window sizes for BS/OS.
+- **BS:** Fixed crash when switching outfits with preview hidden.
+- **BS:** Persist preview attachment and hidden state correctly.
+- **BS:** Detect modifier keys before batch build dialogs.
+- **BS:** Enforce minimum left pane width in UI to try to keep group filter visible.
+- **OS:** Preserve and maintain reference info for the project's base shape.
+
 ## 5.8.0
 ### New Features:
 - **BS (BodySlide):** Expanded Starfield support with Build Morphs output to morph.dat and project settings for the Starfield morph path and morph target shape.
