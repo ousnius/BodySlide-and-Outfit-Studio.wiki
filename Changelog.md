@@ -1,3 +1,29 @@
+## 5.8.2
+### New Features:
+- **General:** Added dark mode/light mode setting.
+
+### Improvements:
+- **General:** Use game data path for projects if there are no files in BodySlide folder.
+- **BS (BodySlide):** Pre-select the first entry for each batch build conflict.
+- **OS (Outfit Studio):** Merge Geometry now automatically merges partitions/segments.
+- **OS:** Merge Geometry now treats texture path mismatches as warnings only (target texture paths are used).
+- **OS:** Added pose export support for HKX (LE/SE/FO4) and SAM/SAF JSON/YAML formats.
+
+### Fixes:
+- **General:** Ignore hidden shapes with clipping fixer (such as collision shapes).
+- **BS:** Fixed crashes when opening preview.
+- **BS:** Fixed missing attach/detach preview buttons for single-weight projects (like FO4).
+- **BS:** Fixed zap choices being overwritten during batch build if they have matching names.
+- **BS:** Fixed browsing to shape data folder of outfit in file explorer.
+- **BS:** Refresh outfit data when re-selecting the currently selected outfit.
+- **OS:** Fixed crashes in new slider data dialog.
+- **OS:** Fixed loss of reference shape info when loading/editing projects.
+- **OS:** Prevent "Set Reference" from localizing slider data and track shape reference source.
+- **OS:** Fixed "Apply Pose" and "Copy Bone Weights" automation steps not working.
+- **OS:** Fixed X-mirror support in partition/segment painting.
+- **OS:** Fixed and improved Grow/Shrink feature in partition/segment painting (A/D keys).
+- **OS:** Fixed Starfield morph.dat export writing wrong key marker indices.
+
 ## 5.8.1
 ### Improvements:
 - **BS (BodySlide):** Added a "Preview Always Detached" setting.
