@@ -111,15 +111,22 @@ Every step has these fields:
 |---|---|
 | **Type** | The operation to perform (see below). |
 | **Active** | Whether this step runs during execution. |
+
 | **Target Meshes** | Comma-separated list of shape names this step applies to. If empty, the step applies to all non-reference shapes. |
 | **Regex** | If checked, the target meshes field is treated as a regular expression matched against shape names. |
 | **Note** | A free-text note for your reference. Shown in error messages if the step fails. |
 
 For **Set Extra Data** and **Delete Extra Data**, leaving **Target Meshes** empty targets the NIF root node instead of all non-reference shapes.
 
+#### Choosing a step type
+
+The **Type** field opens a popup listing the step types grouped by category. The categories start collapsed, so all of them fit on screen at once; expand one to see its types, or type into the **Filter** box at the top to narrow the list to matching names. Filtering expands the remaining groups automatically, and pressing **Enter** picks the first match. Arrow keys move through the tree and **Down** from the filter box jumps into it.
+
 ### Step Types
 
-The dialog currently exposes **40** step types.
+The dialog currently exposes **63** step types.
+
+Many of the geometry, slider and mask steps work off the current vertex mask. The mask is a per-shape state of the loaded project, not part of a step, so it survives from one step to the next — build it with the **Masks** steps first and then run the step that consumes it.
 
 #### Project & Reference
 
@@ -158,6 +165,15 @@ Designates an existing shape in the project as the reference (base) shape, or cl
 
 ##### Clear Reference
 Removes the current reference shape from the project, keeping all other shapes and slider data intact.
+
+##### Make Conversion Reference
+Turns the currently applied slider values into a single conversion slider, the automation counterpart of *Slider ▸ Conversion ▸ Make Conversion Reference*. The deformed reference becomes the new base geometry and the new slider undoes that deformation, so a project built on the old body can be retargeted to the new one.
+
+| Option | Description |
+|---|---|
+| **Slider Name** | Name of the conversion slider to create. It must not exist yet. |
+
+Requires at least one non-zero slider value. **All other sliders of the project are deleted**, so put this step after the ones that set up the slider values and before anything that creates sliders you want to keep.
 
 #### Shapes
 
@@ -266,6 +282,51 @@ Setting any of the three options writes a `<Shape>` entry for the target shapes 
 
 Run this step with all sliders at 0. **Save Project** rewrites the normals of non-reference shapes from the currently displayed meshes, so recalculating while a slider is applied causes the deformed normals to be saved.
 
+##### Delete Vertices
+Deletes vertices and the triangles that use them from the target shapes, the automation counterpart of *Shape ▸ Delete Vertices*.
+
+| Option | Description |
+|---|---|
+| **Delete the masked vertices instead of the unmasked ones** | Off by default, matching the menu item: the mask protects vertices and everything else is deleted. |
+| **Delete shapes that lose all of their triangles** | On by default. Turn it off to leave such shapes untouched instead of removing them. |
+
+Without a mask every vertex counts as unmasked, so a step with the default settings and no preceding **Masks** step deletes the whole shape. Bones that no longer have any weights are cleaned up afterwards.
+
+##### Separate Vertices
+Moves the masked vertices of one shape into a new shape, the automation counterpart of *Shape ▸ Separate Vertices*.
+
+| Option | Description |
+|---|---|
+| **New Shape Name** | Name of the new shape. It must not exist yet. |
+
+Needs exactly one target mesh and a non-empty mask.
+
+##### Merge Geometry
+Merges the geometry of one shape into another one, the automation counterpart of *Shape ▸ Merge Geometry*. This step names both shapes itself and ignores **Target Meshes**.
+
+| Option | Description |
+|---|---|
+| **Source Shape** | Name of the shape whose geometry is copied. |
+| **Target Shape** | Name of the shape the geometry is merged into. |
+| **Delete the source shape afterwards** | Removes the source shape once the merge succeeded. |
+
+The step fails if the shaders or alpha properties of the two shapes do not match, if they are the same shape, or if the result would exceed the vertex or triangle limit of the NIF version. Mismatching partitions, segments and textures only produce a warning: matching slots and IDs are reconciled, missing ones are created, and the texture paths of the target shape are kept.
+
+##### Copy Segments/Partitions
+Assigns every triangle of the target shapes to the segment or partition of the nearest reference triangle, clearing the existing ones. Requires a reference shape; leaving **Target Meshes** empty excludes it. Triangles that could not be matched are reported as a warning.
+
+##### Symmetrize Vertices
+Mirrors the selected kinds of data across the X axis for the unmasked vertices of the target shapes, the automation counterpart of *Shape ▸ Symmetry ▸ Symmetrize Vertices*. Masked vertices are left alone, just like in the vertex asymmetry dialog.
+
+| Option | Description |
+|---|---|
+| **Vertex positions** | Mirror the rest positions of asymmetric vertex pairs. |
+| **Unmatched vertices** | Also move vertices that have no mirrored counterpart onto the mirror plane. |
+| **Slider data (all sliders)** | Mirror the morph data of every slider. |
+| **Bone weights (all bones)** | Mirror the weights of every bone pair. |
+
+Unlike the dialog, which lets you pick individual sliders and bones, the step applies its choice to all of them.
+
 #### Transforms
 
 ##### Transform Shape
@@ -354,6 +415,45 @@ Supported formats for single-file mode:
 | **Merge Only** | Only import data for sliders that already exist (don't create new ones). |
 | **Slider Names** | Comma-separated list of specific sliders to import. For `.osd`/`.tri`, filters which sliders to import. For `.nif`/`.obj`/`.fbx`/`.bsd`, the first entry is used as the slider name. Leave empty to import all (`.osd`/`.tri`) or use the filename as slider name (others). |
 
+##### New Zap Slider
+Creates a zap slider that removes the **unmasked** vertices of the target shapes, so the mask marks what to keep. The automation counterpart of *Slider ▸ New Zap*.
+
+| Option | Description |
+|---|---|
+| **Slider Name** | Name of the new zap. It must not exist yet. |
+
+Shapes without any unmasked vertices are skipped.
+
+##### New Combined Slider
+Creates a new slider from the combined result of the currently applied slider values, the automation counterpart of *Slider ▸ New Combined Slider*.
+
+| Option | Description |
+|---|---|
+| **Slider Name** | Name of the new slider. It must not exist yet. |
+
+##### Clone Slider
+Creates a copy of a slider, including its data for all shapes.
+
+| Option | Description |
+|---|---|
+| **Source Slider** | Name of the slider to clone. |
+| **New Slider** | Name of the copy. It must not exist yet. |
+
+##### Negate Slider
+Inverts the morph data of the given sliders for the target shapes.
+
+| Option | Description |
+|---|---|
+| **Slider Names** | Comma-separated list of sliders to negate. |
+
+##### Clear Slider Data
+Removes the slider morph data of the target shapes without deleting the sliders themselves.
+
+| Option | Description |
+|---|---|
+| **Slider Names** | Comma-separated list of sliders to clear. Leave empty to clear every slider of the project. |
+| **Keep the slider data of masked vertices** | On by default. With a mask set, only the unmasked vertices lose their data; without one, the whole slider is cleared for the shape. |
+
 #### Bones
 
 ##### Copy Bone Weights
@@ -402,6 +502,31 @@ Applies a loaded pose to the mesh geometry, permanently deforming it.
 | Option | Description |
 |---|---|
 | **Pose Name** | Name of the pose (must be loaded in Outfit Studio's pose list). |
+
+##### Add Bone
+Adds bone references from the loaded skeleton to every shape of the project, the automation counterpart of *Bones ▸ Add Bone*. Unlike **Add Custom Bone**, this only references bones that already exist in the skeleton.
+
+| Option | Description |
+|---|---|
+| **Bone Names** | Comma-separated list of bone names. Names that are not in the loaded skeleton are skipped with a warning. |
+
+##### Transfer Selected Weights
+Copies bone weights vertex by vertex from the reference shape, the automation counterpart of *Bones ▸ Transfer Selected Weights*. Unlike **Copy Bone Weights**, which searches for nearby reference vertices, this needs the target shape to have the same vertex count as the reference.
+
+| Option | Description |
+|---|---|
+| **Bone Names** | Comma-separated list of bones to transfer. Leave empty to transfer every bone of the reference. |
+| **Keep the weights of masked vertices** | On by default. The mask acts as a per-vertex blend factor: fully masked vertices keep the weights they already have. |
+
+Leaving **Target Meshes** empty excludes the reference shape. Shapes with a different vertex count are skipped with a warning.
+
+##### Set Bone Transform
+Recalculates one of a bone's two transforms from the other one, the automation counterpart of *Bones ▸ Set Bone as Skin / Set Bone as Node*.
+
+| Option | Description |
+|---|---|
+| **Bone Names** | Comma-separated list of bones to recalculate. |
+| **Mode** | *Set bone as skin* derives the skin-to-bone transform from the node transform, *set bone as node* does the opposite. |
 
 #### Shaders
 
@@ -479,10 +604,84 @@ Loads a vertex mask from a mask file and applies it to target shapes.
 | **Mask File** | Path to the mask file. |
 | **Mask Name** | Name of the mask within the file. Must match the file's stored mask name. |
 
+##### Save Mask
+Writes the current mask of the target shapes into a named entry of an XML mask file, ready to be read back by **Load Mask**.
+
+| Option | Description |
+|---|---|
+| **Mask File** | Path of the file to write. Relative paths are resolved against the project folder; missing folders are created. |
+| **Mask Name** | Name of the entry inside the file. An entry of the same name is replaced. |
+| **Keep the other entries of an existing file** | On by default. Turn it off to overwrite the file with just this entry. |
+
+##### Invert Mask
+Inverts the mask of the target shapes: fully masked vertices become unmasked and the other way around.
+
+##### Grow/Shrink Mask
+Moves the mask border of the target shapes outwards or inwards, like the *Mask ▸ Grow/Shrink Mask* menu items.
+
+| Option | Description |
+|---|---|
+| **Mode** | *Grow* extends the mask, *Shrink* pulls it back. |
+| **Iterations** | How many times the border is moved by one ring of vertices. |
+
+Each iteration first masks or unmasks the welded duplicates of the border vertices and only moves a full ring when there are none left, so the first iteration on a fresh mask usually only closes UV seams.
+
+##### Mask Weighted Vertices
+Replaces the mask of the target shapes with the vertices that have a weight greater than zero for any of their bones. Everything else becomes unmasked.
+
+##### Mask Bone-Weighted Vertices
+Same as above, but only for the given bones.
+
+| Option | Description |
+|---|---|
+| **Bone Names** | Comma-separated list of bones whose weighted vertices are masked. |
+
+##### Mask Slider-Affected Vertices
+Replaces the mask of the target shapes with the vertices that the given slider has morph data for.
+
+| Option | Description |
+|---|---|
+| **Slider Name** | Name of the slider to read the affected vertices from. |
+
+##### Mask Asymmetric
+Masks everything **except** the asymmetric parts of the target shapes, so the steps that follow only work on those. This matches *Shape ▸ Symmetry ▸ Mask Asymmetric Vertices/Triangles*, where the mask protects the symmetric part of the mesh.
+
+| Option | Description |
+|---|---|
+| **Mode** | *Asymmetric triangles* looks at the triangle layout only and ignores the checkboxes. *Asymmetric vertices* compares the selected kinds of data between mirrored vertex pairs. |
+| **Vertex positions** | Vertex pairs whose rest positions do not mirror each other. |
+| **Unmatched vertices** | Vertices that have no mirrored counterpart at all. |
+| **Slider data (all sliders)** | Vertex pairs whose morph data does not mirror, for any slider. |
+| **Bone weights (all bones)** | Vertex pairs whose weights do not mirror, for any bone pair. |
+
+Like the menu items, this step only ever adds to the mask — it never unmasks anything, so it narrows an existing mask instead of replacing it.
+
 #### Nodes
 
 ##### Remove Unused Nodes
 Deletes unreferenced NIF nodes from the current project.
+
+#### Script
+
+These two step types have no menu equivalent; they exist to make longer scripts easier to follow and to parameterize.
+
+##### Set Variable
+Defines a `{{KEY}}` placeholder for the steps that follow.
+
+| Option | Description |
+|---|---|
+| **Name** | Name of the variable, without the curly braces. |
+| **Value** | Value to substitute. Placeholders of variables that are already known are resolved first, so variables can be built from other variables. |
+
+The placeholder variables from the collapsible section at the bottom of the dialog are substituted once before the run, so a name that is already defined there has been replaced everywhere by the time the step executes and cannot be overridden — the step logs a warning in that case. In batch mode the runtime variables are reset for every file or slider set.
+
+##### Log Message
+Writes a message to the automation log.
+
+| Option | Description |
+|---|---|
+| **Message** | Text to write. Placeholders are substituted, which makes this the simplest way to check what a variable resolved to. |
+| **Level** | *Message*, *Warning* or *Error*. Warnings and errors are shown in a dialog outside of headless runs, but the step itself never fails. |
 
 ---
 
