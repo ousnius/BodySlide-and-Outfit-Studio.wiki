@@ -119,7 +119,7 @@ For **Set Extra Data** and **Delete Extra Data**, leaving **Target Meshes** empt
 
 ### Step Types
 
-The dialog currently exposes **39** step types.
+The dialog currently exposes **40** step types.
 
 #### Project & Reference
 
@@ -249,6 +249,22 @@ Deletes named extra data blocks from target shapes, or from the NIF root node wh
 
 ##### Refine Mesh
 Subdivides all shape meshes by splitting every triangle edge, increasing vertex and triangle density. Useful before conforming for better detail.
+
+##### Recalculate Normals
+Recalculates smooth vertex normals and tangents for the target shapes and writes them into the project right away. Unlike the *Shape ▸ Recalculate Normals* menu item, which only affects the viewport until the project is saved, this step modifies the loaded NIF data directly.
+
+Leaving **Target Meshes** empty includes the reference shape, which a plain **Save Project** never touches. Vertices locked through a `LOCKEDNORM` extra data block are never changed.
+
+| Option | Description |
+|---|---|
+| **Force** | Recalculate even if the shape's normals are locked. Also recalculates model space normals of Skyrim shapes, which are skipped otherwise. |
+| **Seam Smoothing** | Sets the shape's *smooth seam normals* flag in the project before recalculating. Leave at *No change* to use each shape's current setting. |
+| **Seam Angle** | Seam smoothing angle in degrees (default 60). Leave empty to keep the value of each shape. |
+| **Lock Normals** | Sets the shape's *lock normals* flag in the project after recalculating, so later steps and the running application leave the normals alone. |
+
+Setting any of the three options writes a `<Shape>` entry for the target shapes into the slider set, so the setting is saved with the project.
+
+Run this step with all sliders at 0. **Save Project** rewrites the normals of non-reference shapes from the currently displayed meshes, so recalculating while a slider is applied causes the deformed normals to be saved.
 
 #### Transforms
 
