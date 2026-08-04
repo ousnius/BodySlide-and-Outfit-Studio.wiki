@@ -3,7 +3,7 @@
 ### Synopsis
 
 ```
-BodySlide [--groupbuild <groups>] [--targetdir <path>] [--preset <name>] [--trimorphs] [--preview <files>]
+BodySlide [--groupbuild <groups>] [--targetdir <path>] [--preset <name|file>] [--trimorphs] [--preview <files>]
 ```
 
 ### Options
@@ -12,7 +12,7 @@ BodySlide [--groupbuild <groups>] [--targetdir <path>] [--preset <name>] [--trim
 |-------|------|------|-------------|
 | `-gbuild` | `--groupbuild` | `string` | Comma-separated list of group names to build on launch. When specified, BodySlide performs a group build and exits. |
 | `-t` | `--targetdir` | `string` | Output directory for the build. Defaults to the configured game data path. A path separator is appended automatically if missing. |
-| `-p` | `--preset` | `string` | Preset to use for the build. Defaults to the last used preset. |
+| `-p` | `--preset` | `string` | Preset to select on launch, to use for the build when combined with `--groupbuild`, or to apply in preview mode when combined with `--preview`. Either a preset name or the path to a preset XML file, optionally followed by `?` and the name of one of its presets. See [Preset Selection](#preset-selection) for details. Defaults to the last used preset. |
 | `-tri` | `--trimorphs` | switch | Enables tri morph output for the build. |
 | `-preview` | `--preview` | `string` | Comma-, semicolon-, or pipe-separated list of file paths (`.nif` or `.osp`) to open in preview mode. When specified, BodySlide opens a preview window directly without showing the main frame. See [Preview Mode](#preview-mode) for details. |
 
@@ -26,6 +26,26 @@ BodySlide --groupbuild "MyGroup"
 **Build multiple groups to a custom directory with tri morphs:**
 ```
 BodySlide --groupbuild "CBBE,CBBE Vanilla Outfits" --targetdir "C:\Output" --preset "CBBE Curvy" --trimorphs
+```
+
+**Launch with a specific preset selected:**
+```
+BodySlide --preset "CBBE Curvy"
+```
+
+**Launch with a preset from a specific preset file:**
+```
+BodySlide --preset "C:\MyPresets\MyBody.xml"
+```
+
+**Launch with a named preset from a specific preset file:**
+```
+BodySlide --preset "C:\MyPresets\MyBodies.xml?My Curvy Body"
+```
+
+**Preview a slider set with a preset applied:**
+```
+BodySlide --preview "project.osp?MySet" --preset "C:\MyPresets\MyBodies.xml?My Curvy Body"
 ```
 
 **Preview NIF files:**
@@ -47,6 +67,20 @@ BodySlide --preview "project.osp?SetName1?SetName2"
 ```
 BodySlide --preview "project.osp?MySet,extra.nif"
 ```
+
+### Preset Selection
+
+The `--preset` option takes either a preset name or the path to a preset XML file. A value ending in `.xml` (before an optional `?`) is treated as a file path, anything else as a preset name.
+
+As with `--preview`, the `?` character separates the file path from a name inside that file:
+
+| Syntax | Behavior |
+|--------|----------|
+| `--preset "My Preset"` | Selects the installed preset with that name. |
+| `--preset "file.xml"` | Loads the preset file and uses the first preset it contains. |
+| `--preset "file.xml?My Preset"` | Loads the preset file and uses the named preset from it. |
+
+A preset file doesn't have to be located in the `SliderPresets` folder. Its presets are loaded in addition to the installed ones and take precedence over installed presets of the same name.
 
 ### Preview Mode
 
@@ -76,7 +110,9 @@ path/to/file.osp?SetNameA?SetNameB
 
 - The `--groupbuild` option triggers a batch build of all outfits belonging to the specified groups and closes the application when finished.
 - The `--preview` option is mutually exclusive with normal operation; the main BodySlide window is not shown.
-- The `--targetdir` and `--preset` options are only meaningful when used with `--groupbuild`.
+- The `--targetdir` option is only meaningful when used with `--groupbuild`.
+- Without `--groupbuild`, `--preset` selects the preset in the main window and applies it to the sliders and the preview. It only replaces the last used preset for that launch; if the preset isn't available for the currently selected outfit/body, the last used preset is kept and a warning is written to the log.
+- Combined with `--preview`, `--preset` is applied to the previewed slider sets. It's ignored for plain `.nif` files, which have no sliders. If the preset isn't available for the loaded sets, the first preset of the list is used and a warning is written to the log.
 
 ## Outfit Studio Command-Line Arguments
 
