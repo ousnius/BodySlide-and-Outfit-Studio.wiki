@@ -10,12 +10,13 @@ This page is for developers building BodySlide and Outfit Studio from source on 
 - OpenGL, GLU, and GLEW development files.
 - DirectX-Headers development files.
 - Optional: Autodesk FBX SDK for Outfit Studio FBX import/export support.
+- Optional: Bullet for the physics preview in BodySlide and Outfit Studio.
 - Optional: Catch2 3.x if you want to build the `BSOSTests` target.
 
 If you want a CI-like Linux dependency set on Ubuntu, install:
 
 ```sh
-sudo apt install build-essential cmake directx-headers-dev gcc g++ libglew-dev libgl1-mesa-dev libglu1-mesa-dev libwxgtk3.2-dev ninja-build pkg-config
+sudo apt install build-essential cmake directx-headers-dev gcc g++ libbullet-dev libglew-dev libgl1-mesa-dev libglu1-mesa-dev libwxgtk3.2-dev ninja-build pkg-config
 ```
 
 If you want to build the tests as well, add Catch2:
@@ -149,6 +150,33 @@ To enable FBX support from a non-standard location, pass the SDK root with `BSOS
 
 ```sh
 cmake -S . -B Release -DCMAKE_BUILD_TYPE=Release -DBSOS_FBXSDK_ROOT=/opt/fbxsdk
+```
+
+## Bullet physics support
+
+Bullet powers the physics preview in BodySlide and Outfit Studio, which simulates HDT-SMP physics XMLs referenced by the loaded meshes. It is optional: without Bullet both applications build normally, and their physics controls (the Bones tab in Outfit Studio, the preview panel in BodySlide) stay hidden.
+
+The simulation itself is a port of the physics core of [Faster HDT-SMP](https://github.com/DaymareOn/hdtSMP64) (GPL-3.0, the same license as this project), so the preview behaves like the game plugin. See `src/physics/hdt/README.md` in the repository for the port notes.
+
+`BSOS_ENABLE_BULLET` defaults to `ON`, and CMake enables the feature when it finds Bullet. The configure output tells you which happened:
+
+```text
+-- Bullet found: /usr/include/bullet
+-- Bullet not found; building without physics preview support
+```
+
+On Ubuntu, `libbullet-dev` from the dependency list above is all you need. Other distributions ship the same library under names such as `bullet-devel` or `bullet`.
+
+To disable the physics preview explicitly:
+
+```sh
+cmake -S . -B Release -DCMAKE_BUILD_TYPE=Release -DBSOS_ENABLE_BULLET=OFF
+```
+
+CMake first looks for a Bullet config package (`BulletConfig.cmake`) and falls back to CMake's bundled `FindBullet` module, which is what distribution packages are normally found by. For a Bullet you built and installed yourself, add its prefix:
+
+```sh
+cmake -S . -B Release -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH=$HOME/opt/bullet3
 ```
 
 ## Runtime files for local testing
