@@ -3,16 +3,20 @@
 ### Synopsis
 
 ```
-BodySlide [--groupbuild <groups>] [--targetdir <path>] [--preset <name|file>] [--trimorphs] [--preview <files>]
+BodySlide [--groupbuild <groups>] [--build <outfits>] [--filter <filter>] [--regexfilter]
+          [--targetdir <path>] [--preset <name|file>] [--trimorphs] [--preview <files>]
 ```
 
 ### Options
 
 | Short | Long | Type | Description |
 |-------|------|------|-------------|
-| `-gbuild` | `--groupbuild` | `string` | Comma-separated list of group names to build on launch. When specified, BodySlide performs a group build and exits. |
+| `-gbuild` | `--groupbuild` | `string` | Comma-separated list of group names to build on launch. When specified, BodySlide performs a batch build and exits. |
+| `-b` | `--build` | `string` | Outfit(s) to build on launch, given by name. A single name, or several separated by `,`, `;` or `|`. Names are matched case-insensitively. |
+| `-f` | `--filter` | `string` | Builds every outfit matching the filter, exactly like typing it into the outfit filter box. Case-insensitive substring by default. |
+| `-regex` | `--regexfilter` | switch | Treats the value of `--filter` as a case-insensitive regular expression, like enabling "Regular Expression" in the outfit filter box's context menu. |
 | `-t` | `--targetdir` | `string` | Output directory for the build. Defaults to the configured game data path. A path separator is appended automatically if missing. |
-| `-p` | `--preset` | `string` | Preset to select on launch, to use for the build when combined with `--groupbuild`, or to apply in preview mode when combined with `--preview`. Either a preset name or the path to a preset XML file, optionally followed by `?` and the name of one of its presets. See [Preset Selection](#preset-selection) for details. Defaults to the last used preset. |
+| `-p` | `--preset` | `string` | Preset to select on launch, to use for the build when combined with `--groupbuild`, `--build` or `--filter`, or to apply in preview mode when combined with `--preview`. Either a preset name or the path to a preset XML file, optionally followed by `?` and the name of one of its presets. See [Preset Selection](#preset-selection) for details. Defaults to the last used preset. |
 | `-tri` | `--trimorphs` | switch | Enables tri morph output for the build. |
 | `-preview` | `--preview` | `string` | Comma-, semicolon-, or pipe-separated list of file paths (`.nif` or `.osp`) to open in preview mode. When specified, BodySlide opens a preview window directly without showing the main frame. See [Preview Mode](#preview-mode) for details. |
 
@@ -26,6 +30,31 @@ BodySlide --groupbuild "MyGroup"
 **Build multiple groups to a custom directory with tri morphs:**
 ```
 BodySlide --groupbuild "CBBE,CBBE Vanilla Outfits" --targetdir "C:\Output" --preset "CBBE Curvy" --trimorphs
+```
+
+**Build a single outfit:**
+```
+BodySlide --build "CBBE Body"
+```
+
+**Build a list of outfits without a group file:**
+```
+BodySlide --build "CBBE Body;CBBE Hands;CBBE Feet"
+```
+
+**Build every outfit whose name contains a phrase:**
+```
+BodySlide --filter "Vtaw Wardrobe 5 - Dress"
+```
+
+**Build every outfit matching a regular expression:**
+```
+BodySlide --filter "^Vtaw Wardrobe 5 - (DoS Boots|High Heels) \(CBBE SE\)$" --regexfilter
+```
+
+**Build the outfits of a group whose names match a filter:**
+```
+BodySlide --groupbuild "CBBE Vanilla Outfits" --filter "Dawnguard - Hoods"
 ```
 
 **Launch with a specific preset selected:**
@@ -106,11 +135,31 @@ path/to/file.osp?SetNameA?SetNameB
 | `file.osp?Set1` | Only the named slider set is loaded. |
 | `file.osp?Set1?Set2` | Multiple named sets are loaded together (multi-project mode). |
 
+### Build Selection
+
+`--groupbuild`, `--build` and `--filter` all select outfits for the same batch build. Any of them
+triggers the build and closes the application when it's finished.
+
+`--groupbuild` and `--filter` narrow the outfit list down **together**, the same way the group filter
+and the outfit filter box do in the GUI: with both given, only outfits that belong to one of the
+groups *and* match the filter are built. Without `--groupbuild`, the filter is applied to all
+installed outfits.
+
+`--build` is an explicit list that's **added on top** of whatever the groups and the filter selected,
+so an outfit can be built without matching the filter. Outfits selected more than once are only
+built once, and the build order always follows the order the slider sets were loaded in.
+
+As in a GUI batch build, outfits that write to the same output file are resolved through the saved
+`BuildSelection.xml`, so losing choices are skipped. Outfit names that don't exist, filters that
+match nothing, and invalid regular expressions are written to the log and listed in the failure
+dialog at the end; the remaining outfits are still built.
+
 ### Notes
 
 - The `--groupbuild` option triggers a batch build of all outfits belonging to the specified groups and closes the application when finished.
 - The `--preview` option is mutually exclusive with normal operation; the main BodySlide window is not shown.
-- The `--targetdir` option is only meaningful when used with `--groupbuild`.
+- The `--targetdir` option is only meaningful when used with `--groupbuild`, `--build` or `--filter`.
+- The `--regexfilter` switch only affects `--filter`. It's independent of the "Regular Expression" setting saved from the GUI.
 - Without `--groupbuild`, `--preset` selects the preset in the main window and applies it to the sliders and the preview. It only replaces the last used preset for that launch; if the preset isn't available for the currently selected outfit/body, the last used preset is kept and a warning is written to the log.
 - Combined with `--preview`, `--preset` is applied to the previewed slider sets. It's ignored for plain `.nif` files, which have no sliders. If the preset isn't available for the loaded sets, the first preset of the list is used and a warning is written to the log.
 
