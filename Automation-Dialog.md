@@ -310,7 +310,7 @@ Merges the geometry of one shape into another one, the automation counterpart of
 | **Target Shape** | Name of the shape the geometry is merged into. |
 | **Delete the source shape afterwards** | Removes the source shape once the merge succeeded. |
 
-The step fails if the shaders or alpha properties of the two shapes do not match, if they are the same shape, or if the result would exceed the vertex or triangle limit of the NIF version. Mismatching partitions, segments and textures only produce a warning: matching slots and IDs are reconciled, missing ones are created, and the texture paths of the target shape are kept.
+The step fails if the shaders or alpha properties of the two shapes do not match, if they are the same shape, or if the result would exceed the vertex or triangle limit of the NIF version. Mismatching partitions, segments, textures and transforms only produce a warning: matching slots and IDs are reconciled, missing ones are created, the texture paths of the target shape are kept, and mismatching transforms are applied to the geometry of both shapes and cleared, without moving the meshes.
 
 ##### Copy Segments/Partitions
 Assigns every triangle of the target shapes to the segment or partition of the nearest reference triangle, clearing the existing ones. Requires a reference shape; leaving **Target Meshes** empty excludes it. Triangles that could not be matched are reported as a warning.
@@ -346,6 +346,9 @@ Flips UV coordinates for target shapes.
 |---|---|
 | **Invert U** | Flip the U (horizontal) texture coordinate. |
 | **Invert V** | Flip the V (vertical) texture coordinate. |
+
+##### Apply Transforms
+Applies the shape-to-global transform of each target shape to its geometry and clears it afterwards, so the meshes don't effectively move. This is the same as setting the origin/rotation to 0,0,0 and the scale to 1.0 in the "Coordinates" tab of [[Shape Properties]] with the option to recalculate the geometry's coordinates enabled. Shapes without a transform are left alone.
 
 ##### Reset Transforms
 Resets all shape transforms in the project back to identity (zero translation, zero rotation, unit scale).
