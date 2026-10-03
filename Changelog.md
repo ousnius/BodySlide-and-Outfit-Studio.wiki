@@ -1,3 +1,13 @@
+## 5.9.1
+### Improvements:
+- **BS (BodySlide):** Write LOCKEDNORM extra data for shapes with locked normals when building morphs (SSE/VR). Prevents RaceMenu from regenerating normals where it should not.
+
+### Fixes:
+- **General:** Fixed True PBR decoding sRGB textures twice.
+- **BS:** Fixed crash on AMD when reading back small compressed mips.
+- **OS (Outfit Studio):** Fixed applying a preset activating default-zapped zaps.
+- **OS:** Fixed SMP physics colliding with the unmorphed shape after slider changes.
+
 ## 5.9.0
 ### New Features:
 - **General:** Added HDT-SMP physics preview (port of Faster HDT-SMP) using Bullet, with collider visualization and wind controls. Shown only when the loaded meshes reference a physics XML.
