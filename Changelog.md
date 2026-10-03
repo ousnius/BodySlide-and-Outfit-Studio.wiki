@@ -1,3 +1,48 @@
+## 5.9.0
+### New Features:
+- **General:** Added HDT-SMP physics preview (port of Faster HDT-SMP) using Bullet, with collider visualization and wind controls. Shown only when the loaded meshes reference a physics XML.
+- **General:** Added rendering of Complex Materials for Skyrim (CS/ENB) with HDRi backgrounds and dynamic cubemaps (can be turned off in settings).
+- **General:** Added rendering of True PBR for Skyrim (Community Shaders) (can be turned off in settings).
+- **General:** Render skin/hair tint colors from shaders and materials, and the face tint map (FaceGen).
+- **General:** Added support for loading and saving Morrowind NIF files.
+- **General:** Added multi-CDB support for Starfield official creations/DLC material loading.
+- **BS (BodySlide):** Added poses, skinned view and HKX animations to the preview.
+- **BS:** Added command-line options to build outfits by name (--build) or filter (--filter, --regexfilter). See Wiki.
+- **BS:** Added option to hide conflict losers in the outfit/body list.
+- **BS:** Added setting to attach the preview to the left side.
+- **OS (Outfit Studio):** Added HKX animation playback ("Animation" pane under "Posing").
+- **OS:** Added grabbing the mesh and a collision probe ball to the physics preview.
+- **OS:** Added "Add Project" options dialog (make slider data local, append new sliders, set added body as reference).
+- **OS:** Root node extra data of loaded NIFs can now be merged into the project.
+- **OS:** Added 20+ new automation step types (shapes, bones, masks, sliders, script variables, recalculate normals, apply transforms and more).
+
+### Improvements:
+- **General:** Added option to hide virtual/helper shapes (e.g. HDT-SMP collisions) in preview, hidden by default.
+- **General:** Changed lighting defaults to match NifSkope.
+- **BS:** Extended the --preset command-line argument to preview mode, also accepting preset XML files.
+- **BS:** Write only a single BODYTRI extra data when building (removes leftovers with wrong paths).
+- **OS:** Added button to save lighting settings to config.
+- **OS:** Added setting to toggle shape hover highlighting.
+- **OS:** Added "Copy Selected Weights" back to the new weight copy dialog.
+- **OS:** Favorite HKX animations are shared with BodySlide (AnimationFavorites.xml).
+- **OS:** Merging shapes with mismatching transforms is now a warning; transforms are applied to the geometry instead.
+- **OS:** Support head TRI files in automation file and slider data import.
+- **OS:** Starfield meshlets are regenerated when invalidated and vertex weights are written.
+
+### Fixes:
+- **General:** Fixed shapes rendering invisible or with placeholder textures in some cases.
+- **General:** Fixed Fallout 4 skin shapes rendering black.
+- **BS:** Fixed preview crash when loading an outfit without ShapeData files.
+- **BS:** Fixed normal map generation calling texconv incorrectly.
+- **BS:** Fixed BuildSelection.xml not being updated properly during batch build.
+- **BS:** Fixed Outfit Studio launch path on Linux.
+- **BS:** Disabled slider auto tick marks.
+- **OS:** Fixed crash when saving a project without NIF shapes.
+- **OS:** Fixed sliders not loading for old reference project files.
+- **OS:** Fixed preset load ignoring default slider values.
+- **OS:** Fixed exploded/stretched Starfield meshes after editing and exporting.
+- **OS:** Fixed HKX pose bone matching for Fallout 4 bone name casing.
+
 ## 5.8.2
 ### New Features:
 - **General:** Added dark mode/light mode setting.
