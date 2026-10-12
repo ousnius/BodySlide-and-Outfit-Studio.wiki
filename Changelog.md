@@ -30,10 +30,8 @@ Major version for Starfield support.
 - **One morph target shape per project.** Only the project's Starfield morph target gets a morph.dat, with at most 128 morphs.
 - **No LOD viewing or editing.** LOD triangle lists are kept and remapped on vertex deletion.
 - **No LOD generation** for new meshes.
-- **NIF stream versions 172-175 only.**
 
-### Credits:
-Starfield support:
+### Starfield Credits:
 - ousnius: Initial Starfield support (NIF, .mesh and morph.dat import and export, BA2 mesh lookup), layered material rendering, Starfield geometry in the BodySlide preview, the morph.dat normal, tangent and vertex color fixes and the Starfield tests.
 - Caliente: Early reading and writing of Starfield external .mesh geometry.
 - DJLegends: Starfield mesh export (external .mesh and internal geometry), morph.dat output from Build Morphs, mesh rotation, bone and skinning fixes, material and texture loading from the CDB (including multi-CDB), the BodySlide preview materials and the conform fix.
