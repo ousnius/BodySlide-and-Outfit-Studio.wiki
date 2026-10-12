@@ -2,10 +2,10 @@
 Major version for Starfield support.
 
 ### New Features:
-- **General:** Render Starfield layered materials: up to six layers with tints, both UV channels and texture replacements, blended by mask in every Starfield blend mode, with normal, roughness, metalness, AO, opacity, emissive and transmissive maps. Lighting uses the True PBR model and HDRi. The material also sets two-sided, alpha test and blending (#609).
+- **General:** Render Starfield layered materials: up to six layers with tints, both UV channels and texture replacements, blended by mask in every Starfield blend mode, with normal, roughness, metalness, AO, opacity, emissive and transmissive maps. Lighting uses the True PBR model and HDRi. The material also sets two-sided, alpha test and blending.
 - **BS (BodySlide):** The preview loads game archives and the external .mesh geometry of Starfield NIFs, placing skinned Starfield shapes by the reference skeleton.
-- **OS (Outfit Studio):** Added an archive browser for BSA/BA2 meshes (File > Browse Archives) with a search box, import and replace outfit (#614).
-- **OS:** Added an "Export: Starfield Morphs" automation step, and Starfield morph path and target shape fields to the Save Project step (#612).
+- **OS (Outfit Studio):** Added an archive browser for BSA/BA2 meshes (File > Browse Archives) with a search box, import and replace outfit.
+- **OS:** Added an "Export: Starfield Morphs" automation step, and Starfield morph path and target shape fields to the Save Project step.
 - **OS:** Added a Copy button to the Masks pane to copy masks between shapes with different vertices, e.g. zap masks to a new body when refitting.
 
 ### Improvements:
@@ -13,7 +13,7 @@ Major version for Starfield support.
 - **General:** Reading and writing a Starfield morph.dat no longer changes normals, tangents and vertex colors.
 - **General:** Find the Starfield install path through Steam in the registry.
 - **General:** Extract more BA2 texture formats, cube maps, LZ4 compressed general files and version 8 BA2s (Fallout 4 next-gen).
-- **OS:** Keep local slider data links to other .osd files of the same data folder (used by variant projects). The Slider Data dialog shows them as "Linked" (#613).
+- **OS:** Keep local slider data links to other .osd files of the same data folder (used by variant projects). The Slider Data dialog shows them as "Linked".
 - **OS:** Load interleaved uncompressed HKX animations.
 - **OS:** Automation saves keep the prevent morph file and keep zapped shapes options and no longer stall on the incomplete bone info message.
 - **OS:** The extra data dialog no longer offers root extra data identical to the loaded one.
@@ -21,7 +21,7 @@ Major version for Starfield support.
 ### Fixes:
 - **General:** Fixed BSA/BA2 reading: hangs on small compressed and corrupt files, a trailing byte on embedded file names, empty names in BA2s without a name table, swapped red and blue in uncompressed textures, cube map detection and mangled file names with '_' and other symbols.
 - **BS:** Fixed the preview missing textures, materials and meshes stored in archives.
-- **OS:** Fixed conform for skinned Starfield shapes (#611, thanks DJLegends1011).
+- **OS:** Fixed conform for skinned Starfield shapes.
 - **OS:** Fixed UV sliders being exported to Starfield morph.dat as position offsets.
 - **OS:** Fixed a crash on shape selection after using slider data.
 - **OS:** Fixed archive browser names in Windows-1252 and the context menu acting on the wrong row.
@@ -32,6 +32,23 @@ Major version for Starfield support.
 - **No LOD viewing or editing.** LOD triangle lists are kept and remapped on vertex deletion.
 - **No LOD generation** for new meshes.
 - **NIF stream versions 172-175 only.**
+
+### Credits:
+Starfield support:
+- ousnius: Initial Starfield support (NIF, .mesh and morph.dat import and export, BA2 mesh lookup), layered material rendering, Starfield geometry in the BodySlide preview, the morph.dat normal, tangent and vertex color fixes and the Starfield tests.
+- Caliente: Early reading and writing of Starfield external .mesh geometry.
+- DJLegends: Starfield mesh export (external .mesh and internal geometry), morph.dat output from Build Morphs, mesh rotation, bone and skinning fixes, material and texture loading from the CDB (including multi-CDB), the BodySlide preview materials and the conform fix.
+- ozooma10: Meshlet generation, vertex weight editing, vertex deletion and the morph.dat key marker fix.
+- Gibbed: Fallout 4 and Starfield material and CDB decoding.
+- MaximusMaxy: Starfield material and CDB code.
+
+References:
+- NifSkope (fo76utils fork) by fo76utils: The Starfield shader and material loader were the reference for rendering layered materials.
+- Starfield Geometry Bridge (Blender plugin) by SesamePaste: Reference for the .mesh format and the morph.dat normal, tangent and vertex color fixes.
+- Material Editor Lite by 510deshawn: Reference for Starfield materials.
+- Lucas Hardi (https://lucas.hardi.org/portfolio/starfield/) for working on the original game's layered material system.
+- Bethesda's Creation Kit for Starfield.
+- "Starfield Mod Tutorial: Custom Materials & MatSwaps" by FenHarellan Gaming & Cosplay (https://www.youtube.com/watch?v=oGfQOenPJ2c), a great introduction to the material system.
 
 ## 5.9.1
 ### Improvements:
