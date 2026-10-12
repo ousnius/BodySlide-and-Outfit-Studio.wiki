@@ -2,7 +2,7 @@
 Major version for Starfield support.
 
 ### New Features:
-- **General:** Render Starfield layered materials: up to six layers with tints, both UV channels and texture replacements, blended by mask in every Starfield blend mode, with normal, roughness, metalness, AO, opacity, emissive and transmissive maps. Lighting uses the True PBR model and HDRi. The material also sets two-sided, alpha test and blending.
+- **General:** Render Starfield layered materials: up to six layers with tints, both UV channels and texture replacements, blended by mask in every Starfield blend mode, with normal, roughness, metalness, AO, opacity, emissive and transmissive maps. Lighting uses the PBR model and HDRi. The material also sets two-sided, alpha test and blending.
 - **BS (BodySlide):** The preview loads game archives and the external .mesh geometry of Starfield NIFs, placing skinned Starfield shapes by the reference skeleton.
 - **OS (Outfit Studio):** Added an archive browser for BSA/BA2 meshes (File > Browse Archives) with a search box, import and replace outfit.
 - **OS:** Added an "Export: Starfield Morphs" automation step, and Starfield morph path and target shape fields to the Save Project step.
@@ -24,7 +24,6 @@ Major version for Starfield support.
 - **OS:** Fixed conform for skinned Starfield shapes.
 - **OS:** Fixed UV sliders being exported to Starfield morph.dat as position offsets.
 - **OS:** Fixed a crash on shape selection after using slider data.
-- **OS:** Fixed archive browser names in Windows-1252 and the context menu acting on the wrong row.
 
 ### Known Starfield Limitations:
 - **No custom morph normals, tangents or vertex colors.** Sliders hold position data only. On export, normal and tangent deltas are generated from the shape, following its seam smoothing and locked normals. Target colors are the shape's own vertex colors, or black if it has none.
