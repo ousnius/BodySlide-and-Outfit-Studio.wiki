@@ -1,3 +1,52 @@
+## 6.1.0
+### New Features:
+- **OS (Outfit Studio):** Added an MCP server that lets AI agents drive the open Outfit Studio window (File menu, settings or `--mcp`). It listens on localhost only and can require a bearer token. Its tools cover nearly every window command and automation step: projects, archives, shapes, sliders, presets, masks, brushes, bone weights, poses, undo and snapshots, and rendered images. Agents can also convert outfits within a game and across games, fit OBJ models from other programs onto game bodies, measure and fix clipping, weights and morph quality, and build outfits with BodySlide. Guides for agents are in `res/mcp/guides`.
+- **General:** Base projects: a project can name a base project and inherit its sliders, saving only what it adds or changes. Slider add-ons use the base project's NIF and never write it, so sliders can be added to a body without touching its files. Variants have a NIF of their own. Older versions still build variants and hide add-ons.
+- **OS:** The New Project wizard creates add-ons and variants, Save Project As can choose or clear the base project and the Slider Data dialog shows inherited and overridden data and can revert to the base. The shape list and window title show what a project is based on.
+- **BS (BodySlide):** Add-ons are built together with their base project when they write the same output file, and are no longer listed on their own. Add-ons and variants are marked in the outfit list. Variants get the new sliders of their base project's add-ons.
+- **BS:** Opt-in auto-conform of add-on sliders: sliders that a body's add-ons have but an outfit lacks are conformed onto the outfit when building. Turn it on with the "Conform Add-on Sliders" checkbox (default in Settings) or `--conformaddons`. Auto-conformed sliders are shown in orange, add-on sliders in blue.
+- **OS:** The sliders of a reference's add-ons can be loaded with the reference (New Project, Load Reference and automation). Sliders conformed from them are saved as needing their add-on, and BodySlide hides them where the add-on isn't installed.
+- **General:** Toggle sliders: BodySlide shows them as a check box, and ticking one applies the slider at its toggle value and holds other sliders and zaps at values of its own. Set them up in Outfit Studio's Slider Properties. Presets store whether a toggle is ticked. Older versions show toggles as normal sliders.
+- **General:** Extra data folders per game in the settings, used for textures, materials, geometry, physics XMLs and archives, also in BodySlide's preview.
+- **OS:** The archive browser lists every file type of the loaded archives, filtered by a new file type box, and exports one or several files. Import is renamed to Load.
+- **OS:** Added Slider > Rigidify Parts.
+- **OS:** New automation steps: Import: From Other Game, Smooth Vertices, Mask Box, Smooth Mask and Mask Covered, and a Target Reference option for steps with regex targets.
+- **OS:** The Export: File automation step can write a head TRI file.
+- **BS:** Added a `--quiet` command line switch that builds without dialogs.
+- **General:** Included SF Skeleton Extended (male and female) as reference skeleton for Starfield, with permission by Allnarta.
+
+### Improvements:
+- **General:** Render in 10-bit color where the driver offers it, so smooth gradients like HDRi skies no longer band. `Rendering/TenBitColor` in Config.xml turns it off.
+- **General:** Sharper HDRi backgrounds without blocky aliasing.
+- **General:** Model space normal maps turn with the pose, so posed and animated shapes are lit correctly.
+- **General:** Two-channel (BC5) normal maps shade.
+- **OS:** Finer control over brush size and strength: small values get more slider travel, the value fields are spin controls and Shift+S + mouse wheel resizes the brush in finer steps.
+- **OS:** Cloth data (BSClothExtraData, all games) stays with the shapes it was loaded with and is written automatically on export. The export prompt only lists standalone HKX imports.
+- **OS:** Saving keeps the .osd data that other projects use and asks before a shared NIF loses shapes they need.
+- **OS:** Clipping fixes are weighted by the mask and push out poke-through triangles.
+- **OS:** Renaming a slider keeps the zaps and toggles that point to it.
+- **OS:** Rename Shape, Set Reference Shape and Merge Geometry automation steps have a "Skip if missing" option. Set Slider Values and Mask Covered skip missing names with a warning.
+- **OS:** Headless automation behaves like the window: mask steps take effect, prompts take their default answers and imports no longer hang on option dialogs. Error messages show the failed step with its variables filled in.
+- **OS:** Copy Bone Weights reports when nothing could be copied, and its dialog explains that masked reference vertices aren't used as sources.
+- **OS:** Prefilled name prompts put the text cursor at the end.
+- **BS:** Warns before deleting a project that others are based on. Pack Projects leaves out inherited data.
+
+### Fixes:
+- **General:** Fixed writing BGSM and BGEM material files: the missing BGEM base color scale shifted every value after it, Fallout 76 BGEM glass properties were lost and strings weren't written like the game's files.
+- **General:** Fixed signed and sRGB BA2 textures loading as plain UNORM, which rendered Starfield head normal maps as blotches and noise.
+- **BS:** Fixed a single build's NIF having the wrong block sizes while the "Process Successful" message was shown.
+- **OS:** Fixed Starfield round-trip issues: added bones weren't bound and their weights were dropped on export, binds of bones missing from the editing skeleton were lost when copying weights, and false incomplete-bone warnings appeared.
+- **OS:** Fixed importing a Starfield NIF with a node named like a skin bone losing all other weights of the shape.
+- **OS:** Fixed cloth data of deleted or unexported shapes being written.
+- **OS:** Fixed the old reference losing its slider data after changing the reference shape and saving.
+- **OS:** Fixed slider data of shapes renamed when adding a project being loaded over the data of the existing shapes.
+- **OS:** Fixed dragging a shape in the shape list dropping its reference source.
+- **OS:** Fixed new reference sliders summing onto stale data of the same name.
+- **OS:** Fixed headless automation always exiting with code 0, and batch exports ignoring the export extension of the configured path.
+- **OS:** Fixed weight painting with a pose re-skinning every shape on each mouse move.
+- **OS:** Fixed the bad bones dialog details always showing zero.
+- **OS:** Fixed JSON poses losing exact rotations at gimbal lock.
+
 ## 6.0.0
 Major version for Starfield support.
 
