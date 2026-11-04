@@ -1,6 +1,8 @@
 ## 6.1.0
 AI assistants can now drive Outfit Studio to convert, fit and fix outfits, and measure the result.
+
 Slider add-ons let mods add new sliders to an existing body or outfit without replacing its files, and BodySlide can fit those sliders onto outfits that don't have them yet.
+
 Toggle sliders show up in BodySlide as a check box that switches on a whole look at once.
 
 ### New Features:
