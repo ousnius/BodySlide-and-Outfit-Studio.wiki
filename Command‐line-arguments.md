@@ -168,7 +168,7 @@ dialog at the end; the remaining outfits are still built.
 ### Synopsis
 
 ```
-OutfitStudio [--project <name>] [--single-instance <yes|no>] [--automation <script>] [<file> ...]
+OutfitStudio [--project <name>] [--single-instance <yes|no>] [--automation <script>] [--mcp] [--mcp-port <port>] [<file> ...]
 ```
 
 ### Options
@@ -178,6 +178,8 @@ OutfitStudio [--project <name>] [--single-instance <yes|no>] [--automation <scri
 | `-proj` | `--project` | `string` | Name of the project to load on launch. |
 | `-single` | `--single-instance` | `string` | Force single-instance behavior. `yes` sends files to an already-running instance; `no` always opens a new instance. If omitted, the application uses its default/configured behavior. |
 | `-a` | `--automation` | `string` | Run an automation script by name (without the `.xml` extension) in headless mode. |
+| | `--mcp` | switch | Start the MCP server that lets AI agents control Outfit Studio. See [[MCP Server for AI agents]]. |
+| | `--mcp-port` | `number` | Port of the MCP server, instead of the one in the settings (default 47823). Only used together with `--mcp` or when the server is turned on in the settings. |
 | | *(positional)* | `string` | One or more file paths to open. Multiple files can be specified. When `--automation` is used, these become batch inputs for batch-mode scripts instead. |
 
 ### Usage Examples
@@ -210,6 +212,11 @@ OutfitStudio --automation "ConvertFromBodyAtoB" file1.nif file2.nif
 **Run a folder-scan automation against a directory:**
 ```
 OutfitStudio --automation "ProcessFolder" "D:\Meshes"
+```
+
+**Start the MCP server on another port:**
+```
+OutfitStudio --mcp --mcp-port 47824
 ```
 
 ### Notes

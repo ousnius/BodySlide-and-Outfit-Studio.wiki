@@ -24,6 +24,7 @@
 * [[Making a new conversion reference]]
 * [[Making a new conversion reference (external tools)]]
 * [[Clearing all transforms]]
+* [[MCP Server for AI agents]]
 
 #### Documentation
 * [[Keyboard Shortcuts]]
