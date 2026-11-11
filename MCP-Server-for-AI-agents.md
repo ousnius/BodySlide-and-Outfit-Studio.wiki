@@ -1,4 +1,4 @@
-Outfit Studio has a built-in [MCP](https://modelcontextprotocol.io) (Model Context Protocol) server. With it, AI agents on your computer, such as Claude Code, Codex, Gemini CLI or GitHub Copilot, can control the open Outfit Studio window. They can convert, fit and fix outfits, measure the result and build it with BodySlide.
+Outfit Studio has a built-in MCP (Model Context Protocol) server. With it, AI agents on your computer, such as Claude Code, Codex, Gemini CLI or GitHub Copilot, can control the open Outfit Studio window. They can convert, fit and fix outfits, measure the result and build it with BodySlide.
 
 Everything an agent does shows up in the window while you watch, and most changes can be undone there. The server was added in version 6.1.0.
 
@@ -157,16 +157,12 @@ With a token, add `"headers": {"Authorization": "Bearer any-long-random-text"}`.
 ```
 
 ### Other clients
-Any MCP client that supports HTTP servers ("Streamable HTTP") can connect with the URL `http://127.0.0.1:47823/mcp`. Clients that can only start servers as a local program (stdio) need a bridge such as [mcp-remote](https://www.npmjs.com/package/mcp-remote):
-
-```
-npx mcp-remote http://127.0.0.1:47823/mcp
-```
+Any MCP client that supports HTTP servers ("Streamable HTTP") can connect with the URL `http://127.0.0.1:47823/mcp`.
 
 ## Using it
 Talk to the agent like you would to someone sitting next to you at Outfit Studio. For example:
 
-* "Convert the Vtaw Wardrobe 5 dress from CBBE SE to CBBE 3BA. Save it as a new project and don't touch the original."
+* "Convert this dress from CBBE SE to CBBE 3BA. Save it as a new project and don't touch the original."
 * "The top clips through the body with the Breasts slider at 100%. Find out where and fix it only there."
 * "Copy the bone weights from the body to the skirt and check it in a sitting pose."
 * "Bring this Fallout 4 outfit over to Skyrim SE CBBE, including the textures."
