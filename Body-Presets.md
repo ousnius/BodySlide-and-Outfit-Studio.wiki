@@ -22,15 +22,26 @@ The **Filter presets...** box only searches the presets that are already visible
 
 The **Filter groups...** box and **Choose groups...** menu filter the **Outfit/Body** list. They do not directly assign groups to a preset, but they can affect which outfit or body is selected, which then changes which presets are visible.
 
+An outfit or body that isn't a member of any group uses the `DefaultGroups` from Config.xml instead (see [[Installation and Settings]]). If none are set there, every preset is shown for it.
+
+## Choosing A Preset
+
+* Click the star button next to the **Preset** dropdown to make the selected preset a favorite. Favorites are listed first. The **Outfit/Body** dropdown has the same star button. Favorites are kept separately for each target game.
+* Type the start of a name to jump to it, whether the dropdown is open or closed. While the list is open, typing only moves the highlight, and **Enter** or a click selects it.
+* **Page Up** and **Page Down** select the previous or next preset. With **CTRL**, they select the previous or next outfit/body.
+* The text of the **Filter groups...**, **Filter outfits...** and **Filter presets...** boxes is kept for the next start. **CTRL+Shift+A** clears all filter boxes, including **Filter sliders...**.
+
+A preset can also be chosen on the command line with `--preset`, also from a preset file that isn't installed (`--preset "file.xml?My Preset"`). See [[Command‐line arguments]].
+
 ## Creating A Preset
 
 1. Choose an **Outfit/Body** that uses the sliders you want to save.
 2. Set the sliders to the shape you want.
 3. Click **Save As...**.
 4. Enter a preset name.
-5. Select the groups that should use the preset.
+5. Select the groups that should use the preset. The **Group Filter** box narrows the list of groups down by name.
 6. Click **Save**.
-7. In the file dialog, save the XML file in the `SliderPresets` folder.
+7. In the file dialog, save the XML file in the `SliderPresets` folder. It opens there and suggests the preset name as the file name.
 
 When choosing groups, select the broad body group in normal cases. For example, a preset made for CBBE bodies and outfits usually needs the `CBBE` group, not every individual outfit group.
 
@@ -45,7 +56,7 @@ To update the slider values of an existing preset:
 3. Adjust the sliders.
 4. Click **Save**.
 
-The **Save** button updates the selected preset in its XML file. There is no confirmation step and BodySlide does not create a backup of the old slider values. If you are editing a downloaded preset or a preset you may want to restore later, make a copy of the XML file first.
+The **Save** button only becomes available once a slider was changed. It updates the selected preset in its XML file. There is no confirmation step and BodySlide does not create a backup of the old slider values. If you are editing a downloaded preset or a preset you may want to restore later, make a copy of the XML file first.
 
 ## Editing Preset Groups
 
@@ -92,7 +103,7 @@ Check these common causes:
 
 1. Make sure the preset XML file is installed in the `SliderPresets` folder for the BodySlide setup you are using.
 2. Select an outfit or body that uses the same body type as the preset.
-3. Clear the **Filter presets...** box.
+3. Clear the **Filter presets...** box. It's kept from the last time BodySlide was open, so it can hide presets right after starting. **CTRL+Shift+A** clears all filter boxes.
 4. Check whether the selected outfit or body belongs to the group assigned to the preset.
 5. Open the preset XML file and confirm that the preset has the correct master body group, such as `CBBE` for CBBE presets.
 6. Avoid duplicate preset names across different XML files. Duplicate names can make it unclear which preset BodySlide is loading.
