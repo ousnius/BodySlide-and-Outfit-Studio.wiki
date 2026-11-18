@@ -10,7 +10,7 @@ In this amazingly painted example, the green circle is the source vertex, the re
 
 There are **5 vertices within the search radius**, but with a maximum of 4 vertex targets, **only 4 of them will receive weights** from that one source. Of course, they can and will still receive weights from other sources. Check **No Target Limit** to let a source vertex spread its weights to every target vertex within the radius.
 
-All of the weights received will be averaged out. When the file is saved, each vertex keeps at most 4 bones (8 for Starfield) and its weights are normalized, see [[Weight Normalization]].
+All of the weights received will be averaged out. When the file is saved, each vertex keeps at most 4 bones (for Starfield, the number its mesh file allows) and its weights are normalized, see [[Weight Normalization]].
 
 ## Bones to copy
 The dialog lists the bones that can be copied. Only the checked bones are copied, **Check All** and **Uncheck All** change all of them at once. With **Shape > Copy Bone Weights** all bones are checked, with **Shape > Copy Selected Weights** only the bones selected on the bones tab.

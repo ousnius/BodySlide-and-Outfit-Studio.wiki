@@ -1,8 +1,10 @@
 ## Weight Normalization
 
-For skinned meshes in NIFs, the bone weights of every vertex must add up to a factor of 1. In addition, at most four bones (eight for Starfield) may have weights on a single vertex.
+For skinned meshes in NIFs, the bone weights of every vertex must add up to a factor of 1. In addition, at most four bones may have weights on a single vertex.
 
-In order to guarantee this, when a NIF file is saved, Outfit Studio throws out all but the strongest four (or eight) bone influences on each vertex and then normalizes the remaining weights so that they add up to exactly 1.
+In order to guarantee this, when a NIF file is saved, Outfit Studio throws out all but the four strongest bone influences on each vertex and then normalizes the remaining weights so that they add up to exactly 1.
+
+Starfield stores the number of bones per vertex in each mesh file, from 1 to 8 in the game's own meshes. Outfit Studio keeps the number of the mesh file a shape was loaded from, and uses 4 for shapes that didn't have one, such as imported or newly skinned shapes. The strongest bone influences up to that number are kept.
 
 #### Live Normalization
 With live normalization on (see "Normalize Weights" checkbox), instead of waiting for you to save the file before normalizing, Outfit Studio normalizes as you paint with the weight paint brush.
