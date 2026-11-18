@@ -1,15 +1,16 @@
 ## What are shape properties?
 
-Open **Shape -> Properties** in Outfit Studio, or double-click a shape in the shape list, to edit mesh-specific metadata such as shader settings, geometry flags, extra data, and coordinate transforms.
+Open **Shape > Properties...** in Outfit Studio, or double-click a shape in the shape list, to edit mesh-specific metadata such as shader settings, geometry flags, extra data, and coordinate transforms.
 
 You can also open the dialog with multiple shapes selected. In that case Outfit Studio switches to a batch-edit workflow:
 
 * The dialog title shows how many shapes are selected.
 * The **Geometry** tab becomes the default tab.
 * Single-shape tabs such as **Extra Data** and **Coordinates** are disabled.
+* On the **Shader** tab, the value fields, flags and advanced properties are disabled. **Add**, **Remove** and **Textures...** still work on all selected shapes.
 * Batch operations that can safely affect every selected shape ask for confirmation before they run.
 
-The dialog currently has four tabs: **Shader**, **Geometry**, **Extra Data**, and **Coordinates**.
+The dialog has four tabs: **Shader**, **Geometry**, **Extra Data**, and **Coordinates**.
 
 [![Shader](http://i.imgur.com/R4ao6aKb.png)](http://i.imgur.com/R4ao6aK.png)
 [![Geometry](http://i.imgur.com/50BYgYZb.png)](http://i.imgur.com/50BYgYZ.png)
@@ -49,7 +50,7 @@ The dialog keeps the common checkboxes such as **Vertex Colors**, **Vertex Alpha
 
 ### Advanced shader properties
 
-The **Advanced** collapsible section is no longer just a placeholder. It now exposes the advanced properties that Outfit Studio can edit directly for the current shader type.
+The **Advanced** collapsible section exposes the advanced properties that Outfit Studio can edit directly for the current shader type.
 
 Common fields include:
 
@@ -58,8 +59,10 @@ Common fields include:
 * **Refraction Strength**
 * **Environment Map Scale**
 
-Additional fields appear only when they apply to the current shader type, for example:
+Additional fields appear only when they apply to the current shader type or game, for example:
 
+* **Lighting Effect 1** and **Lighting Effect 2** (soft lighting and rim light) for Skyrim and Skyrim SE lighting shaders
+* **Refr. Fire Period** for Fallout 3 / New Vegas lighting shaders
 * **Skin Tint Color**
 * **Hair Tint Color**
 * **Parallax Max Passes** and **Parallax Scale**
@@ -155,6 +158,6 @@ This tab is only available when a single shape is selected.
 
 ## Notes
 
-* The dialog is no longer limited to just a few high-level shader values. The current advanced shader and extra-data editors are usable enough for many common tasks that previously required switching to NifSkope.
-* Fallout 3 / New Vegas still have a few engine-specific quirks, especially around vertex alpha and double-sided rendering.
+* The advanced shader and extra-data editors cover many common tasks that would otherwise require switching to NifSkope.
+* Fallout 3 / New Vegas have a few engine-specific quirks, especially around vertex alpha and double-sided rendering.
 * Reference-loading, texture assignment, and material-file behavior still depend on the target game's file format, so always test the result in the game or in NifSkope if you are changing unusual shader combinations.

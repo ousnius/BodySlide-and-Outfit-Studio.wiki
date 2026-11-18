@@ -4,16 +4,17 @@ Reference templates are reusable shortcuts for loading a known slider set as a r
 
 Templates are used by:
 
-* The **Load Reference** dialog in Outfit Studio
-* Conversion workflows such as **Convert Body / Reference**
-* The **Load Reference** step in the Automation dialog, where choosing a template auto-fills the source file, set, shape, and `Load all shapes` option
+* The first page of the **New Project** wizard, where a template is the reference of a new project or the base project of an add-on or variant
+* The **File > Load Reference...** dialog in Outfit Studio
+* The **File > Convert / Replace Reference...** (CTRL+Shift+R) wizard, for both the conversion reference and the new body reference
+* The **Load Reference** step in the Automation dialog, where choosing a template auto-fills the source file, set, shape, and **Load all shapes** option
 
 ## Where templates are loaded from
 
-Outfit Studio loads reference templates from both of these locations inside the BodySlide folder:
+Outfit Studio loads reference templates from both of these locations in the BodySlide project folder (the **Project Path** from the settings, or the BodySlide folder):
 
 * `RefTemplates.xml`
-* Every `.xml` file inside the `RefTemplates` folder
+* Every `.xml` file inside the `RefTemplates` folder, including its subfolders
 
 This lets mod authors ship extra template packs without forcing users to merge everything into one file.
 
@@ -31,7 +32,7 @@ Use the following structure:
 Each `<Template>` element supports these values:
 
 * **Text content** is the display name shown in the template list.
-* **sourcefile** points to the `.osp` file that contains the slider set. Relative paths are resolved from the BodySlide folder. Absolute paths also work, but relative paths are usually better for distributable template packs.
+* **sourcefile** points to the `.osp` file that contains the slider set. Relative paths are resolved from the BodySlide project folder. Absolute paths also work, but relative paths are usually better for distributable template packs.
 * **set** is the slider-set name inside that `.osp` file.
 * **shape** is the shape that should become the reference when loading a single reference shape.
 * **loadAll** changes the behavior from “load one reference shape” to “add all shapes from this slider set”. When `loadAll="true"`, the `shape` attribute is ignored.
@@ -68,7 +69,24 @@ This is useful for conversion sets and other multi-shape references.
 
 If you want a project to be available as a reference template in Outfit Studio but not show up as a normal BodySlide project, keep the referenced `.osp` outside the usual `SliderSets` lineup that end users browse directly. For example, conversion-only projects can live in a separate folder such as `ConversionSets` while still being referenced by template XML.
 
+## Loading a template as the reference
+
+The **Load Reference** dialog has a few options that decide what happens to the sliders the project already has:
+
+* **Merge: Zaps** (on by default) keeps the zaps of the project.
+* **Merge: Sliders** keeps the other sliders of the project.
+* **Append new sliders** (on by default) adds the sliders of the reference that the project doesn't have at the end of the slider list.
+* **Load sliders of installed add-ons of the reference** also loads the sliders that installed add-ons add to the reference project. See [[Base projects and add-ons]].
+
+With neither merge option ticked, all sliders of the project are replaced by those of the reference. Sliders that aren't checked in the slider list are always kept when a merge option is ticked. The dialog remembers these choices.
+
+## Templates of bodies with add-ons
+
+Bodies often come as more than one project: the BodySlide project in `SliderSets` and a reference project in `RefTemplates`. When the template points to an exact copy of the body's project (same set name, shapes and NIF file), add-ons of the body work with it as they are. A reference project with other shapes, such as a reference with extra parts, can be listed as a further base project in the add-on, see [[Base projects and add-ons]].
+
 ## Related pages
 
 * [[Conversion references and using them]]
+* [[Updating projects for new sliders]]
+* [[Base projects and add-ons]]
 * [[Automation Dialog]]

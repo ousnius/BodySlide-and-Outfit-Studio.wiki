@@ -12,12 +12,16 @@ It should work for any mesh or reference template that has the weights you need 
 
 3. Select the **outfit or mesh** you want to copy the weights of the reference to and click finish.
 
-4. Multi-select all of the shapes you want to **copy the bone weights to** in the list to the right, then switch to the **bones tab** and select all bones to use with the CTRL key to multi-select. From here, use the **Shape -> Copy Selected Weights** menu item.
+4. Multi-select all of the shapes you want to **copy the bone weights to** in the list to the right, then switch to the **bones tab** and select all bones to use with the CTRL key to multi-select. From here, use the **Shape > Copy Selected Weights** menu item.
 
     ![Bones](http://i.imgur.com/hLNvRxL.png)
 
-5. If you simply want to copy the weights **of all bones** and not choose them manually, use the **Shape -> Copy Bone Weights** menu item instead.
+    You can also pick bones in the viewport: turn on **View > Show Bones** (Shift+B), click a bone to select it and CTRL+click more bones to add or remove them.
 
-6. A weight copy settings dialog will pop up, where you can **customize the way the bone weights will be copied** from the reference to the selected shapes. Most of the time, the default settings are sufficient. Check the **[[weight copy options|Weight Copy Options]]** page for details.
+5. If you simply want to copy the weights **of all bones** and not choose them manually, use the **Shape > Copy Bone Weights** menu item instead.
 
-7. Finally, use the **File -> Export -> To NIF** menu item to save your changes. If what you were working on was a BodySlide project, then save that instead.
+6. A weight copy settings dialog will pop up, where you can **customize the way the bone weights will be copied** from the reference to the selected shapes. It also has a list of the bones to copy, with the selected bones checked (all of them for **Copy Bone Weights**), so you can still change which bones are copied there. Most of the time, the default settings are sufficient. Check the **[[weight copy options|Weight Copy Options]]** page for details.
+
+    To keep the weights of some parts of the outfit, mask them before copying. Masked parts of the reference aren't copied from.
+
+7. Finally, use the **File > Export > To NIF...** menu item to save your changes. If what you were working on was a BodySlide project, then save that instead.

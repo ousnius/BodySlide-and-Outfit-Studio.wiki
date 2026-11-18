@@ -16,7 +16,7 @@ Projects consist of the following:
 * **.nif** files from the **ShapeData/YourProject** folder, which are the meshes themselves.
 * (optionally) **.xml** files from the **SliderGroups** folder.
 
-Make sure to provide them with the correct folder structures, and you and your users should be good to go.
+Make sure to provide them with the correct folder structures, and you and your users should be good to go. **File > Pack Projects...** collects all of these files for you, see [[Packing projects for sharing]].
 
 ![Folder Structure](http://i.imgur.com/Wt0bif1.png)
 
@@ -26,8 +26,12 @@ This guide explains how to create such a project, so that you can make any outfi
 1. Create a new project in Outfit Studio using the **New Project** button or menu item.  
 ![New Project](http://i.imgur.com/KxNNU2K.png)
 
-2. Select the **[[conversion reference|Conversion references and using them]], [[template|Reference Templates]]** or project file that contains the sliders you need from the list or file browser and click next.  
+2. Leave the **Project Type** at **New project**. Select the **[[conversion reference|Conversion references and using them]], [[template|Reference Templates]]** or project file that contains the sliders you need from the list or file browser and click next.  
 _Example: "CBBE Body"_
+
+    If the body has add-ons installed that add more sliders, tick **Load sliders of installed add-ons of the reference** to work with those sliders too. Sliders conformed from them are saved as needing their add-on, so BodySlide only shows them where the add-on is installed.
+
+    The other project types, **Slider add-on to a project** and **Variant of a project**, are explained on the [[Base projects and add-ons]] page.
 
 3. Choose the **file of the outfit/mesh** you want to convert and click next.  
 _Example: "outfit.nif"_
@@ -36,14 +40,14 @@ _Example: "outfit.nif"_
 
     ![Outfit](http://i.imgur.com/GC8l0Ar.png)
 
-4. **Delete the duplicate body shape** that was loaded together with the outfit file, if there is one. To do this, select the shape and press the DEL key or right-click it and choose "Delete Shape". If you don't do this, you might have two exported body shapes in one file later on.
+4. **Delete the duplicate body shape** that was loaded together with the outfit file, if there is one. To do this, select the shape and press the DEL key or right-click it and choose **Delete**. If you don't do this, you might have two exported body shapes in one file later on.
 
 5. Now you might have to **fix a bit of clipping** here and there using the brush tools that Outfit Studio provides. Select the shape of the outfit you want to adjust, fix the clipping and do whatever tweaks you like. This is **editing the base shapes** of the meshes, not any slider morphs.
 
     Read up on the [[brushes|Brushes]] and [[tools|Tools]] pages for more info about them.
 
 6. **Conform the outfit shapes** to the sliders of the conversion reference.  
-To do this, use the **Slider -> Conform All** menu item. It doesn't matter what shape you have selected here, as everything will be conformed.
+To do this, use the **Slider > Conform All** (CTRL+Shift+C) menu item. It doesn't matter what shape you have selected here, as all outfit shapes will be conformed to the sliders that are checked in the slider list. **Slider > Conform Selected** (CTRL+C) only conforms the selected shapes.
 
     [![Conform All](http://i.imgur.com/sf1FvMZm.png)](http://i.imgur.com/sf1FvMZ.png)
 
@@ -60,7 +64,7 @@ To do that, select the shape that needs fixing, click the edit button next to th
 
     [![Copy Bone Weights](http://i.imgur.com/xlVgiZhm.png)](http://i.imgur.com/xlVgiZh.png)
 
-9. Open up the **File -> Save Project As...** dialog and fill out all of the text fields. Make sure to carefully read all of the tooltips that appear when hovering over them, as they will tell you what to do.
+9. Open up the **File > Save Project As...** dialog and fill out all of the text fields. Make sure to carefully read all of the tooltips that appear when hovering over them, as they will tell you what to do.
 
     See the [[saving a project|Saving a project]] page for more details!
 

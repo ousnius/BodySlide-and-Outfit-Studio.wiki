@@ -1,4 +1,11 @@
-Originally written by sts1skj for Outfit Studio 5.0.7. The example workflows still apply to current releases, but newer versions include additional tools and quality-of-life options around the same mesh-editing workflow.
+Originally written by sts1skj for Outfit Studio 5.0.7. The example workflows still apply, and some steps have easier tools now:
+
+* **Vertex Edit** (Q) selects single vertices into or out of the mask more precisely than a tiny mask brush.
+* The **Move Vertex** tool drags single vertices, and can merge, weld or slide them along an edge.
+* **Shape > Refine Mesh** splits every edge between unmasked vertices of a shape in one step.
+* **Shape > Delete Vertices...** (Shift+Del) deletes the unmasked vertices, and the UV editor is opened with **Shape > UV > Edit...**.
+
+See [[Tools]] for the collapse-vertex, flip-edge and split-edge tools used below.
 
 * [Example 1 (Intermediate): Collapsing a vertex with more than three connections](#example-1-intermediate-collapsing-a-vertex-with-more-than-three-connections)
 * [Example 2 (Intermediate): Closing a one-triangle hole](#example-2-intermediate-closing-a-one-triangle-hole)
@@ -57,7 +64,7 @@ Originally written by sts1skj for Outfit Studio 5.0.7. The example workflows sti
 
 ![4](https://i.imgur.com/okNjNf5.png) ![5](https://i.imgur.com/s6p1755.png)
 
-4. Now we just need to delete the new vertex in the middle of the triangle we want to punch out. First mask it using the mask tool (with a very small brush size):
+4. Now we just need to delete the new vertex in the middle of the triangle we want to punch out. First mask it using the mask tool (with a very small brush size) or with **Vertex Edit** (Q, CTRL+click to mask):
 
 ![6](https://i.imgur.com/4aO3RAj.png)
 
@@ -65,7 +72,7 @@ Originally written by sts1skj for Outfit Studio 5.0.7. The example workflows sti
 
 ![7](https://i.imgur.com/0vUvjJG.png)
 
-6. And finally do "Delete Vertices":
+6. And finally do **Shape > Delete Vertices...** (Shift+Del), which deletes the unmasked vertices:
 
 ![8](https://i.imgur.com/xlnrNx0.png)
 
@@ -107,11 +114,11 @@ Originally written by sts1skj for Outfit Studio 5.0.7. The example workflows sti
 
 ![9](https://i.imgur.com/CdVDYUE.png)
 
-10. Then use the move tool (with a very small brush size) to move the vertices into a nice grid:
+10. Then use the move brush (with a very small brush size) or the **Move Vertex** tool to move the vertices into a nice grid:
 
 ![10](https://i.imgur.com/c1yHwsM.png)
 
-11. Now, in the UV editor, the vertices with bad UV coordinates are obvious:
+11. Now, in the UV editor (**Shape > UV > Edit...**), the vertices with bad UV coordinates are obvious:
 
 ![11](https://i.imgur.com/25kW5e1.png)
 
@@ -161,7 +168,7 @@ Originally written by sts1skj for Outfit Studio 5.0.7. The example workflows sti
 
 ![9](https://i.imgur.com/OQVOGou.png)
 
-10. Then we can mask the four vertices, invert the mask, and delete the vertices:
+10. Then we can mask the four vertices (Vertex Edit makes this easy), invert the mask, and delete the vertices:
 
 ![10](https://i.imgur.com/QgBNBRp.png)
 
@@ -181,7 +188,7 @@ Of course, more holes would need to be cut to complete the lattice.
 
 ![3](https://i.imgur.com/MSUta8f.png)
 
-4. The problem is that the surface doesn't have enough vertices. We can add more vertices with the split-edge tool. If we use the tool on each diagonal edge, we can double the number of vertices:
+4. The problem is that the surface doesn't have enough vertices. We can add more vertices with the split-edge tool. If we use the tool on each diagonal edge, we can double the number of vertices. (Alternatively, mask everything but this region and use **Shape > Refine Mesh**, which splits every edge in the unmasked region at once.)
 
 ![4](https://i.imgur.com/7zYTMqv.png)
 
@@ -204,7 +211,7 @@ That's much better.
 
 ![1](https://i.imgur.com/SI0FuFP.png)
 
-2. It's messy, but we can roughly restore the missing piece. First, move all of the vertices along the edge of the missing piece to where we'd like the new boundary to be, approximately:
+2. It's messy, but we can roughly restore the missing piece. First, move all of the vertices along the edge of the missing piece to where we'd like the new boundary to be, approximately (the **Move Vertex** tool drags them one at a time):
 
 ![2](https://i.imgur.com/3wS0xLk.png)
 
