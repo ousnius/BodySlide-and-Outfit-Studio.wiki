@@ -2,9 +2,23 @@
 * [[Installation and Settings]]
 * [[Command‐line arguments]]
 * [[Guides and Documentation]]
+* [[Keyboard Shortcuts]]
 * [[Localization]]
 * [[Releases]]
 * [[Changelog]]
+
+#### BodySlide
+* [[BodySlide main window]]
+* [[Body Presets]]
+* [[Group Manager]]
+
+#### Outfit Studio
+* [[Base projects and add-ons]]
+* [[Outfit Studio panes and editors]]
+* [[Automation Dialog]]
+* [[MCP Server for AI agents]]
+
+#### Development
 * [[Building on Windows (Visual Studio or CMake)]]
 * [[Building on Linux]]
 * [[Running Tests]]

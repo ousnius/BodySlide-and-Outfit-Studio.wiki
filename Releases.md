@@ -4,6 +4,7 @@ Packaged end-user releases of BodySlide and Outfit Studio are published on Nexus
 
 * [Skyrim Special Edition](http://www.nexusmods.com/skyrimspecialedition/mods/201/)
 * [Fallout 4](http://www.nexusmods.com/fallout4/mods/25/)
+* [Starfield](https://www.nexusmods.com/starfield/mods/18449/)
 * [Skyrim](http://www.nexusmods.com/skyrim/mods/49015/)
 
 These release pages distribute the same BodySlide and Outfit Studio toolset, packaged for the corresponding game community.

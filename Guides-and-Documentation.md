@@ -1,6 +1,8 @@
 ## General
 * [[Installation and Settings]]
 * [[Command‐line arguments]]
+* [[Keyboard Shortcuts]]
+* [[MCP Server for AI agents]]
 
 ## Development
 * [[Building on Windows (Visual Studio or CMake)]]
@@ -10,8 +12,10 @@
 
 ## BodySlide
 #### Documentation
+* [[BodySlide main window]]
 * [[Body Presets]]
 * [[Group Manager]]
+* [[Keyboard Shortcuts]]
 
 ## Outfit Studio
 #### Guides
@@ -24,10 +28,11 @@
 * [[Making a new conversion reference]]
 * [[Making a new conversion reference (external tools)]]
 * [[Clearing all transforms]]
-* [[MCP Server for AI agents]]
 
 #### Documentation
 * [[Keyboard Shortcuts]]
+* [[Base projects and add-ons]]
+* [[Outfit Studio panes and editors]]
 * [[Saving a project]]
 * [[Weight Copy Options]]
 * [[Weight Normalization]]
