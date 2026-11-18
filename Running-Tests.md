@@ -12,13 +12,24 @@ Tests are disabled by default. Enable them by configuring CMake with:
 -DBSOS_BUILD_TESTS=ON
 ```
 
-The current top-level test target covers the Starfield material parsing and database helpers.
+The test sources are in the `tests` folder, one file per area. They cover, among others:
+
+- slider sets, base projects and add-on sliders, toggles and `BuildSelection.xml`
+- Outfit Studio project operations, mesh analysis, deformation, refinement, mask transfer and surface fitting
+- poses and pose fitting, animations and HKX files, cloth data
+- physics XML files and physics chains
+- BSA/BA2 archives, BGSM/BGEM material files and texture conversion
+- Starfield materials, the material database, morph files and game data
+- automation scripts in JSON and the MCP server protocol
 
 ## Requirements
 
 - CMake 3.16 or newer
 - Catch2 3.x available to CMake
 - A build tree configured with `BSOS_BUILD_TESTS=ON`
+- The test data in `tests/data`, which is stored in Git LFS (run `git lfs pull` after cloning)
+
+The tests link wxWidgets as well, so Catch2 has to use the same MSVC runtime as wxWidgets on Windows (static with the CI setup).
 
 If you already configured the project without tests, rerun CMake with `BSOS_BUILD_TESTS=ON` before trying to build or run `BSOSTests`.
 
@@ -27,7 +38,7 @@ If you already configured the project without tests, rerun CMake with `BSOS_BUIL
 Using the same `vcpkg`-based dependency flow as the Windows CI build:
 
 ```powershell
-.\vcpkg\vcpkg.exe install catch2:x64-windows-static wxwidgets[debug-support]:x64-windows-static
+.\vcpkg\vcpkg.exe install wxwidgets[debug-support]:x64-windows-static catch2:x64-windows-static bullet3:x64-windows-static openexr:x64-windows-static
 
 $toolchain = "C:\path\to\vcpkg\scripts\buildsystems\vcpkg.cmake"
 
@@ -71,13 +82,27 @@ When `BSOS_BUILD_TESTS=ON` is enabled, the build does the following:
 - finds Catch2 3.x
 - enables CTest
 - builds the `BSOSTests` executable
-- registers discovered Catch2 tests with `catch_discover_tests(...)`
+- registers discovered Catch2 tests with `catch_discover_tests(...)`, run from the repository root
+- passes the `tests/data` folder to the tests as `BSOS_TEST_DATA_DIR`
+- registers exit code 4 as "skipped", so tests that skip themselves show as skipped in CTest instead of failed
 
-## Optional Starfield material fixture
+The Visual Studio solution `BS_OS.sln` has a `BSOSTests` project as well (see [[Building on Windows (Visual Studio or CMake)]]).
 
-One test uses an optional real-data fixture controlled by the `SF_MATERIAL_CDB_FIXTURE` environment variable.
+You can also run the test executable directly, e.g. `build\windows-x64-relwithdebinfo\RelWithDebInfo\BSOSTests.exe`, and pass Catch2 options such as a test name or a `[tag]` to run only some tests.
 
-If the variable is not set, that fixture-backed test is skipped automatically. This is normal and does not mean the rest of the test suite failed.
+## Optional real-data fixtures
+
+Some tests check against real game files, which can't be part of the repository. Each is controlled by an environment variable. When it isn't set, the test is skipped automatically. This is normal and does not mean the rest of the test suite failed.
+
+| Variable | Test |
+|----------|------|
+| `SF_MATERIAL_CDB_FIXTURE` | Path to a Starfield material database (`materialsbeta.cdb`, extracted from the game's archives). Checks parsing the real database. |
+| `SF_MATERIAL_CDB_DUMP`, `SF_MATERIAL_CDB_DUMP_DIR` | Together with `SF_MATERIAL_CDB_FIXTURE`: material paths separated by `;`, and a folder to write their composed JSON to. A tool for looking into materials rather than a check. |
+| `BSOS_SF_DATA_DIR` | Starfield's `Data` folder. Loads the vanilla body and its layered material from the game archives. |
+| `BSOS_ARCHIVE_TEST_DIRS` | Folders with game archives, separated by `;` (e.g. a game's `Data` folder). Extracts every file of every archive. |
+| `BSOS_MATERIALS_DIR` | A folder of extracted BGSM/BGEM material files (e.g. all of `Fallout4 - Materials.ba2`). Checks that each is written back byte for byte. |
+
+The cloth data tests tagged `[.cloth-data-setup]`, `[.cloth-data-verify]`, `[.cloth-copy-setup]` and `[.cloth-copy-verify]` are hidden and only run when you ask for their tag. They create files for a manual check in Outfit Studio and verify its exports, using the folders in `BSOS_CLOTH_DATA_DIR` and `BSOS_CLOTH_COPY_DIR`.
 
 Example on Windows PowerShell:
 
@@ -103,6 +128,10 @@ Install Catch2 for the same toolchain and architecture as the rest of the build,
 
 Make sure the build directory was configured with `BSOS_BUILD_TESTS=ON`. If not, rerun CMake and rebuild `BSOSTests`.
 
-### One test shows as skipped
+### Some tests show as skipped
 
-Check whether `SF_MATERIAL_CDB_FIXTURE` is unset. That specific fixture-backed test is optional.
+These are the fixture-backed tests above, whose environment variables are unset. They are optional.
+
+### Tests fail to read NIF, HKX or archive test files
+
+The files in `tests/data` are Git LFS pointers until you run `git lfs pull`.

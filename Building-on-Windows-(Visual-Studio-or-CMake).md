@@ -7,11 +7,31 @@ This page is for developers building BodySlide and Outfit Studio from source on 
 The actively exercised Windows CI configuration currently uses:
 
 - Visual Studio 18 2026 on `x64`
-- CMake 3.16 or newer
+- A CMake version that has the `Visual Studio 18 2026` generator (the one bundled with Visual Studio 2026 does)
 - `vcpkg` for third-party dependencies
 - Static runtime and static wxWidgets packages
 
-Earlier MSVC versions may still work, but the configuration above is what the project currently builds and tests in CI.
+Earlier MSVC versions may still work, but the configuration above is what the project currently builds and tests in CI. The project itself only needs CMake 3.16, so older CMake versions work with older Visual Studio generators.
+
+On Windows, BodySlide and Outfit Studio need **wxWidgets 3.3 or newer** (the light/dark appearance setting uses `wxApp::SetAppearance`). The vcpkg package is recent enough.
+
+## Getting the source
+
+The repository uses a git submodule for the [nifly](https://github.com/ousnius/nifly) NIF library and Git LFS for binary files: the reference skeletons in `res` (`*.nif`, `*.hkx`) and most of the test data in `tests/data`. Install [Git LFS](https://git-lfs.com/) before cloning, then clone with submodules:
+
+```powershell
+git lfs install
+git clone --recursive https://github.com/ousnius/BodySlide-and-Outfit-Studio.git
+```
+
+For an existing clone, run:
+
+```powershell
+git submodule update --init --recursive
+git lfs pull
+```
+
+Without LFS, the skeleton files in `res` are small text pointers and Outfit Studio can't load its reference skeletons.
 
 ## Preferred: CMake + vcpkg
 
@@ -20,8 +40,8 @@ This is the easiest way to match the current Windows CI setup.
 ### Prerequisites
 
 - Visual Studio with C++ desktop development tools installed
-- CMake 3.16 or newer
-- Git
+- CMake (see above)
+- Git with Git LFS
 
 ### Bootstrap vcpkg
 
@@ -35,8 +55,10 @@ git clone https://github.com/microsoft/vcpkg.git
 Use the same packages as CI:
 
 ```powershell
-.\vcpkg\vcpkg.exe install wxwidgets[debug-support]:x64-windows-static catch2:x64-windows-static bullet3:x64-windows-static
+.\vcpkg\vcpkg.exe install wxwidgets[debug-support]:x64-windows-static catch2:x64-windows-static bullet3:x64-windows-static openexr:x64-windows-static
 ```
+
+`catch2` is only needed for the tests, `bullet3` for the physics preview and `openexr` for HDRi backgrounds. All three are optional.
 
 With this setup you do **not** need to manually copy OpenGL headers into the Windows SDK.
 
@@ -60,8 +82,10 @@ Useful optional flags:
 - `-DBSOS_BUILD_TESTS=ON` to build the Catch2 test target
 - `-DBSOS_ENABLE_FBXSDK=OFF` to disable Autodesk FBX SDK integration explicitly
 - `-DBSOS_ENABLE_BULLET=OFF` to build without the physics preview
+- `-DBSOS_ENABLE_OPENEXR=OFF` to build without HDRi (`.exr`) environment support
+- `-DBSOS_TEST_MSVC_RUNTIME_LIBRARY=...` to give `BSOSTests` a different MSVC runtime than the applications, for a Catch2 build that uses another runtime
 
-The project defaults to a static MSVC runtime when `CMAKE_MSVC_RUNTIME_LIBRARY` is not set.
+The project defaults to a static MSVC runtime when `CMAKE_MSVC_RUNTIME_LIBRARY` is not set. Catch2 and wxWidgets have to use the same runtime as the test target, since `BSOSTests` links wxWidgets too.
 
 ### Build
 
@@ -89,6 +113,20 @@ build\windows-x64-relwithdebinfo\BSOS.slnx
 ```
 
 You can then build `BodySlide`, `OutfitStudio`, and optionally `BSOSTests` from Visual Studio.
+
+## Alternative: the checked-in Visual Studio solution
+
+The repository also has a hand-maintained `BS_OS.sln` with `BodySlide.vcxproj`, `OutfitStudio.vcxproj` and `BSOSTests.vcxproj` (platform toolset `v145`, Visual Studio 2026). It doesn't use CMake or vcpkg and expects its dependencies in folders next to the repository:
+
+```text
+..\wxWidgets            (static build, lib\vc_x64_lib)
+..\FBX SDK\2020.3.7     (Outfit Studio only)
+..\bullet3\install      (see "Building Bullet from source" below)
+```
+
+Builds go to `build\<Configuration>\<Platform>` inside the repository. `BSOSTests` finds Catch2 through a `Catch2Root` MSBuild property, or through vcpkg's MSBuild integration.
+
+These projects always build with FBX and Bullet support, but without OpenEXR, so HDRi backgrounds aren't available in builds made from them. CMake is the better choice unless you already have this folder layout.
 
 ## Alternative: existing wxWidgets installation
 
@@ -119,13 +157,33 @@ FBX support is optional and only affects Outfit Studio's FBX import/export featu
 
 Current CI builds disable it with `-DBSOS_ENABLE_FBXSDK=OFF`.
 
-If you want FBX support locally, install the [Autodesk FBX SDK](https://aps.autodesk.com/developer/overview/fbx-sdk) and point CMake to it with one of these:
+If you want FBX support locally, install the [Autodesk FBX SDK](https://aps.autodesk.com/developer/overview/fbx-sdk). CMake finds it without any options in these places:
+
+- the SDK's default install folder, `C:\Program Files\Autodesk\FBX\FBX SDK\<version>`
+- a `FBX SDK\<version>` or `fbxsdk` folder next to the repository
+
+For any other location, point CMake to it with one of these:
 
 - `-DBSOS_FBXSDK_ROOT=C:\path\to\fbxsdk`
 - `-Dfbxsdk_dir=C:\path\to\fbxsdk`
-- `FBXSDK_ROOT` environment variable
+- `FBXSDK_ROOT` or `FBX_SDK_ROOT` environment variable
 
-If the SDK is not found, disable FBX support explicitly and continue the build without it.
+If the SDK is not found, Outfit Studio builds without FBX import and export.
+
+## OpenEXR (HDRi environments)
+
+OpenEXR lets BodySlide and Outfit Studio load the `.exr` HDRi images in `res\hdri` as backgrounds that also light Complex Material and True PBR shading. It is optional: without it both applications build normally, but there are no HDRi backgrounds.
+
+`BSOS_ENABLE_OPENEXR` defaults to `ON`, and CMake enables the feature when it finds OpenEXR 3. The configure output tells you which happened:
+
+```text
+-- OpenEXR found: HDRi environments enabled
+-- OpenEXR not found; building without HDRi environment support
+```
+
+Installing `openexr` with `vcpkg` as shown above is enough. A source build of OpenEXR and Imath installed next to the repository as `openexr\install` and `Imath\install` is found without any options; any other install can be passed with `CMAKE_PREFIX_PATH`.
+
+Only the C library `OpenEXRCore` is linked, never the C++ `OpenEXR` (Imf) library. The FBX SDK contains its own copy of Iex, which the C++ library also defines, and both can't be linked into Outfit Studio.
 
 ## Bullet physics support
 
@@ -203,6 +261,18 @@ Use the `vcpkg` toolchain file, or provide `wxWidgets_ROOT_DIR` when using a man
 ### CMake cannot find the FBX SDK
 
 Either point CMake at the SDK with `BSOS_FBXSDK_ROOT` or disable FBX support with `-DBSOS_ENABLE_FBXSDK=OFF`.
+
+### Outfit Studio can't load the reference skeleton
+
+The `res\skeleton_*.nif` files are stored in Git LFS. If they are only a few hundred bytes, run `git lfs install` and `git lfs pull`.
+
+### lib/nifly is empty
+
+Run `git submodule update --init --recursive`.
+
+### CMake cannot find OpenEXR
+
+Install `openexr` for the same triplet as the rest of the build, or point CMake at an existing installation with `CMAKE_PREFIX_PATH`. This is never fatal: the build continues without HDRi backgrounds.
 
 ### CMake cannot find Bullet
 

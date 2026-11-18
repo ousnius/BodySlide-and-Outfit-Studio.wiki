@@ -2,6 +2,17 @@
 
 This page is for developers building BodySlide and Outfit Studio from source on Linux. If you already have a Linux build and only want to install it, see [Installation on Linux](https://github.com/ousnius/BodySlide-and-Outfit-Studio/wiki/Installation-on-Linux).
 
+## Getting the source
+
+The repository uses a git submodule for the [nifly](https://github.com/ousnius/nifly) NIF library and Git LFS for binary files: the reference skeletons in `res` (`*.nif`, `*.hkx`) and most of the test data in `tests/data`. Install Git LFS (`sudo apt install git-lfs` on Ubuntu) before cloning, then clone with submodules:
+
+```sh
+git lfs install
+git clone --recursive https://github.com/ousnius/BodySlide-and-Outfit-Studio.git
+```
+
+For an existing clone, run `git submodule update --init --recursive` and `git lfs pull`. Without LFS, the skeleton files in `res` are small text pointers and Outfit Studio can't load its reference skeletons.
+
 ## Build requirements
 
 - CMake 3.16 or newer.
@@ -11,12 +22,13 @@ This page is for developers building BodySlide and Outfit Studio from source on 
 - DirectX-Headers development files.
 - Optional: Autodesk FBX SDK for Outfit Studio FBX import/export support.
 - Optional: Bullet for the physics preview in BodySlide and Outfit Studio.
+- Optional: OpenEXR 3 for HDRi backgrounds.
 - Optional: Catch2 3.x if you want to build the `BSOSTests` target.
 
 If you want a CI-like Linux dependency set on Ubuntu, install:
 
 ```sh
-sudo apt install build-essential cmake directx-headers-dev gcc g++ libbullet-dev libglew-dev libgl1-mesa-dev libglu1-mesa-dev libwxgtk3.2-dev ninja-build pkg-config
+sudo apt install build-essential cmake directx-headers-dev gcc g++ libbullet-dev libglew-dev libgl1-mesa-dev libglu1-mesa-dev libopenexr-dev libwxgtk3.2-dev ninja-build pkg-config
 ```
 
 If you want to build the tests as well, add Catch2:
@@ -146,7 +158,7 @@ To disable FBX support explicitly:
 cmake -S . -B Release -DCMAKE_BUILD_TYPE=Release -DBSOS_ENABLE_FBXSDK=OFF
 ```
 
-To enable FBX support from a non-standard location, pass the SDK root with `BSOS_FBXSDK_ROOT`, the legacy `fbxsdk_dir` cache variable, or the `FBXSDK_ROOT` environment variable:
+An SDK in a `fbxsdk` folder next to the repository is found without any options. To enable FBX support from another location, pass the SDK root with `BSOS_FBXSDK_ROOT`, the legacy `fbxsdk_dir` cache variable, or the `FBXSDK_ROOT` or `FBX_SDK_ROOT` environment variable:
 
 ```sh
 cmake -S . -B Release -DCMAKE_BUILD_TYPE=Release -DBSOS_FBXSDK_ROOT=/opt/fbxsdk
@@ -179,8 +191,25 @@ CMake first looks for a Bullet config package (`BulletConfig.cmake`) and falls b
 cmake -S . -B Release -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH=$HOME/opt/bullet3
 ```
 
+## OpenEXR (HDRi environments)
+
+OpenEXR lets BodySlide and Outfit Studio load the `.exr` HDRi images in `res/hdri` as backgrounds that also light Complex Material and True PBR shading. It is optional: without it both applications build normally, but there are no HDRi backgrounds.
+
+`BSOS_ENABLE_OPENEXR` defaults to `ON`, and CMake enables the feature when it finds OpenEXR 3. The configure output tells you which happened:
+
+```text
+-- OpenEXR found: HDRi environments enabled
+-- OpenEXR not found; building without HDRi environment support
+```
+
+On Ubuntu, `libopenexr-dev` from the dependency list above is all you need. A source build of OpenEXR and Imath installed next to the repository as `openexr/install` and `Imath/install` is found without any options; any other install can be passed with `CMAKE_PREFIX_PATH`. To disable it explicitly, pass `-DBSOS_ENABLE_OPENEXR=OFF`.
+
+Only the C library `OpenEXRCore` is linked, not the C++ `OpenEXR` (Imf) library, because the FBX SDK carries its own copy of Iex that clashes with it.
+
 ## Runtime files for local testing
 
 The `BodySlide` and `OutfitStudio` executables must be able to find the `res` directory. It contains required program data such as XRC files, icons, shaders, and images.
 
 By default, the executables look for `res` in the same directory as the executables. When copying a local build into the BodySlide directory inside a game or modding setup, copy the whole `res` directory with the executables.
+
+The Linux CI package also includes `lang/` (translations) and the default XML files from the repository root: `BodySlide.xml`, `BuildSelection.xml`, `Config.xml`, `OutfitStudio.xml` and `RefTemplates.xml`.
