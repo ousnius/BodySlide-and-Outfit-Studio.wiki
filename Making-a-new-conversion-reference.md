@@ -22,4 +22,4 @@ This guide outlines how to create your own conversion reference by **making use 
 
 7. You can now use the newly created conversion reference(s) in Outfit Studio to morph outfits from body to body.
 
-    To pick them from the template list and keep them out of BodySlide's outfit list, save them outside the `SliderSets` folder (e.g. in `ConversionSets`) and add a template for them. See [[Reference Templates]].
+    To pick them from the template list and keep them out of BodySlide's outfit list, move the saved .osp file from the `SliderSets` folder to another folder (e.g. `ConversionSets`) and add a template whose `sourcefile` points there. Outfit Studio always saves projects to `SliderSets`. See [[Reference Templates]].

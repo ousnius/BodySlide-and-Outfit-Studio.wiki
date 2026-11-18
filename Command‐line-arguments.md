@@ -12,7 +12,7 @@ BodySlide [--groupbuild <groups>] [--build <outfits>] [--filter <filter>] [--reg
 
 | Short | Long | Type | Description |
 |-------|------|------|-------------|
-| `-gbuild` | `--groupbuild` | `string` | Comma-separated list of group names to build on launch. Group names must match exactly, including case. When specified, BodySlide performs a batch build and exits. |
+| `-gbuild` | `--groupbuild` | `string` | Comma-separated list of group names to build on launch. Group names must match exactly, including case, and there must be no spaces after the commas. When specified, BodySlide performs a batch build and exits. |
 | `-b` | `--build` | `string` | Outfit(s) to build on launch, given by name. A single name, or several separated by `,`, `;` or `|`. Names are matched case-insensitively. An add-on that is built together with its base project builds that project. |
 | `-f` | `--filter` | `string` | Builds every outfit matching the filter, exactly like typing it into the outfit filter box. Case-insensitive substring by default. |
 | `-regex` | `--regexfilter` | switch | Treats the value of `--filter` as a case-insensitive regular expression, like enabling "Regular Expression" in the outfit filter box's context menu. |
@@ -20,7 +20,7 @@ BodySlide [--groupbuild <groups>] [--build <outfits>] [--filter <filter>] [--reg
 | `-p` | `--preset` | `string` | Preset to select on launch, to use for the build when combined with `--groupbuild`, `--build` or `--filter`, or to apply in preview mode when combined with `--preview`. Either a preset name or the path to a preset XML file, optionally followed by `?` and the name of one of its presets. See [Preset Selection](#preset-selection) for details. Defaults to the last used preset. |
 | `-tri` | `--trimorphs` | switch | Enables tri morph output for the build. |
 | `-conformaddons` | `--conformaddons` | switch | Conforms the sliders of the body's add-ons to outfits that don't have them, like the "Conform Add-on Sliders" checkbox. Command-line builds ignore the checkbox and its setting, so without this switch add-on sliders aren't conformed. |
-| `-q` | `--quiet` | switch | Builds without dialogs. Outputs that several outfits write take the saved choice, else the outfit last built to that output, else the first outfit, and the choice isn't saved. Failures and missing permissions are only written to the log. |
+| `-q` | `--quiet` | switch | Builds without dialogs, except the warning about a missing game data path (pass `--targetdir` or set the path in the settings). Outputs that several outfits write take the saved choice, else the outfit last built to that output, else the first outfit, and the choice isn't saved. Failures and missing permissions are only written to the log. |
 | `-preview` | `--preview` | `string` | Comma-, semicolon-, or pipe-separated list of file paths (`.nif` or `.osp`) to open in preview mode. When specified, BodySlide opens a preview window directly without showing the main frame. See [Preview Mode](#preview-mode) for details. |
 
 ### Usage Examples
@@ -175,7 +175,7 @@ Builds to the output folder are recorded in `BuildSelection.xml`, the same as bu
 - The `--regexfilter` switch only affects `--filter`. It's independent of the "Regular Expression" setting saved from the GUI.
 - The `--conformaddons` switch only affects command-line builds. Sliders that an add-on keeps off outfits ("No Auto-Conform") still work on an outfit's body shape without it. See [[Base projects and add-ons]].
 - On Windows, BodySlide also accepts `/` instead of `-` in front of options.
-- Without `--groupbuild`, `--preset` selects the preset in the main window and applies it to the sliders and the preview. It only replaces the last used preset for that launch; if the preset isn't available for the currently selected outfit/body, the last used preset is kept and a warning is written to the log.
+- Without `--groupbuild`, `--build` or `--filter`, `--preset` selects the preset in the main window and applies it to the sliders and the preview. It becomes the selected preset and is remembered as the last used one; if the preset isn't available for the currently selected outfit/body, the last used preset is kept and a warning is written to the log.
 - Combined with `--preview`, `--preset` is applied to the previewed slider sets. It's ignored for plain `.nif` files, which have no sliders. If the preset isn't available for the loaded sets, the first preset of the list is used and a warning is written to the log.
 
 ## Outfit Studio Command-Line Arguments
@@ -190,11 +190,11 @@ OutfitStudio [--project <name>] [--single-instance <yes|no>] [--automation <scri
 
 | Short | Long | Type | Description |
 |-------|------|------|-------------|
-| `-proj` | `--project` | `string` | Name of the project to load on launch. |
+| `-proj` | `--project` | `string` | Name of the slider set to load from the `.osp` file given as a file argument. |
 | `-single` | `--single-instance` | `string` | Force single-instance behavior. `yes` sends files to an already-running instance; `no` always opens a new instance. If omitted, the application uses its default/configured behavior. |
 | `-a` | `--automation` | `string` | Run an automation script by name (without the `.xml` extension) in headless mode. |
 | | `--mcp` | switch | Start the MCP server that lets AI agents control Outfit Studio. See [[MCP Server for AI agents]]. |
-| | `--mcp-port` | `number` | Port of the MCP server, instead of the one in the settings (default 47823). Only used together with `--mcp` or when the server is turned on in the settings; alone it doesn't start the server. |
+| | `--mcp-port` | `number` | Port of the MCP server, instead of the one in the settings (default 47823). Only used together with `--mcp` or when the server is turned on in the settings, and only for the start at launch: turning the server on later from the **File** menu or the settings uses the port from the settings. Alone it doesn't start the server. |
 | | *(positional)* | `string` | One or more file paths to open. Multiple files can be specified. When `--automation` is used, these become batch inputs for batch-mode scripts instead. |
 
 ### Usage Examples
@@ -204,9 +204,9 @@ OutfitStudio [--project <name>] [--single-instance <yes|no>] [--automation <scri
 OutfitStudio --single-instance no model.nif
 ```
 
-**Open a project by name:**
+**Open a slider set of a project file:**
 ```
-OutfitStudio --project "MyProject"
+OutfitStudio --project "MySet" "C:\BodySlide\SliderSets\MyProject.osp"
 ```
 
 **Send files to an already-running instance:**
@@ -237,7 +237,7 @@ OutfitStudio --mcp --mcp-port 47824
 ### Notes
 
 - Positional file arguments are optional and support multiple files.
-- When `--single-instance yes` is used and an instance is already running, files are forwarded to it via IPC (DDE on Windows, TCP elsewhere).
+- When `--single-instance yes` is used and an instance is already running, files are forwarded to it via IPC (DDE on Windows, TCP elsewhere). Only the files are forwarded, not `--project`.
 - The `--project` option specifies which project within the loaded files to select.
 - When `--automation` is used, positional arguments are treated as batch inputs: file paths or directories for **Folder Scan**, or slider set project names for **Slider Sets**.
 - Non-batch automation scripts ignore positional arguments.

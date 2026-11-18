@@ -27,7 +27,7 @@ These steps show you how to create your own zaps. You need an otherwise already 
 
     ![Zap Properties](http://i.imgur.com/NKkqtW1.png)
 
-    The **Toggle Zaps** list in the same dialog picks other zaps that this zap switches: when the user ticks or unticks the zap in BodySlide, the zaps checked in the list flip too. This lets you offer two versions of a part where only one of them is shown at a time.
+    The **Toggle Zaps** list in the same dialog, enabled while **Zap** is ticked, picks other zaps and hidden sliders that this zap switches: when the user ticks or unticks the zap in BodySlide, the ones checked in the list flip too. This lets you offer two versions of a part where only one of them is shown at a time.
 
     To switch on a whole look at once, including slider values, use a toggle slider instead. See [[Base projects and add-ons]].
 

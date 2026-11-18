@@ -7,7 +7,7 @@ You can also open the dialog with multiple shapes selected. In that case Outfit 
 * The dialog title shows how many shapes are selected.
 * The **Geometry** tab becomes the default tab.
 * Single-shape tabs such as **Extra Data** and **Coordinates** are disabled.
-* On the **Shader** tab, the value fields, flags and advanced properties are disabled. **Add**, **Remove** and **Textures...** still work on all selected shapes.
+* On the **Shader** tab, the value fields, flags and advanced properties are disabled. **Add**, **Remove**, **Textures...** and **Copy from shape...** still work on all selected shapes, as do **Add** and **Remove** of the transparency section. **Add** only affects selected shapes that don't have a shader yet.
 * Batch operations that can safely affect every selected shape ask for confirmation before they run.
 
 The dialog has four tabs: **Shader**, **Geometry**, **Extra Data**, and **Coordinates**.
@@ -54,10 +54,10 @@ The **Advanced** collapsible section exposes the advanced properties that Outfit
 
 Common fields include:
 
-* **UV Offset** and **UV Scale**
+* **UV Offset** and **UV Scale** (not for Fallout 3 / New Vegas lighting shaders)
 * **Texture Clamp Mode**
 * **Refraction Strength**
-* **Environment Map Scale**
+* **Env Map Scale** (always for Fallout 3 / New Vegas lighting shaders, otherwise only when the type is Environment Map)
 
 Additional fields appear only when they apply to the current shader type or game, for example:
 
@@ -66,7 +66,7 @@ Additional fields appear only when they apply to the current shader type or game
 * **Skin Tint Color**
 * **Hair Tint Color**
 * **Parallax Max Passes** and **Parallax Scale**
-* **Inner Layer Thickness**, **Parallax Refraction Scale**, **Inner Layer Tex Scale**, and **Parallax Envmap Strength** for multilayer parallax
+* **Inner Layer Thickness**, **Parallax Refr. Scale**, **Inner Layer Tex Scale**, and **Parallax Envmap Str.** for multilayer parallax
 * **Sparkle Parameters** for sparkle snow shaders
 * **Eye Cubemap Scale** and left/right reflection centers for eye shaders
 

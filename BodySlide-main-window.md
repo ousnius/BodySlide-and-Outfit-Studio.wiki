@@ -6,12 +6,12 @@ The BodySlide window is where you choose an outfit or body, set its sliders or p
 For keyboard shortcuts, see [[Keyboard Shortcuts]]. For presets and groups, see [[Body Presets]] and [[Group Manager]].
 
 ## Outfit/Body and Preset
-**Outfit/Body** lists the installed projects, **Preset** lists the presets that share a group with the selected outfit or body.
+**Outfit/Body** lists the installed projects, except add-ons that build into their base project's output, since those are built with the base project. **Preset** lists the presets that share a group with the selected outfit or body.
 
 * The star button next to each list makes the selected entry a favorite. Favorites are listed first and are kept separately for each target game.
 * Type the start of a name to jump to it, whether the list is open or closed. While the list is open, typing only moves the highlight, and **Enter** or a click selects it.
 * Add-ons and variants of other projects are marked with **(add-on)** or **(variant)** after their name. Below the lists, a label names the base project ("Add-on of ..." or "Variant of ..."), in red when the base project isn't installed. Another label shows how many add-ons give the outfit sliders, with their names in its tooltip. See [[Base projects and add-ons]].
-* The buttons next to the outfit list delete the project from its project file and open it in Outfit Studio. Deleting a project that other projects are based on warns you first; those keep the sliders they were last saved with.
+* The buttons next to the outfit list delete the project from its project file and open it in Outfit Studio. Deleting a project asks for confirmation, and when other projects are based on it, the prompt names them; those keep the sliders they were last saved with.
 * The buttons next to the preset list delete the preset and edit its groups. **Save** writes the current slider values to the selected preset, **Save As...** saves them as a new preset.
 
 ## Filters
@@ -35,7 +35,7 @@ Sliders are grouped into categories, which can be shown or hidden. Projects with
 * Slider names in **blue** come from an add-on of the project. Slider names in **orange** were conformed automatically from an add-on of the body (see below). Their tooltip tells where they come from.
 
 ## Building
-**Build** builds the selected outfit or body, **Batch Build...** builds several at once. **Preview** opens a preview window with the current slider values.
+**Build** builds the selected outfit or body, **Batch Build...** builds several at once. **Show Preview** / **Hide Preview** shows or hides a preview of the current slider values next to the sliders. The preview is a separate window instead when it was popped out or is set to always be detached.
 
 * Hold **CTRL** while clicking **Build** to build to the working directory (normally the BodySlide folder), or while clicking **Batch Build...** to choose a target folder.
 * Hold **ALT** to delete the output files instead of building them.
@@ -54,7 +54,7 @@ Gives outfits the sliders of their body's add-ons that they don't have yet. They
 Sliders that an add-on keeps off outfits ("No Auto-Conform" in Outfit Studio's Slider Properties) are never conformed. Outfits get them on their body shape only, the shape made from the body, while their other shapes don't move. This doesn't need the checkbox.
 
 **Fix Clipping**  
-Pushes outfit shapes out of the body where they go into it when building and previewing. The body is the skin shape in the outfit's own file. The slider sets the strength, 0 turns it off. A batch build with it asks for confirmation first, since the fix can distort some meshes. Check the results one by one in the preview.
+Pushes outfit shapes out of the body where they go into it when building and previewing. The body is the skin shape in the outfit's own file. In the preview, an outfit without one uses the project's reference body instead. The slider sets the strength, 0 turns it off. A batch build with it asks for confirmation first, since the fix can distort some meshes. Check the results one by one in the preview.
 
 ## Outputs and conflicts
 The path below the sliders is the output file the game uses for the selected outfit. Several outfits can write the same output, for example a body and the outfits of another body that replace it.
@@ -62,6 +62,7 @@ The path below the sliders is the output file the game uses for the selected out
 * The checkbox in front of the path makes the selected outfit the **default outfit choice in Batch Build** for that output.
 * When other outfits write the same output, the path is shown in cyan if the selected outfit is the chosen one and in yellow if another one is. Right-click the path to switch to one of the other outfits.
 * When a batch build contains several outfits for the same output, BodySlide asks which one to build. The choice is saved to `BuildSelection.xml` in the BodySlide folder and used for later builds. Where no choice was saved, the outfit last built to that output is the default.
+* The checkbox and the path colour only reflect a saved choice. Without one, every outfit of that output shows yellow with the checkbox cleared, even though a batch build picks the last-built outfit.
 
 ## Build records
 BodySlide remembers what was last built to each output of the output folder: the outfit, the preset, the time, and the slider and zap values that differed from the preset. The records are kept in `BuildSelection.xml`. Builds to the working directory or another folder (CTRL) aren't recorded, and deleting the output files (ALT) removes the record.

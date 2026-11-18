@@ -63,11 +63,12 @@ After
 ![After](https://i.imgur.com/PascrIx.png)
 
 #### Mesh commands
-The **Shape** menu has commands that work on the unmasked part of the selected shapes:
-* **Delete Vertices...** (Shift+Del) deletes the unmasked vertices.
-* **Separate Vertices...** (CTRL+Shift+X) moves the masked part of the shape into a new shape.
-* **Refine Mesh** splits all edges between unmasked vertices of one shape, doubling the detail of that area.
-* **Mirror Shape...**, **Mask Symmetric Vertices...**, **Symmetrize Vertices...** and **Mask Symmetric Triangles** help with mirrored meshes.
+The **Shape** menu has commands that use the mask:
+* **Delete Vertices...** (Shift+Del) deletes the unmasked vertices of the selected shapes.
+* **Separate Vertices...** (CTRL+Shift+X) moves the masked part of the active shape into a new shape.
+* **Refine Mesh** splits all edges between unmasked vertices, doubling the detail of that area. It only works with a single shape selected.
+
+**Mirror Shape...** mirrors whole shapes. **Mask Symmetric Vertices...**, **Symmetrize Vertices...** and **Mask Symmetric Triangles** also help with mirrored meshes.
 
 See [[Mesh Editing Examples (intermediate and advanced)]] for ways to combine these tools.
 

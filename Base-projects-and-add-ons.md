@@ -49,7 +49,7 @@ BodySlide knows which body an outfit was made with from its reference shape: the
 In Outfit Studio, an outfit can get those sliders properly with **Load sliders of installed add-ons of the reference**, an option of the New Project wizard and the Load Reference dialog. Sliders conformed from them are saved as needing their add-on, so BodySlide only shows them where the add-on is installed. In Outfit Studio's slider list, they are shown in blue, with a tooltip that names the add-on.
 
 ### No Auto-Conform
-In an add-on's **Slider Properties**, **No Auto-Conform** keeps a slider off outfits: BodySlide's Conform Add-on Sliders leaves it out. It still works on the body and its variants. Outfits that contain the body's shape get the slider on that shape only, without conforming and also without Conform Add-on Sliders, while the other shapes of the outfit don't move. Outfit Studio still loads the slider onto an outfit's reference with the add-on sliders, so it can be conformed by hand. Variants and add-ons that override the slider inherit the option.
+In an add-on's **Slider Properties**, **No Auto-Conform** keeps a slider off outfits: BodySlide's Conform Add-on Sliders leaves it out. It still works on the body and its variants. Outfits that contain the body's shape get the slider on that shape only, without conforming and also without Conform Add-on Sliders, while the other shapes of the outfit don't move. Outfit Studio still loads the slider onto an outfit's reference with the add-on sliders, so it can be conformed by hand. Variants and add-ons inherit the option, unless they change the slider's properties: then they keep the option the slider had at that point.
 
 ### Several base projects
 Bodies often come as more than one project: the BodySlide project in `SliderSets` and a reference project in `RefTemplates`, either as a copy of it or with other shapes. Outfits made with any of them get the sliders of the body's add-ons.
@@ -77,9 +77,8 @@ While a toggle is ticked, BodySlide greys out the sliders and zaps it holds. A t
 ## Older versions
 Project files with base projects stay readable by older versions:
 
-* Variants are saved with their inherited sliders, so older versions build them as they were saved.
-* Add-ons are hidden in older versions.
-* Older versions only read the first `<BaseProject>` entry, ignore No Auto-Conform and show toggles as normal sliders.
+* Before 6.1.0, variants build as they were saved, since they are saved with their inherited sliders. Add-ons are hidden and toggles show as normal sliders.
+* 6.1.0 only reads the first `<BaseProject>` entry and ignores No Auto-Conform. Saving the project with it drops the other entries and the option.
 
 ## Packing
-**File > Pack Projects...** leaves out the data that variants and add-ons inherit and lists the base projects that aren't in the pack, see [[Packing projects for sharing]].
+**File > Pack Projects...** leaves out the data that variants and add-ons inherit, though an add-on still packs its base project's NIF file, and lists the base projects that aren't in the pack, see [[Packing projects for sharing]].

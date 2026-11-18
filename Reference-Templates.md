@@ -67,7 +67,7 @@ This is useful for conversion sets and other multi-shape references.
 
 ## Keeping templates hidden from BodySlide users
 
-If you want a project to be available as a reference template in Outfit Studio but not show up as a normal BodySlide project, keep the referenced `.osp` outside the usual `SliderSets` lineup that end users browse directly. For example, conversion-only projects can live in a separate folder such as `ConversionSets` while still being referenced by template XML.
+If you want a project to be available as a reference template in Outfit Studio but not show up as a normal BodySlide project, keep the referenced `.osp` outside the usual `SliderSets` lineup that end users browse directly. For example, conversion-only projects can live in a separate folder such as `ConversionSets` while still being referenced by template XML. Outfit Studio always saves projects to `SliderSets`, so move the .osp file there after saving.
 
 ## Loading a template as the reference
 
@@ -75,10 +75,12 @@ The **Load Reference** dialog has a few options that decide what happens to the 
 
 * **Merge: Zaps** (on by default) keeps the zaps of the project.
 * **Merge: Sliders** keeps the other sliders of the project.
-* **Append new sliders** (on by default) adds the sliders of the reference that the project doesn't have at the end of the slider list.
+* **Append new sliders** (on by default) adds the sliders of the reference that the project doesn't have at the end of the slider list. Unticked, they aren't added.
 * **Load sliders of installed add-ons of the reference** also loads the sliders that installed add-ons add to the reference project. See [[Base projects and add-ons]].
 
-With neither merge option ticked, all sliders of the project are replaced by those of the reference. Sliders that aren't checked in the slider list are always kept when a merge option is ticked. The dialog remembers these choices.
+With neither merge option ticked, all sliders of the project are removed, and with **Append new sliders** ticked they are replaced by those of the reference. Sliders that aren't checked in the slider list are always kept when a merge option is ticked. The dialog remembers these choices.
+
+For load-all templates, the shapes and sliders are added to the project and the merge options don't apply.
 
 ## Templates of bodies with add-ons
 

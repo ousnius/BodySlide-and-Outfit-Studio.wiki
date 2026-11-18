@@ -2,15 +2,15 @@ When you **copy bone weights** in Outfit Studio, an options dialog pops up. It l
 
 ![Weight Copy Options](http://i.imgur.com/bMV8lXi.png)
 
-As the description in the dialog mentions, every single vertex of the source will **spread its bone weights to the maximum amount of vertices** in the target that you set it to, provided they are within the search radius.
+Every vertex of the selected shape **takes its bone weights from the nearest reference vertices** within the **Search Radius**, at most as many as **Max Vertex Targets** is set to. Their weights are averaged by distance, so closer reference vertices count more.
 
-In this amazingly painted example, the green circle is the source vertex, the red circles are all of the target vertices and the radius is shown in blue.
+In this amazingly painted example, the green circle is a vertex of the outfit, the red circles are vertices of the reference and the radius is shown in blue.
 
 ![Search Radius](http://i.imgur.com/q2yXsIk.png)
 
-There are **5 vertices within the search radius**, but with a maximum of 4 vertex targets, **only 4 of them will receive weights** from that one source. Of course, they can and will still receive weights from other sources. Check **No Target Limit** to let a source vertex spread its weights to every target vertex within the radius.
+There are **5 reference vertices within the search radius**, but with a maximum of 4 vertex targets, **only the nearest 4 are used** for that outfit vertex. Check **No Target Limit** to use every reference vertex within the radius.
 
-All of the weights received will be averaged out. When the file is saved, each vertex keeps at most 4 bones (for Starfield, the number its mesh file allows) and its weights are normalized, see [[Weight Normalization]].
+After the copy, the weights of each changed vertex are normalized so they add up to 1, but the number of bones per vertex isn't limited. When the file is saved, only the strongest 4 bones of each vertex are kept (for Starfield, the number its mesh file allows), see [[Weight Normalization]].
 
 ## Bones to copy
 The dialog lists the bones that can be copied. Only the checked bones are copied, **Check All** and **Uncheck All** change all of them at once. With **Shape > Copy Bone Weights** all bones are checked, with **Shape > Copy Selected Weights** only the bones selected on the bones tab.
@@ -29,7 +29,7 @@ If the skin coordinate system of a shape doesn't match the reference shape's, th
 ## Masks
 Masks are used on both sides of the copy:
 
-- **Masked vertices of the selected shapes keep their weights.** Mask the parts that already have the weights you want, like hanging parts that you weight separately or rigid pieces.
+- **Masked vertices of the selected shapes keep their weights**, partly masked ones too. Mask the parts that already have the weights you want, like hanging parts that you weight separately or rigid pieces.
 - **Masked vertices of the reference aren't copied from.** Mask a part of the reference whose weights shouldn't spread to the outfit, like the hands for long sleeves or the other leg for a skirt panel.
 
 A vertex that only has masked reference vertices within the search radius gets no weights, the same as one that has none in range.

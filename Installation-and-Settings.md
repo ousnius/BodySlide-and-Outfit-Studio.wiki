@@ -16,7 +16,7 @@ Before trying to configure the program, make sure you have set up a proper insta
 ***
 
 #### Manual Installation
-1. Simply download the file and extract into your game installation's "Data" folder using 7-zip.
+1. Simply download the file and extract into your game installation's "Data" folder using 7-zip. The Skyrim (LE) archive comes with a FOMod installer: extract the contents of its "00 BodySlide" folder instead.
 2. Make sure the folder structure is correct: "_\<game folder\>/Data/CalienteTools/BodySlide"_ for Skyrim and "_\<game folder\>/Data/Tools/BodySlide"_ for Fallout 4, Starfield and others.
 3. After you're done, the executables for you to launch can be found in aforementioned folder: **BodySlide.exe** and **OutfitStudio.exe**.
 
@@ -76,7 +76,7 @@ Optional override for the path to build output files to. When filled, the game d
 The **Advanced** section is collapsed by default.
 
 **Project Path**  
-Optional override for the path to load files related to BodySlide projects from (SliderSets, ShapeData, SliderGroups, SliderPresets and so on). If empty, the executable's directory will be used instead.
+Optional override for the path to load files related to BodySlide projects from (SliderSets, ShapeData, SliderGroups, SliderPresets and so on). If empty, or if the folder doesn't exist, the executable's folder is used when it has a SliderSets folder, else the BodySlide folder in the game data path (CalienteTools/BodySlide or Tools/BodySlide).
 
 **Extra Data Folders**  
 Folders laid out like the game's Data folder, for example a mod that isn't installed. Textures, materials and meshes are looked up in them after the game data path, and their archives are loaded too. Use **Add...** and **Remove** to edit the list. The list is kept separately for each target game.
@@ -95,7 +95,7 @@ Shows the **Force Body Normals** checkbox in BodySlide for Skyrim Special Editio
 
 ### General
 **BSA Textures**  
-Enables or disables scanning BSA/BA2 archives in the data folder for resources, such as textures for the preview windows.
+Enables or disables loading textures from the BSA/BA2 archives of the data folder and the extra data folders, for the preview windows. Materials and meshes in archives are still loaded.
 
 **Left Mouse Pan**  
 Enables or disables panning with the left mouse button in Outfit Studio. Bear in mind that the left mouse button is also used for brush actions.
@@ -172,13 +172,13 @@ Groups that are used for outfits that aren't a member of any group, to decide wh
 ```
 
 **Input/SliderMinimum and Input/SliderMaximum**  
-Sets the minimum and maximum slider values for the BodySlide UI. This allows you to experiment more easily with sliders. There might be clipping outside of the 0-100 range and it's not supported!
+Sets the minimum and maximum slider values for the sliders of BodySlide and Outfit Studio. This allows you to experiment more easily with sliders. There might be clipping outside of the 0-100 range and it's not supported!
 
 **WarnMissingGamePath**  
 Set to `false` to stop the warning on startup when no game data path was found.
 
 **LogLevel**  
-How much is written to the log files, Log_BS.txt and Log_OS.txt next to the programs. The default is 3, which logs messages, warnings and errors. Higher values log more details, -1 turns logging off.
+How much is written to the log files, Log_BS.txt and Log_OS.txt next to the programs. 0 logs fatal errors only, 1 also errors, 2 also warnings and 3 (the default) also messages, which is the most detailed. -1 turns logging off.
 
 **OptimizeForSSE**  
 When Skyrim (LE) NIFs are loaded with Skyrim Special Edition or VR as the target game, Outfit Studio asks once per session whether to optimize them for SSE. Set this to `true` or `false` to always use that answer without asking.

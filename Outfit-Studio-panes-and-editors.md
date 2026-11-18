@@ -9,10 +9,9 @@ The panel on the right has the tab buttons **Meshes**, **Bones**, **Segments**, 
 | Posing | Bones tab |
 | Physics | Bones tab, when a loaded mesh links an SMP physics XML |
 | Animation | Bones tab |
-| Lights | Lights tab |
 | Notes | Below the slider list, on every tab |
 
-Each pane can be collapsed by clicking its title.
+Each pane can be collapsed by clicking its title. The light settings aren't a pane; they fill the **Lights** tab.
 
 ## Masks
 The **Masks** pane keeps named masks, so you can switch between several masked areas while working. Saved masks remember the mask of every shape.
@@ -36,7 +35,7 @@ Each target vertex takes the mask of the closest part of the source shape's surf
 ## Posing
 The **Posing** pane on the Bones tab poses the skeleton, so you can check how an outfit deforms with movement.
 
-* **Show Pose** displays the meshes with the pose applied. Leaving the Bones tab turns it off again.
+* **Show Pose** displays the meshes with the pose applied. The pose is only shown on the Bones tab.
 * Choose a bone in the bone list, then change its **Rotation X/Y/Z**, **Offset X/Y/Z** and **Scale** with the sliders or the text fields. **Reset Bone** resets the chosen bone, **Reset All** every bone.
 * **Apply to Mesh** bakes the current pose into the shapes, so the posed shape becomes the new base shape, and resets the pose.
 
@@ -47,7 +46,7 @@ Poses can be kept in the pose list:
 * **Import...** loads a pose file: HKX poses (Skyrim and Fallout 4), SAM JSON poses or SAM YAML poses.
 * **Export...** saves the current pose as an HKX, JSON or YAML pose file. HKX poses can only be saved for Skyrim LE/SE/VR and Fallout 4/VR.
 
-Poses of the game's posing mods are listed as well, with a `SAM:` prefix: YAML poses in `Data\SAM\Poses` for Skyrim and JSON poses in `Data\F4SE\Plugins\SAF\Poses` for Fallout 4. These are read-only.
+Poses of the game's posing mods are listed as well, with a `SAM:` prefix: YAML poses in `Data\SAM\Poses` for Skyrim SE/VR and JSON poses in `Data\F4SE\Plugins\SAF\Poses` for Fallout 4/VR. These are read-only.
 
 ## Physics
 The **Physics** pane previews HDT-SMP physics. It only shows when a loaded mesh links an SMP physics XML (through the `HDT Skinned Mesh Physics Object` extra data), and only in builds with physics support.
@@ -85,7 +84,7 @@ The **Notes** pane below the slider list holds free text notes about the project
 When a slider is in edit mode, the UV changes are saved to that slider instead of the base shape (a UV slider).
 
 #### Tools
-* **Box Selection (1)**, **Rope Selection (2)** and **Vertex Selection (3)** select UV vertices. Hold **Shift** to add to the selection and **Alt** to remove from it.
+* **Box Selection (1)**, **Rope Selection (2)** and **Vertex Selection (3)** select UV vertices. Box and Rope Selection replace the selection; hold **Shift** to add to it instead. Vertex Selection always adds. Hold **Alt** to remove from the selection.
 * **Move (4)**, **Scale (5)** and **Rotate (6)** transform the selected vertices by dragging. Hold **Shift** while scaling to scale uniformly.
 * **Show Seam Edges** highlights the edges where the UV map is split.
 * Middle mouse button drag pans the view, **Shift** + middle mouse button drag or the mouse wheel zooms.
@@ -100,13 +99,13 @@ When a slider is in edit mode, the UV changes are saved to that slider instead o
 **OK** applies the changes to the shape, **Cancel** throws them away.
 
 ## Archive Browser
-**File > Browse Archives...** lists the files in the game's BSA/BA2 archives: the archives checked under Data Files in the settings, from the game data path and the extra data folders (see [[Installation and Settings]]).
+**File > Browse Archives...** lists the files in the game's BSA/BA2 archives: the archives of the game data path that are checked under Data Files in the settings, and every archive in the extra data folders (see [[Installation and Settings]]).
 
 * The search box shows only files whose path contains the text.
 * The file type box lists one extension at a time, `.nif` first. `*` lists all files.
 * **Load** (or double-clicking a mesh) loads the shapes of the selected mesh into the project, next to the current outfit.
 * **Replace Outfit** replaces the current outfit shapes with the selected mesh.
-* **Export...** saves the selected files to a folder. Hold Ctrl or Shift to select several. Files with the same name keep their archive folders.
+* **Export...** saves the selected files to a folder. Hold Ctrl or Shift to select several. If two of the selected files have the same name, all files keep their archive folders.
 * **Refresh** reads the file lists of the archives again, e.g. after changing the archive list.
 
 Only meshes (`.nif`, `.bto`, `.btr`) can be loaded; other files can only be exported.

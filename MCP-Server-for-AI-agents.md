@@ -20,7 +20,7 @@ Turn the server on in one of these ways:
 
 * **For this session only:** check **File > MCP Server** in Outfit Studio. Uncheck it to stop the server.
 * **Every time Outfit Studio starts:** open **File > Settings** and check **MCP Server**. The number next to it is the port (default **47823**). The server also starts right away when you click **OK**, and changing the port there restarts a running server on the new port.
-* **From the command line:** start Outfit Studio with `--mcp`, and add `--mcp-port <port>` to use another port. `--mcp-port` alone doesn't start the server, but it changes the port when the server is turned on in the settings. A server started with `--mcp` keeps running when the setting is off.
+* **From the command line:** start Outfit Studio with `--mcp`, and add `--mcp-port <port>` to use another port. `--mcp-port` alone doesn't start the server, but at launch it changes the port of a server turned on in the settings. Turning the server on later from the **File** menu or the settings uses the port from the settings. A server started with `--mcp` keeps running when the setting is off.
   ```
   OutfitStudio.exe --mcp
   OutfitStudio.exe --mcp --mcp-port 47824
@@ -34,7 +34,7 @@ Once the server is running, the status bar shows its address:
 http://127.0.0.1:47823/mcp
 ```
 
-The server belongs to that Outfit Studio window and works with that window's game (from BodySlide's settings). To use several games at once, run one Outfit Studio per game, each on its own port, e.g. 47823 for Skyrim SE and 47824 for Fallout 4. When the port is already taken and the server is turned on in the settings, the second Outfit Studio says so in the status bar and runs without the server. Started with `--mcp`, from the **File** menu or by clicking **OK** in the settings, it shows an error message instead.
+The server belongs to that Outfit Studio window and works with that window's game (the target game in the settings, shared by BodySlide and Outfit Studio). To use several games at once, run one Outfit Studio per game, each on its own port, e.g. 47823 for Skyrim SE and 47824 for Fallout 4. When the port is already taken and the server is turned on in the settings, the second Outfit Studio says so in the status bar and runs without the server. Started with `--mcp`, from the **File** menu or by clicking **OK** in the settings, it shows an error message instead.
 
 If you start Outfit Studio through a mod manager (Mod Organizer 2, Vortex), start it the same way as always. The agent then sees the same files that you do.
 
@@ -81,7 +81,7 @@ Or put it into a `.mcp.json` file in the folder you start Claude Code in:
 }
 ```
 
-Type `/mcp` in Claude Code to see whether it's connected, and to reconnect after you started or restarted Outfit Studio. The VS Code extension and the desktop app use the same settings.
+Type `/mcp` in Claude Code to see whether it's connected, and to reconnect after you started or restarted Outfit Studio. The VS Code extension and Claude Code in the desktop app use the same settings.
 
 ### Codex
 Add the server once:
@@ -181,7 +181,7 @@ Tips:
 * **"The MCP server couldn't start, its port is in use."** Another program, often a second Outfit Studio, already uses the port. Close it or pick another port in the settings.
 * **401 "Missing or wrong bearer token".** `OutfitStudio.xml` has a token, and the client doesn't send it or sends a different one.
 * **A tool is busy.** A dialog is open in Outfit Studio, you're painting, an animation plays or another operation is running. Close the dialog or wait, and let the agent try again.
-* **A tool call timed out.** It may still finish in Outfit Studio. Raise the client's tool timeout (see Codex and Gemini CLI above) for long tasks. The server itself gives up waiting on a call after 10 minutes and tells the client so, while the call keeps running in the window.
+* **A tool call timed out.** It may still finish in Outfit Studio. Raise the client's tool timeout (see Codex and Gemini CLI above) for long tasks. The server itself gives up waiting on a call after 10 minutes (20 for `auto_fix_clipping`) and tells the client so, while the call keeps running in the window.
 * The log (`Log_OS.txt` in the BodySlide folder) records when the server starts and stops, and the warnings and errors of each tool call.
 
 ***
@@ -189,10 +189,10 @@ Tips:
 ## Notes for AI agents
 This section is for AI agents that connect to Outfit Studio. People can skip it.
 
-**What you're connected to.** The server controls one running Outfit Studio window. It has one project open at a time: outfit shapes, sliders, bone weights and masks, plus a reference body that the outfit is fitted or converted to. The user can see every change, may be working in the same window, and can undo most of your changes there. The game (Skyrim, Fallout 4, Starfield, …) is set by BodySlide's settings, not by you. Different games run as different Outfit Studio windows on different ports, so check which server you're talking to.
+**What you're connected to.** The server controls one running Outfit Studio window. It has one project open at a time: outfit shapes, sliders, bone weights and masks, plus a reference body that the outfit is fitted or converted to. The user can see every change, may be working in the same window, and can undo most of your changes there. The game (Skyrim, Fallout 4, Starfield, …) is set in the settings, not by you. Different games run as different Outfit Studio windows on different ports, so check which server you're talking to.
 
 **Start here.**
-1. Call `get_status`. It describes the open project, its shapes, reference body and sliders, and what the next save would use. Call it again after any error or timeout.
+1. Call `get_status`. It describes the open project, its shapes, reference body, slider count and the slider being edited, and what the next save would use. Call it again after any error or timeout.
 2. Call `get_guide` without a topic. It lists the guides with a summary each.
 3. Read `get_guide` `basics` before the first task. It has the ground rules, undo and snapshots, masks, measuring, rendering, saving and pitfalls.
 4. Before a task, read its guide, e.g. `body-conversion`, `conform-sliders`, `fix-clipping`, `bone-weights`, `cross-game`, `external-models`, `posing` or `physics-chains`. The guides say which tools to use in which order, what to check, and what goes wrong. They hold what was learned from real conversions. Follow them rather than guessing from the tool list.
@@ -212,7 +212,7 @@ The tool list, with each tool's description and arguments, comes from the server
 * **Don't overwrite the user's work.** Save conversions under a new name, never over the source project unless the user asks. Don't pass `overwrite` or `discardChanges` without asking. To add sliders or zaps to someone else's body or outfit, make an add-on (`create_derived_project`) instead of editing their project.
 * **Snapshots are your safety net.** Tools that the window can't undo take an automatic snapshot first and name it in `autoSnapshot`. `snapshot_save` before experiments, `snapshot_restore` to go back, and `snapshot_diff` to see what an edit really changed. Tools that replace the project, delete snapshots or write files (`load_project`, `new_project`, `save_project`, exports, builds, …) can't be taken back with a snapshot. Their annotations mark them destructive, together with the tools that take an automatic snapshot.
 * **A busy error isn't a bug.** The user has a dialog open, is painting, plays an animation or another operation is running. Ask them, or try again later.
-* **A call that timed out may still finish.** The server stops waiting after 10 minutes. Check `get_status` before repeating it.
+* **A call that timed out may still finish.** The server stops waiting after 10 minutes (20 for `auto_fix_clipping`). Check `get_status` before repeating it.
 * **Measure, then look.** Measure before and after every edit, and compare with the source, since many released outfits already clip a little. Confirm what the numbers point at with `render_view`. Images cost tokens: 384–512 px is enough for checks.
 * **Limit fixes with masks.** Masked vertices are left alone by almost every editing tool. Mask everything but the area that needs a fix, and start gently.
 * **Paths** can be absolute or relative to the BodySlide folder. **Units** are NIF units, and slider values run from 0 to 1 (0–100% in BodySlide).

@@ -29,7 +29,7 @@ For this example, we are going to say that our base body is CBBE. That means, we
 
     Make sure both the **vertex count and vertex order stay the same** by checking the export options of your program.
 
-6. ![New Project](http://i.imgur.com/KxNNU2K.png) Create a **new project** in Outfit Studio using the same reference you used in step 2.
+6. ![New Project](http://i.imgur.com/KxNNU2K.png) Create a **new project** in Outfit Studio with the same body as the reference. Choose **From File** and the body's NIF file in its `ShapeData` folder rather than the template, so the project starts without sliders. A project made from the template has all of the body's sliders, and the conversion reference would keep them too, unless you delete them before saving.
 
 7. Create a new slider using the **Slider > New Slider** menu item.
 

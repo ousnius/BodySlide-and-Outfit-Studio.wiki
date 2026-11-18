@@ -12,7 +12,7 @@ Open it from the **File** menu in Outfit Studio (**Open Automation...**, or pres
 
 Use the dropdown at the top of the dialog to select a previously saved automation script. Scripts are stored as `.xml` files in the `Automations` folder of the project path (the BodySlide folder unless the settings point somewhere else).
 
-Scripts in subfolders of `Automations` are listed below a separator line for each folder and are named `Folder/Name`, also when you run them from the command line.
+Scripts in subfolders of `Automations` are listed below a separator line for each top-level folder and are named by their path, such as `Folder/Name` or `Folder/Subfolder/Name`, also when you run them from the command line.
 
 The buttons next to the dropdown **Save** the script, **Delete** it and **Open Folder** shows the `Automations` folder in the file explorer.
 
@@ -37,7 +37,7 @@ When a step fails, what happens next depends on how the automation runs:
 
 - **In the dialog, without a batch**, you are asked whether to continue with the remaining steps or abort. The message includes the step's **Note**.
 - **In a batch**, the remaining steps of that file or slider set are skipped, the error is logged, and the batch continues with the next item.
-- **Headless**, the error is logged and the run continues.
+- **Headless, without a batch**, the error is logged and the run continues with the next step.
 
 ### Headless Execution
 
@@ -62,15 +62,13 @@ The exit code tells you how the run went:
 | Code | Meaning |
 |---|---|
 | 0 | Every step succeeded. |
-| 1 | No script name was given. |
 | 2 | The script wasn't found. |
 | 3 | The script has no active steps. |
 | 4 | The batch settings found no files or slider sets. |
 | 5 | The batch checklist was cancelled. |
 | 6 | Nothing was selected in the batch checklist. |
 | 7 | The positional arguments resolved to no files or slider sets. |
-| 8 | The script has an unknown batch mode. |
-| 10 | At least one step failed. |
+| 10 | At least one step failed, a batch file or slider set couldn't be loaded, or the run was cancelled. |
 
 See [[Command‐line arguments]] for the other options.
 
@@ -87,10 +85,10 @@ Repeats the automation for every matching file in a folder.
 | Setting | Description |
 |---|---|
 | **Folder** | The folder to scan for files. |
-| **Extension** | File extension filter (e.g. `.nif`). Only files with this extension are processed. |
+| **File Extension** | File extension filter (e.g. `.nif`). Only files with this extension are processed. |
 | **Include subdirectories** | Also scan subfolders recursively. |
-| **File name filter** | Only process files whose name contains this text (case-insensitive substring match). |
-| **Regex** | Treat the file name filter as a regular expression instead of a substring. |
+| **File Filter** | Only process files whose name contains this text (case-insensitive substring match). |
+| **Regex** | Treat the file filter as a regular expression instead of a substring. |
 
 After **Execute**, a checklist dialog lets you select which of the found files to process. With more than 1000 files, a confirmation with the batch settings is shown instead.
 
@@ -108,7 +106,7 @@ Repeats the automation for every matching installed slider set (from BodySlide p
 
 | Setting | Description |
 |---|---|
-| **Slider set filter** | Only process slider sets whose name contains this text. |
+| **Filter** | Only process slider sets whose name contains this text. |
 | **Regex** | Treat the filter as a regular expression. |
 
 After applying the filter, a checklist dialog appears letting you select which slider sets to process. The open project is cleared when the batch starts. For each selected set, the project is loaded from the slider set file, the automation steps run, and the project is cleared.
@@ -126,7 +124,7 @@ The batch modes change some options of the **Export: File** and **Export: Save P
 
 ## Creating an Automation
 
-Type a new name into the script dropdown and click **Save** to create a new script. The dialog starts with an empty step list. Type `Folder/Name` to save the script into a subfolder.
+The dialog opens with the last used script. Pick **<New>** in the script dropdown to start with an empty step list, add steps, then type a name and click **Save**. Type `Folder/Name` to save the script into a subfolder.
 
 ### Managing Steps
 
@@ -157,11 +155,12 @@ Every step has these fields:
 
 Leaving **Target Shapes** empty targets every shape of the project, **including the reference shape**. Some steps use a different default:
 
-- **Conform Sliders**, **Copy Bone Weights**, **Transfer Selected Weights**, **Copy Segments/Partitions** and **Rigidify Parts** leave the reference out.
-- **Export: File** with head TRI morphs and **Export: Starfield Morphs** need exactly one non-reference shape.
+- **Conform Sliders**, **Copy Bone Weights**, **Transfer Selected Weights**, **Copy Segments/Partitions**, **Rigidify Parts** and **Fix Clipping** leave the reference out.
+- **Export: File** ignores the field and exports every shape, with or without the reference. Only a head TRI export uses it.
+- A head TRI export and **Export: Starfield Morphs** need exactly one non-reference shape.
 - **Mask Covered Vertices** works on the reference.
 - **Set Extra Data** and **Delete Extra Data** target the NIF root node.
-- **Merge Geometry** and **Reset Transforms** ignore the field.
+- **Merge Geometry**, **Rename Shape** and **Set Reference Shape** name their own shapes, and they ignore the field like **Reset Transforms**.
 
 So a **Delete Shape** step with an empty field deletes every shape, the reference included.
 
@@ -189,7 +188,7 @@ Adds a new custom bone to the project.
 | Option | Description |
 |---|---|
 | **Bone Name** | Name of the new bone. |
-| **Parent** | Name of the parent bone. |
+| **Parent Bone** | Name of the parent bone. |
 | **Translation X / Y / Z** | Position of the bone. |
 | **Rotation X / Y / Z** | Rotation of the bone. |
 
@@ -228,7 +227,7 @@ Removes bones or bone weights.
 | Option | Description |
 |---|---|
 | **Bone Names** | Comma-separated list of bone names to delete. |
-| **From Entire Project** | If checked (the default), deletes the bone entirely. If unchecked, only removes weights from target shapes. |
+| **Delete bone entirely from project** | If checked (the default), deletes the bone entirely. If unchecked, only removes weights from target shapes. |
 
 ##### Edit Custom Bone
 Modifies an existing custom bone's transform and parent.
@@ -236,7 +235,7 @@ Modifies an existing custom bone's transform and parent.
 | Option | Description |
 |---|---|
 | **Bone Name** | Name of the bone to edit (must not be a standard skeleton bone). |
-| **Parent** | New parent bone name. |
+| **Parent Bone** | New parent bone name. |
 | **Translation X / Y / Z** | New position. |
 | **Rotation X / Y / Z** | New rotation. |
 
@@ -269,7 +268,7 @@ In batch modes, the path field becomes **Export Folder**:
 - **Folder Scan**: **Use original file path from batch operation** is always on, and the folder can't be chosen. Each file is exported to the path it was loaded from and **overwrites it**, unless **Prefix** or **Suffix** change the name.
 - **Slider Sets**: each set is exported into the export folder as `<set name>.nif`. If the configured path ends in a file name with one of the export extensions, its folder is used and the extension picks the format.
 
-When saving or exporting from the dialog and more than one cloth data block (BSClothExtraData) was loaded, you're asked which one to write. Headless runs take the preselected one.
+When saving or exporting from the dialog after any cloth data (BSClothExtraData) was loaded, you're asked which source to write, or **None**. Headless runs take the preselected one.
 
 ##### Export: Starfield Morphs
 Writes the sliders of one shape to a Starfield `morph.dat` file, like *Slider ▸ Export ▸ Export Starfield Morphs*.
@@ -301,9 +300,9 @@ Saves the current project as a BodySlide slider set. See [[Saving a project]] fo
 | Option | Description |
 |---|---|
 | **Use original project from batch** | Reads the save fields, including the Starfield morph path and target shape, from the original slider set being processed. Always on in **Slider Sets** mode and always off in **Folder Scan** mode. |
-| **Replace (from) / Replace (to)** | After loading original settings, replace all occurrences of one string with another in the output fields, the morph path and the slider set file name. Useful for redirecting output paths. |
-| **Suffix** | Append a suffix to the display name, shape data folder, and slider set filename. |
-| **Copy reference based on loaded project** | Only copy the reference shape if the loaded project had one. Always on in **Slider Sets** mode. |
+| **Replace (from) / Replace (to)** | Only with **Use original project from batch**: after loading the original settings, replace all occurrences of one string with another in the display name, output file name, output data path, shape data folder, shape data file, morph data path and slider set file name. Useful for redirecting output paths. |
+| **Suffix** | Only with **Use original project from batch**: append a suffix to the display name, shape data folder, and slider set filename. |
+| **Copy reference based on loaded project** | Only copy the reference shape if the loaded project had one. On by default in **Slider Sets** mode. Only used in **Slider Sets** batches. |
 | **Ref shape names** | Comma-separated list of shape names. Only copy the reference if its name matches one of these. Leave empty to match any reference shape. |
 
 #### Import
@@ -325,7 +324,7 @@ Imports slider data from files.
 
 Supported formats for single-file mode:
 - **`.osd`** — Imports all slider diffs from the OSD file, auto-mapping to shapes by target name.
-- **`.tri`** — Imports all morphs from the TRI file, auto-mapping to shapes by name. UV morphs are preserved.
+- **`.tri`** — Imports all morphs from the TRI file. Body TRI morphs are mapped to shapes by name, head TRI morphs go to the shapes with the same vertex count, preferring a shape named like the file. UV morphs are preserved.
 - **`.nif`** / **`.obj`** / **`.fbx`** — Computes a slider diff by comparing the file's mesh geometry against the current shape. Requires a slider name (first entry of **Slider Names**, or the filename is used). Applied to all shapes that have a matching mesh in the file.
 - **`.bsd`** — Imports binary slider data. Requires a slider name (same as above).
 
@@ -334,7 +333,7 @@ Supported formats for single-file mode:
 | **Slider Data File / Folder** | Path to a slider data file (`.osd`, `.bsd`, `.nif`, `.obj`, `.fbx`, `.tri`), or a folder containing them. |
 | **Import all files from folder** | Scans the folder for slider data files. For `.osd` and `.tri` files, all sliders/morphs are imported automatically (shape mapping is built into the file format). For `.nif`, `.obj`, `.fbx`, and `.bsd` files, filenames must follow the `ShapeName#SliderName.ext` naming pattern. |
 | **Merge into existing sliders** | Only import data for sliders that already exist (don't create new ones). |
-| **Slider Names** | Comma-separated list of specific sliders to import. For `.osd`/`.tri`, filters which sliders to import. For `.nif`/`.obj`/`.fbx`/`.bsd`, the first entry is used as the slider name. Leave empty to import all (`.osd`/`.tri`) or use the filename as slider name (others). |
+| **Slider Names** | Comma-separated list of specific sliders to import. For `.osd`/`.tri`, filters which sliders to import. For a single `.nif`/`.obj`/`.fbx`/`.bsd` file, the first entry is used as the slider name. Leave empty to import all (`.osd`/`.tri`) or use the filename as slider name (others). In folder mode, these files take their names from `ShapeName#SliderName` and ignore this field. |
 
 ##### Import: From Other Game
 Imports the shapes of another game's NIF or BodySlide set in global space, e.g. Fallout 4 outfits into a Skyrim project.
@@ -392,7 +391,7 @@ Turns the currently applied slider values into a single conversion slider, the a
 Requires at least one non-zero slider value. **All other sliders of the project are deleted**, so put this step after the ones that set up the slider values and before anything that creates sliders you want to keep.
 
 ##### Set Base Shape
-Bakes the current slider values into the base shape geometry. After this, the shape's rest position reflects the currently applied slider values, and slider values are reset.
+Bakes the current slider values into the base geometry of every shape. After this, the shapes' rest positions reflect the currently applied slider values, and all sliders are set to zero.
 
 ##### Set Reference Shape
 Designates an existing shape in the project as the reference (base) shape, or clears the current reference when **Unset Reference** is enabled.
@@ -485,7 +484,7 @@ Mirrors target shapes along one or more axes.
 | Option | Description |
 |---|---|
 | **Mirror X / Y / Z** | Which axes to mirror along. X is on by default. |
-| **Swap Bones L↔R** | Swap left/right bone names (e.g. `NPC L Hand` ↔ `NPC R Hand`). |
+| **Swap bones left/right (X axis)** | Swap left/right bone names (e.g. `NPC L Hand` ↔ `NPC R Hand`). |
 
 ##### Recalculate Normals
 Recalculates smooth vertex normals and tangents for the target shapes and writes them into the project right away. Unlike the *Edit ▸ Recalculate Normals* menu item, which only affects the viewport until the project is saved, this step modifies the loaded NIF data directly.
@@ -499,9 +498,9 @@ Leaving **Target Shapes** empty includes the reference shape, which a plain **Sa
 | **Seam Angle** | Seam smoothing angle in degrees (default 60). Leave empty to keep the value of each shape. |
 | **Lock Normals** | Sets the shape's *lock normals* flag in the project after recalculating, so later steps and the running application leave the normals alone. |
 
-Setting any of the three options writes a `<Shape>` entry for the target shapes into the slider set, so the setting is saved with the project.
+Setting any of the three options stores it for the target shapes in the project's slider set, so the setting is saved with the project.
 
-Run this step with all sliders at 0. **Save Project** rewrites the normals of non-reference shapes from the currently displayed meshes, so recalculating while a slider is applied causes the deformed normals to be saved.
+The step works on the base geometry, so slider values don't change its result. Saving from the *File* menu afterwards rewrites the normals of non-reference shapes from the displayed meshes, so set all sliders to 0 before saving there, or the deformed normals are saved.
 
 ##### Refine Mesh
 Subdivides the target shapes by splitting edges, increasing vertex and triangle density, like *Shape ▸ Refine Mesh*. Only the unmasked vertices are refined, so mask what should stay as it is. Shapes that would go over the vertex or triangle limit of the NIF version are skipped with a warning.
@@ -521,7 +520,7 @@ Shapes of an add-on belong to its base project and can't be renamed.
 Applies the shape-to-global transform of each target shape to its geometry and clears it afterwards, so the meshes don't effectively move. This is the same as setting the origin/rotation to 0,0,0 and the scale to 1.0 in the "Coordinates" tab of [[Shape Properties]] with the option to recalculate the geometry's coordinates enabled. Shapes without a transform are left alone.
 
 ##### Reset Transforms
-Resets the global-to-skin transforms of all skinned shapes, like *Edit ▸ Reset Transforms*: the transform is applied to the vertices and then cleared, together with the shape and root node transforms. Unskinned shapes aren't changed, and **Target Shapes** is ignored. See [[Clearing all transforms]].
+Resets the global-to-skin transforms of all skinned shapes, like *Edit ▸ Reset Transforms*: the transform is applied to the vertices and then cleared, together with the shape transform. The root node transform is only cleared when every shape is skinned. Unskinned shapes aren't changed, and **Target Shapes** is ignored. See [[Clearing all transforms]].
 
 ##### Separate Vertices
 Moves the masked vertices of one shape into a new shape, the automation counterpart of *Shape ▸ Separate Vertices*.
@@ -828,15 +827,15 @@ Writes a message to the automation log.
 | Option | Description |
 |---|---|
 | **Message** | Text to write. Placeholders are substituted, which makes this the simplest way to check what a variable resolved to. |
-| **Level** | *Message*, *Warning* or *Error*. Warnings and errors are shown in a dialog outside of headless runs, but the step itself never fails. |
+| **Level** | *Message*, *Warning* or *Error*. The message is written to the **Output Log** (and the log file in headless runs). The step itself never fails. |
 
 ---
 
 ## Tips
 
 - Use **placeholder variables** to make scripts reusable. For example, define `{{OUTPUT}}` as your output folder and reference it in export paths.
-- In batch mode, combine `{{BATCH_NAME}}` with custom variables to build dynamic paths: `{{OUTPUT}}/{{BATCH_NAME}}_modified.nif`.
-- Use the **Regex** option on target shapes to apply a step to shapes matching a pattern, e.g. `^(Body|Hands|Feet)$`, or `.*` for every outfit shape.
-- Steps that fail show the step's **Note** in the error dialog — use notes to remind yourself what each step does.
+- In batch mode, combine `{{BATCH_NAME}}` with custom variables to build dynamic paths, e.g. `{{OUTPUT}}/{{BATCH_NAME}}` as the **Output Folder** of **Export: Starfield Morphs**. **Export: File** names batch exports itself; use **Filename Prefix** or **Filename Suffix** (e.g. `_modified`) to change the name.
+- Use the **Regex** option on target shapes to apply a step to shapes matching a pattern, e.g. `^(Hands|Feet)$`, or `.*` for every outfit shape. Patterns only match the reference shape with **Reference** checked.
+- Steps that fail show the step's **Note** in the error dialog when running without a batch — use notes to remind yourself what each step does.
 - The **Execute Selected** right-click option is useful for testing individual steps before running the full script.
 - AI agents can run the same steps through the [[MCP server|MCP Server for AI agents]] (`run_steps`), with the step and field names of the saved XML.

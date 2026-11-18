@@ -4,6 +4,8 @@
 * [[Guides and Documentation]]
 * [[Keyboard Shortcuts]]
 * [[BodySlide main window]]
+* [[Body Presets]]
+* [[Group Manager]]
 * [[Base projects and add-ons]]
 * [[Outfit Studio panes and editors]]
 * [[Automation Dialog]]

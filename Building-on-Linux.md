@@ -15,7 +15,7 @@ For an existing clone, run `git submodule update --init --recursive` and `git lf
 
 ## Build requirements
 
-- CMake 3.16 or newer.
+- CMake 3.16 or newer (3.20 for `ctest --test-dir` as used below; with an older version, run `ctest` from inside the build folder).
 - A C++17 compiler and normal build tools.
 - wxWidgets 3.2 or newer, including the OpenGL component.
 - OpenGL, GLU, and GLEW development files.
@@ -166,7 +166,7 @@ cmake -S . -B Release -DCMAKE_BUILD_TYPE=Release -DBSOS_FBXSDK_ROOT=/opt/fbxsdk
 
 ## Bullet physics support
 
-Bullet powers the physics preview in BodySlide and Outfit Studio, which simulates HDT-SMP physics XMLs referenced by the loaded meshes. It is optional: without Bullet both applications build normally, and their physics controls (the Bones tab in Outfit Studio, the preview panel in BodySlide) stay hidden.
+Bullet powers the physics preview in BodySlide and Outfit Studio, which simulates HDT-SMP physics XMLs referenced by the loaded meshes. It is optional: without Bullet both applications build normally, and their physics controls (the Physics pane on Outfit Studio's Bones tab, the physics controls of BodySlide's preview) stay hidden.
 
 The simulation itself is a port of the physics core of [Faster HDT-SMP](https://github.com/DaymareOn/hdtSMP64) (GPL-3.0, the same license as this project), so the preview behaves like the game plugin. See `src/physics/hdt/README.md` in the repository for the port notes.
 
@@ -193,7 +193,7 @@ cmake -S . -B Release -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH=$HOME/opt/b
 
 ## OpenEXR (HDRi environments)
 
-OpenEXR lets BodySlide and Outfit Studio load the `.exr` HDRi images in `res/hdri` as backgrounds that also light Complex Material and True PBR shading. It is optional: without it both applications build normally, but there are no HDRi backgrounds.
+OpenEXR lets Outfit Studio load the `.exr` HDRi images in `res/hdri` as backgrounds that also light Complex Material, True PBR and Starfield material shading. It is optional: without it both applications build normally, but Outfit Studio has no HDRi backgrounds.
 
 `BSOS_ENABLE_OPENEXR` defaults to `ON`, and CMake enables the feature when it finds OpenEXR 3. The configure output tells you which happened:
 

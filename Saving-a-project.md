@@ -10,7 +10,7 @@ Once you've created a conversion or project in Outfit Studio, for example after 
 The **name of the project**, as it will appear in the outfit list in BodySlide. This can be anything you want, but try to keep it relevant to the content.
 
 #### To Project
-This button **copies the current display name to the other project text fields** below. Unless you're creating a big pack of projects that requires custom folder structures, this button may be helpful to you.
+This button **copies the current display name to the Slider Set File, Shape Data Folder and Shape Data File** fields below (as name.osp, name and name.nif). Unless you're creating a big pack of projects that requires custom folder structures, this button may be helpful to you.
 
 #### Output File Name
 The name of the output file of the project that **will end up in the game data path** after a build in BodySlide. **For Skyrim** (low/high weight output), this should **not** include _0 or _1 in the name. The file extension is not required, as it will automatically be appended when building.
@@ -48,7 +48,7 @@ The project whose sliders this project inherits, if it is a variant or an add-on
 See [[Base projects and add-ons]] for how these projects work.
 
 #### Shared files hint
-Below the fields, the dialog says whether other projects use the same NIF or .osd file. It is green when no other project uses them and orange when some do, listing those projects. Saving keeps the slider data of other projects in a shared .osd file. If saving would remove shapes from a shared NIF that other projects need, Outfit Studio asks before saving.
+Below the fields, the dialog says whether other projects use the same NIF or .osd file. It is green when no other project uses them and orange when some do, listing those projects. Saving keeps the slider data of other projects in a shared .osd file. If saving would remove shapes from a shared NIF that other projects need, Outfit Studio asks before saving. It only asks when the dialog had finished looking for other projects when you clicked save, and **File > Save Project** (CTRL+S) never asks.
 
 If a project only adds sliders to another project that uses the same NIF file, make it an add-on of that project with **Base Project > Choose...**, so that it saves only its own slider data.
 
@@ -59,7 +59,7 @@ While you're working on a project in Outfit Studio, it's possible that you have 
 BodySlide won't build morph .tri files for this project, even when the user enables them.
 
 #### Prevent removal of fully zapped shapes in BodySlide
-BodySlide normally removes a shape from the output when zaps remove all of it. With this option, the shape stays. This is useful when the shape order and count matter, like for retextures using texture sets.
+BodySlide normally removes a shape from the output when zaps remove all of it. With this option, the shape stays in the file, unzapped but flagged as hidden. This is useful when the shape order and count matter, like for retextures using texture sets.
 
 ## Cloth data
 If cloth physics data (BSClothExtraData) was loaded at some point, saving asks which one to write to the output, as a NIF can only hold one. Every loaded block is listed, plus **None**. The latest HKX import is preselected, else the cloth data of the saved shapes, else cloth data that drives a bone the shapes are weighted to, such as the physics bones of the reference.

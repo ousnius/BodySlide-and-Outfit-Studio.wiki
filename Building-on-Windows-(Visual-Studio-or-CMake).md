@@ -11,7 +11,7 @@ The actively exercised Windows CI configuration currently uses:
 - `vcpkg` for third-party dependencies
 - Static runtime and static wxWidgets packages
 
-Earlier MSVC versions may still work, but the configuration above is what the project currently builds and tests in CI. The project itself only needs CMake 3.16, so older CMake versions work with older Visual Studio generators.
+Earlier MSVC versions may still work, but the configuration above is what the project currently builds and tests in CI. The project itself only needs CMake 3.16, so older CMake versions work with older Visual Studio generators. `ctest --test-dir` as used below needs CMake 3.20; with an older version, run `ctest` from inside the build folder instead.
 
 On Windows, BodySlide and Outfit Studio need **wxWidgets 3.3 or newer** (the light/dark appearance setting uses `wxApp::SetAppearance`). The vcpkg package is recent enough.
 
@@ -116,7 +116,7 @@ You can then build `BodySlide`, `OutfitStudio`, and optionally `BSOSTests` from 
 
 ## Alternative: the checked-in Visual Studio solution
 
-The repository also has a hand-maintained `BS_OS.sln` with `BodySlide.vcxproj`, `OutfitStudio.vcxproj` and `BSOSTests.vcxproj` (platform toolset `v145`, Visual Studio 2026). It doesn't use CMake or vcpkg and expects its dependencies in folders next to the repository:
+The repository also has a hand-maintained `BS_OS.sln` with `BodySlide.vcxproj`, `OutfitStudio.vcxproj` and `BSOSTests.vcxproj` (platform toolset `v145`, Visual Studio 2026). It doesn't use CMake, and only `BSOSTests` uses vcpkg. The two application projects expect their dependencies in folders next to the repository:
 
 ```text
 ..\wxWidgets            (static build, lib\vc_x64_lib)
@@ -126,7 +126,7 @@ The repository also has a hand-maintained `BS_OS.sln` with `BodySlide.vcxproj`, 
 
 Builds go to `build\<Configuration>\<Platform>` inside the repository. `BSOSTests` finds Catch2 through a `Catch2Root` MSBuild property, or through vcpkg's MSBuild integration.
 
-These projects always build with FBX and Bullet support, but without OpenEXR, so HDRi backgrounds aren't available in builds made from them. CMake is the better choice unless you already have this folder layout.
+Their `x64` configurations always build with Bullet support (and FBX support for Outfit Studio) and need those folders. The `Win32` configurations build with neither. None of them use OpenEXR, so HDRi backgrounds aren't available in builds made from them. CMake is the better choice unless you already have this folder layout.
 
 ## Alternative: existing wxWidgets installation
 
@@ -172,7 +172,7 @@ If the SDK is not found, Outfit Studio builds without FBX import and export.
 
 ## OpenEXR (HDRi environments)
 
-OpenEXR lets BodySlide and Outfit Studio load the `.exr` HDRi images in `res\hdri` as backgrounds that also light Complex Material and True PBR shading. It is optional: without it both applications build normally, but there are no HDRi backgrounds.
+OpenEXR lets Outfit Studio load the `.exr` HDRi images in `res\hdri` as backgrounds that also light Complex Material, True PBR and Starfield material shading. It is optional: without it both applications build normally, but Outfit Studio has no HDRi backgrounds.
 
 `BSOS_ENABLE_OPENEXR` defaults to `ON`, and CMake enables the feature when it finds OpenEXR 3. The configure output tells you which happened:
 
@@ -187,7 +187,7 @@ Only the C library `OpenEXRCore` is linked, never the C++ `OpenEXR` (Imf) librar
 
 ## Bullet physics support
 
-Bullet powers the physics preview in BodySlide and Outfit Studio, which simulates HDT-SMP physics XMLs referenced by the loaded meshes. It is optional: without Bullet both applications build normally, and their physics controls (the Bones tab in Outfit Studio, the preview panel in BodySlide) stay hidden.
+Bullet powers the physics preview in BodySlide and Outfit Studio, which simulates HDT-SMP physics XMLs referenced by the loaded meshes. It is optional: without Bullet both applications build normally, and their physics controls (the Physics pane on Outfit Studio's Bones tab, the physics controls of BodySlide's preview) stay hidden.
 
 The simulation itself is a port of the physics core of [Faster HDT-SMP](https://github.com/DaymareOn/hdtSMP64) (GPL-3.0, the same license as this project), so the preview behaves like the game plugin. See `src/physics/hdt/README.md` in the repository for the port notes.
 

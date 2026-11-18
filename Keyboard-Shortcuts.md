@@ -65,7 +65,7 @@
 * Hold **Shift** while clicking a slider check box to check or uncheck all sliders between it and the last one you clicked.
 
 ### Tools and brushes
-* Press **0-9** to select a tool: **0** Select, **1** Mask, **2** Inflate, **3** Deflate, **4** Move, **5** Smooth, **6** Undiff, **7** Weight Paint, **8** Color Paint, **9** Alpha Paint. Tools that aren't available on the current tab are skipped.
+* Press **0-9** to select a tool: **0** Select, **1** Mask, **2** Inflate, **3** Deflate, **4** Move, **5** Smooth, **6** Undiff, **7** Weight Paint, **8** Color Paint, **9** Alpha Paint. The key does nothing for a tool that isn't available on the current tab.
 * Press **F** to toggle the transform tool and **P** to toggle the pivot.
 * Press **Q** to toggle the Vertex Edit mode.
 * Press **Space** to show or hide the brush settings. Press **Esc** to close them.
@@ -95,8 +95,8 @@
 * Press **Shift+T** to toggle skin, hair and face tints.
 * Press **G** to toggle the floor grid.
 * Press **E** to toggle the visibility mode of the selected shape(s).
-* Press **R** to frame the selected shape(s).
-* Press **Shift+R** to switch the rotation center between the origin and the center of the selected shape(s).
+* Press **R** to frame the selected shape(s), ignoring masked vertices. This also turns on automatic framing, which frames the shapes again whenever the selection changes. Press **R** again to turn it off.
+* Press **Shift+R** to switch the rotation center between the origin and the center of the selected shape(s). This also turns off automatic framing.
 * Press **Shift+N** to toggle the nodes and **Shift+B** to toggle the bones.
 * Press **Shift+1/2/3/4** to change the view to Front/Back/Left/Right.
 * Press **Shift+5** to toggle the perspective mode.
@@ -111,7 +111,7 @@
 ### UV editor
 The UV editor is opened from **Shape > UV > Edit...**, see [[Outfit Studio panes and editors]].
 * Press **1-6** to select a tool: **1** Box Selection, **2** Rope Selection, **3** Vertex Selection, **4** Move, **5** Scale, **6** Rotate.
-* Hold **Shift** while selecting to add to the selection and **ALT** to remove from it.
+* Hold **Shift** while selecting with Box or Rope Selection to add to the selection, otherwise it replaces the selection. Vertex Selection always adds. Hold **ALT** with any selection tool to remove from the selection.
 * Hold **Shift** while scaling to scale uniformly.
 * Press **CTRL+A** to select all and **CTRL+I** to invert the selection.
 * Press **A** to select less and **D** to select more.

@@ -10,7 +10,7 @@ While a slider is in edit mode, the geometry brushes change the **slider's morph
 ## Brush Settings
 Press **Space** in the viewport or click **Brush Settings** in the top toolbar to show the brush settings. By default they open next to the cursor (**Brush Settings Near Cursor** in the settings, see [[Installation and Settings]]). Press **Space** again or **Esc** to close them.
 
-You can change the **size** of the brush circle, and the **strength**, **focus** and **spacing** of the current brush. The size is shared by all brushes, the other values are kept per brush. Every value has a slider and a field to type an exact value into. Small values get more slider travel, so fine adjustments are easier. **Reset** restores the defaults of the current brush.
+You can change the **size** of the brush circle, and the **strength**, **focus** and **spacing** of the current brush. The size is shared by all brushes, the other values are kept per brush. Every value has a slider and a field to type an exact value into. The size and strength sliders give small values more travel, so fine adjustments are easier. **Reset** restores the defaults of the current brush and the default brush size.
 
 The focus is a **falloff for the brush stroke** from the center to the border of the circle. A higher focus means that the outer areas of the brush circle are affected stronger.
 
@@ -29,7 +29,7 @@ This brush allows you to **mask and unmask** certain parts of meshes. Hold down 
 
 You can also hold down the CTRL key while any of the other brushes are active to paint a mask without switching to the mask brush specifically. CTRL+ALT removes the mask.
 
-Masked parts **can't be edited** with brushes or any of the other actions, and bone weights or slider data **won't be copied** to the masked area. Partly masked vertices are only partly affected.
+Masked parts **can't be edited** with brushes or any of the other actions, and bone weights or slider data **won't be copied** to the masked area. Partly masked vertices are only partly affected by the brushes, but keep all of their weights during a weight copy.
 
 #### ![Inflate](http://i.imgur.com/38zarFZ.png) Inflate Brush (2)
 Using the inflate brush pushes the vertices **towards the camera**, along the normal direction of the vertex under the mouse cursor. This is the brush used most often for **fixing clipping**. Hold down the ALT key to deflate instead.
@@ -65,7 +65,7 @@ While you are in the **colors tab**, press **V** to pick a vertex color directly
 
 The colors tab has these options:
 * **Brush Color** is the color the brush paints with.
-* **Mask matching color** masks every vertex that has the brush color.
+* **Mask matching color** replaces the mask of the selected shapes with the vertices that have the hue of the brush color, so lighter and darker shades of it match too. Grey, white and black only match the exact same color. All other vertices are unmasked.
 * **Edit Alpha** switches to the alpha brush, **Edit Color** back to the color brush.
 
 #### ![Alpha](https://i.imgur.com/1kUetrF.png) Alpha Brush (9)
@@ -79,7 +79,7 @@ While X-Mirror is enabled, all brush actions on a mesh will be **mirrored across
 With this option enabled, brush actions only affect vertices that are **connected to the ones under the brush** within the brush radius. Use it, if you don't want to accidentally edit a disconnected area of a mesh.
 
 #### Restrict To Plane / Restrict To Normal
-These options of the vertical toolbar also apply to the brushes. **Restrict To Plane** only lets the brush move vertices parallel to the surface, **Restrict To Normal** only perpendicular to it.
+These options of the vertical toolbar also apply to the Move and Smooth brushes. **Restrict To Plane** only lets them move vertices parallel to the surface, **Restrict To Normal** only perpendicular to it. The Inflate and Deflate brushes ignore **Restrict To Plane**. With **Restrict To Normal**, they push each vertex along its own normal instead of the normal under the cursor.
 
 #### Multiple shapes
 When you have multiple shapes selected at the same time, the brushes work on **all of them at once**. Select a single shape to only edit that one.

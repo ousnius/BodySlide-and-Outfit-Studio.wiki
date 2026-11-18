@@ -24,7 +24,7 @@ The test sources are in the `tests` folder, one file per area. They cover, among
 
 ## Requirements
 
-- CMake 3.16 or newer
+- CMake 3.16 or newer (3.20 for `ctest --test-dir` as used below; with an older version, run `ctest` from inside the build folder)
 - Catch2 3.x available to CMake
 - A build tree configured with `BSOS_BUILD_TESTS=ON`
 - The test data in `tests/data`, which is stored in Git LFS (run `git lfs pull` after cloning)
