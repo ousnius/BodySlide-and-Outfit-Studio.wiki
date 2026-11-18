@@ -1,6 +1,6 @@
 Outfit Studio has a built-in MCP (Model Context Protocol) server. With it, AI agents on your computer, such as Claude Code, Codex, Gemini CLI or GitHub Copilot, can control the open Outfit Studio window. They can convert, fit and fix outfits, measure the result and build it with BodySlide.
 
-Everything an agent does shows up in the window while you watch, and most changes can be undone there. The server was added in version 6.1.0.
+Everything an agent does shows up in the window while you watch, and most changes can be undone there.
 
 ## Contents
 * [Enabling the server](#enabling-the-server)
@@ -19,12 +19,14 @@ Everything an agent does shows up in the window while you watch, and most change
 Turn the server on in one of these ways:
 
 * **For this session only:** check **File > MCP Server** in Outfit Studio. Uncheck it to stop the server.
-* **Every time Outfit Studio starts:** open **File > Settings** and check **MCP Server**. The number next to it is the port (default **47823**).
-* **From the command line:** start Outfit Studio with `--mcp`, and add `--mcp-port <port>` to use another port. `--mcp-port` alone doesn't start the server.
+* **Every time Outfit Studio starts:** open **File > Settings** and check **MCP Server**. The number next to it is the port (default **47823**). The server also starts right away when you click **OK**, and changing the port there restarts a running server on the new port.
+* **From the command line:** start Outfit Studio with `--mcp`, and add `--mcp-port <port>` to use another port. `--mcp-port` alone doesn't start the server, but it changes the port when the server is turned on in the settings. A server started with `--mcp` keeps running when the setting is off.
   ```
   OutfitStudio.exe --mcp
   OutfitStudio.exe --mcp --mcp-port 47824
   ```
+
+Headless automation runs (`--automation`) never start the server. See [[Command‐line arguments]].
 
 Once the server is running, the status bar shows its address:
 
@@ -32,13 +34,13 @@ Once the server is running, the status bar shows its address:
 http://127.0.0.1:47823/mcp
 ```
 
-The server belongs to that Outfit Studio window and works with that window's game (from BodySlide's settings). To use several games at once, run one Outfit Studio per game, each on its own port, e.g. 47823 for Skyrim SE and 47824 for Fallout 4. When the port is already taken, the second Outfit Studio says so in the status bar and runs without the server.
+The server belongs to that Outfit Studio window and works with that window's game (from BodySlide's settings). To use several games at once, run one Outfit Studio per game, each on its own port, e.g. 47823 for Skyrim SE and 47824 for Fallout 4. When the port is already taken and the server is turned on in the settings, the second Outfit Studio says so in the status bar and runs without the server. Started with `--mcp`, from the **File** menu or by clicking **OK** in the settings, it shows an error message instead.
 
 If you start Outfit Studio through a mod manager (Mod Organizer 2, Vortex), start it the same way as always. The agent then sees the same files that you do.
 
 ## Security
 * Only programs on the same computer can connect. The server listens on `127.0.0.1` only.
-* Web pages in your browser can't use it: requests from other websites are refused.
+* Web pages in your browser can't use it: requests from websites are refused. Only pages served from your own computer (`localhost`, `127.0.0.1`) are let through, like any other local program.
 * Any program on your computer can still connect. To require a password (a bearer token), close Outfit Studio, open `OutfitStudio.xml` in the BodySlide folder and add a `Token` to the `MCP` section:
   ```xml
   <MCP>
@@ -169,7 +171,7 @@ Talk to the agent like you would to someone sitting next to you at Outfit Studio
 * "Give this ponytail SMP physics."
 
 Tips:
-* Close dialogs before you ask the agent to do something. Its tools wait while a dialog is open, while you're painting with a brush and while an animation plays.
+* Close dialogs before you ask the agent to do something. Its tools don't wait: they report that Outfit Studio is busy while a dialog is open (the [[Automation Dialog]] too), while you're painting with a brush or moving the transform tool, while an animation plays and while another operation shows its progress bar.
 * You can keep working in the window, but not at the same time as the agent.
 * Ask the agent to save under a new name, and check the result in Outfit Studio and in game before you replace anything.
 * After updating Outfit Studio, reconnect the client so it picks up new and changed tools.
@@ -178,8 +180,8 @@ Tips:
 * **The client can't connect.** Check that the status bar or **File > MCP Server** shows the server running, and that the port in the client matches the one in the settings. Start Outfit Studio before the client, or reconnect the client (`/mcp` in most CLIs).
 * **"The MCP server couldn't start, its port is in use."** Another program, often a second Outfit Studio, already uses the port. Close it or pick another port in the settings.
 * **401 "Missing or wrong bearer token".** `OutfitStudio.xml` has a token, and the client doesn't send it or sends a different one.
-* **A tool is busy.** A dialog is open in Outfit Studio, or you're painting. Close it and let the agent try again.
-* **A tool call timed out.** It may still finish in Outfit Studio. Raise the client's tool timeout (see Codex and Gemini CLI above) for long tasks.
+* **A tool is busy.** A dialog is open in Outfit Studio, you're painting, an animation plays or another operation is running. Close the dialog or wait, and let the agent try again.
+* **A tool call timed out.** It may still finish in Outfit Studio. Raise the client's tool timeout (see Codex and Gemini CLI above) for long tasks. The server itself gives up waiting on a call after 10 minutes and tells the client so, while the call keeps running in the window.
 * The log (`Log_OS.txt` in the BodySlide folder) records when the server starts and stops, and the warnings and errors of each tool call.
 
 ***
@@ -201,16 +203,16 @@ The tool list, with each tool's description and arguments, comes from the server
 * **Projects and files:** open BodySlide sets and projects, import NIF, OBJ, FBX and TRI files, browse and load meshes and textures from the game's BSA/BA2 archives, and import from another game.
 * **Fitting:** load reference bodies and templates, conform sliders, convert outfits between bodies and between games, fit models from other programs onto a game body, and make add-ons and variants of existing projects without editing them.
 * **Editing:** shapes, vertices, masks, brush strokes, smoothing, transforms, mesh refinement, sliders and their morphs, shaders, textures, materials, partitions and segments.
-* **Bones and physics:** copy and fix bone weights, add bones, pose the skeleton, and make SMP physics bone chains and their XML.
-* **Checking:** measure clipping, gaps, morph quality, weights and symmetry, show heatmaps, and render images of the view from any angle, pose or slider value.
+* **Bones and physics:** copy and fix bone weights, add bones (also at a point on the mesh, with `globalPosition`), pose the skeleton, and make SMP physics bone chains and their XML.
+* **Checking:** measure clipping, gaps, morph quality, weights and symmetry, show heatmaps, render images of the view from any angle, pose or slider value, and run the SMP physics simulation without the window to catch bones that explode, sag, stretch, jitter or don't come back (`simulate_physics`).
 * **Automation:** run Outfit Studio automation steps and scripts, to do the same steps on many outfits in one call.
 * **Output:** check a project for problems in game, save it, export files, and build the result with BodySlide into a scratch folder.
 
 **Ground rules.**
 * **Don't overwrite the user's work.** Save conversions under a new name, never over the source project unless the user asks. Don't pass `overwrite` or `discardChanges` without asking. To add sliders or zaps to someone else's body or outfit, make an add-on (`create_derived_project`) instead of editing their project.
 * **Snapshots are your safety net.** Tools that the window can't undo take an automatic snapshot first and name it in `autoSnapshot`. `snapshot_save` before experiments, `snapshot_restore` to go back, and `snapshot_diff` to see what an edit really changed. Tools that replace the project, delete snapshots or write files (`load_project`, `new_project`, `save_project`, exports, builds, …) can't be taken back with a snapshot. Their annotations mark them destructive, together with the tools that take an automatic snapshot.
-* **A busy error isn't a bug.** The user has a dialog open, is painting or plays an animation. Ask them, or try again later.
-* **A call that timed out may still finish.** Check `get_status` before repeating it.
+* **A busy error isn't a bug.** The user has a dialog open, is painting, plays an animation or another operation is running. Ask them, or try again later.
+* **A call that timed out may still finish.** The server stops waiting after 10 minutes. Check `get_status` before repeating it.
 * **Measure, then look.** Measure before and after every edit, and compare with the source, since many released outfits already clip a little. Confirm what the numbers point at with `render_view`. Images cost tokens: 384–512 px is enough for checks.
 * **Limit fixes with masks.** Masked vertices are left alone by almost every editing tool. Mask everything but the area that needs a fix, and start gently.
 * **Paths** can be absolute or relative to the BodySlide folder. **Units** are NIF units, and slider values run from 0 to 1 (0–100% in BodySlide).

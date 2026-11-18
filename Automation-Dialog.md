@@ -2,7 +2,7 @@
 
 The Automation dialog lets you define, save, and execute sequences of operations (called **steps**) on your project — either one at a time or in batch across many files or slider sets.
 
-Open it from the **File** menu in Outfit Studio (**Open Automation...**, or press **Ctrl+Shift+A**).
+Open it from the **File** menu in Outfit Studio (**Open Automation...**, or press **Ctrl+Shift+A**). The dialog is modal: while it's open, the main window can't be used and the tools of the [[MCP server|MCP Server for AI agents]] report that Outfit Studio is busy.
 
 ---
 
@@ -10,37 +10,69 @@ Open it from the **File** menu in Outfit Studio (**Open Automation...**, or pres
 
 ### Loading a Script
 
-Use the dropdown at the top of the dialog to select a previously saved automation script. Scripts are stored as `.xml` files in the `Automations` folder next to Outfit Studio.
+Use the dropdown at the top of the dialog to select a previously saved automation script. Scripts are stored as `.xml` files in the `Automations` folder of the project path (the BodySlide folder unless the settings point somewhere else).
+
+Scripts in subfolders of `Automations` are listed below a separator line for each folder and are named `Folder/Name`, also when you run them from the command line.
+
+The buttons next to the dropdown **Save** the script, **Delete** it and **Open Folder** shows the `Automations` folder in the file explorer.
 
 ### Placeholder Variables
 
 Expand the **Placeholder Variables** panel to define key/value pairs. Any text field in your steps can reference these using `{{KEY}}` syntax — when the automation runs, every occurrence of `{{KEY}}` is replaced with the corresponding value.
 
-For example, if you define `BODY` = `CBBE`, then a step with target meshes set to `{{BODY}}Body` would resolve to `CBBEBody` at execution time.
+For example, if you define `BODY` = `CBBE`, then a step with target shapes set to `{{BODY}}Body` would resolve to `CBBEBody` at execution time.
 
-Up to 10 variables can be defined. Variables are saved with the script.
+In list fields such as **Target Shapes**, **Slider Names** or **Bone Names**, a value that contains commas becomes several entries, so one variable can hold a whole list of names.
+
+Up to 10 variables can be defined. Variables are saved with the script. They aren't substituted in the batch settings (folder, extension and filters).
 
 ### Executing
 
-- **Execute**: Runs every active (checked) step in order on the current project. If a batch mode is enabled, it repeats the steps for each batch item.
+- **Execute**: Runs every active (checked) step in order on the current project, after asking for confirmation. If a batch mode is enabled, it repeats the steps for each batch item.
 - **Execute Selected** (right-click a step): Runs only that single step on the current project. This does not use batch mode.
 
-If a step fails, you are prompted whether to continue with the remaining steps or abort.
+While a run is going, the **Close** button turns into **Cancel**, and **Esc** cancels as well. The **Output Log** panel shows the messages of the run.
+
+When a step fails, what happens next depends on how the automation runs:
+
+- **In the dialog, without a batch**, you are asked whether to continue with the remaining steps or abort. The message includes the step's **Note**.
+- **In a batch**, the remaining steps of that file or slider set are skipped, the error is logged, and the batch continues with the next item.
+- **Headless**, the error is logged and the run continues.
 
 ### Headless Execution
 
-Saved scripts can also be run without opening the dialog by using the command-line automation flag:
+Saved scripts can also be run without opening the dialog by using the command-line automation flag (short form `-a`):
 
 ```text
 OutfitStudio --automation "Script Name" [batch inputs...]
+OutfitStudio --automation "Folder/Script Name" [batch inputs...]
 ```
 
 Use the saved script name without the `.xml` extension. For batch scripts, positional arguments become batch inputs:
 
-- **Folder Scan**: files or directories to process.
-- **Slider Sets**: slider set or project names to process.
+- **Folder Scan**: files or directories to process. A directory is scanned with the script's extension, subfolder and file name filter settings. A file is processed as given.
+- **Slider Sets**: names of slider sets in the `SliderSets` folder of the project path. Names must match exactly, including upper and lower case.
 
-Non-batch scripts ignore positional arguments.
+Without positional arguments, a batch script uses its saved batch settings and still shows the checklist dialog to select the items. Non-batch scripts ignore positional arguments.
+
+Headless runs answer every prompt with its default, and OBJ and FBX files are imported with the default import options instead of showing the options dialog. The MCP server isn't started in headless runs, even with `--mcp`.
+
+The exit code tells you how the run went:
+
+| Code | Meaning |
+|---|---|
+| 0 | Every step succeeded. |
+| 1 | No script name was given. |
+| 2 | The script wasn't found. |
+| 3 | The script has no active steps. |
+| 4 | The batch settings found no files or slider sets. |
+| 5 | The batch checklist was cancelled. |
+| 6 | Nothing was selected in the batch checklist. |
+| 7 | The positional arguments resolved to no files or slider sets. |
+| 8 | The script has an unknown batch mode. |
+| 10 | At least one step failed. |
+
+See [[Command‐line arguments]] for the other options.
 
 ### Batch Operations
 
@@ -60,7 +92,9 @@ Repeats the automation for every matching file in a folder.
 | **File name filter** | Only process files whose name contains this text (case-insensitive substring match). |
 | **Regex** | Treat the file name filter as a regular expression instead of a substring. |
 
-For each file, the project is cleared, the file is imported, the automation steps run, and the project is cleared again. The following variables are automatically available in addition to your custom ones:
+After **Execute**, a checklist dialog lets you select which of the found files to process. With more than 1000 files, a confirmation with the batch settings is shown instead.
+
+**The open project is cleared when the batch starts**, so save your work first. For each file, the file is imported, the automation steps run, and the project is cleared again. Only `.nif`, `.obj` and `.fbx` files can be imported; other files are skipped with a warning. The following variables are automatically available in addition to your custom ones:
 
 | Variable | Value |
 |---|---|
@@ -77,7 +111,7 @@ Repeats the automation for every matching installed slider set (from BodySlide p
 | **Slider set filter** | Only process slider sets whose name contains this text. |
 | **Regex** | Treat the filter as a regular expression. |
 
-After applying the filter, a checklist dialog appears letting you select which slider sets to process. For each selected set, the project is loaded from the slider set file, the automation steps run, and the project is cleared.
+After applying the filter, a checklist dialog appears letting you select which slider sets to process. The open project is cleared when the batch starts. For each selected set, the project is loaded from the slider set file, the automation steps run, and the project is cleared.
 
 | Variable | Value |
 |---|---|
@@ -86,17 +120,20 @@ After applying the filter, a checklist dialog appears letting you select which s
 | `{{BATCH_SET}}` | Same as `{{BATCH_NAME}}` |
 | `{{BATCH_DIR}}` | Directory containing the slider set file |
 
+The batch modes change some options of the **Export: File** and **Export: Save Project** steps. See those steps below.
+
 ---
 
 ## Creating an Automation
 
-Type a new name into the script dropdown and click **Save** to create a new script. The dialog starts with an empty step list.
+Type a new name into the script dropdown and click **Save** to create a new script. The dialog starts with an empty step list. Type `Folder/Name` to save the script into a subfolder.
 
 ### Managing Steps
 
 Right-click the step list to open the context menu:
 
 - **Add Step**: Inserts a new step below the currently selected step. If no step is selected, adds to the end of the list.
+- **Duplicate Step**: Inserts a copy of the selected step below it.
 - **Remove Step**: Deletes the selected step.
 - **Move Up / Move Down**: Reorders the selected step. You can also press **Ctrl+Up** / **Ctrl+Down** in the step list.
 - **Execute Selected**: Runs only the selected step (without batch mode).
@@ -111,40 +148,209 @@ Every step has these fields:
 |---|---|
 | **Type** | The operation to perform (see below). |
 | **Active** | Whether this step runs during execution. |
-
-| **Target Meshes** | Comma-separated list of shape names this step applies to. If empty, the step applies to all non-reference shapes. |
-| **Regex** | If checked, the target meshes field is treated as a regular expression matched against shape names. |
+| **Target Shapes** | Comma-separated list of shape names this step applies to. See below for what an empty field means. |
+| **Regex** | If checked, each entry of **Target Shapes** is a regular expression matched against shape names. |
+| **Reference** | Only with **Regex**: lets the patterns match the reference shape too. |
 | **Note** | A free-text note for your reference. Shown in error messages if the step fails. |
 
-For **Set Extra Data** and **Delete Extra Data**, leaving **Target Meshes** empty targets the NIF root node instead of all non-reference shapes.
+#### Empty Target Shapes
+
+Leaving **Target Shapes** empty targets every shape of the project, **including the reference shape**. Some steps use a different default:
+
+- **Conform Sliders**, **Copy Bone Weights**, **Transfer Selected Weights**, **Copy Segments/Partitions** and **Rigidify Parts** leave the reference out.
+- **Export: File** with head TRI morphs and **Export: Starfield Morphs** need exactly one non-reference shape.
+- **Mask Covered Vertices** works on the reference.
+- **Set Extra Data** and **Delete Extra Data** target the NIF root node.
+- **Merge Geometry** and **Reset Transforms** ignore the field.
+
+So a **Delete Shape** step with an empty field deletes every shape, the reference included.
+
+#### Regex targets
+
+With **Regex**, each comma-separated entry is its own pattern, so a pattern can't contain a comma (such as `{1,3}`). Matching ignores upper and lower case and finds the pattern anywhere in the name: `top` also matches `Top Straps`. Use `^top$` for an exact name.
+
+Patterns leave the reference shape out unless **Reference** is checked, so `.*` means every outfit shape and doesn't clear or mask the body as well. **Mask Covered Vertices** always lets patterns match the reference. A step meant for the reference can also name it without **Regex**.
 
 #### Choosing a step type
 
-The **Type** field opens a popup listing the step types grouped by category. The categories start collapsed, so all of them fit on screen at once; expand one to see its types, or type into the **Filter** box at the top to narrow the list to matching names. Filtering expands the remaining groups automatically, and pressing **Enter** picks the first match. Arrow keys move through the tree and **Down** from the filter box jumps into it.
+The **Type** field opens a popup listing the step types grouped by category. The categories start collapsed, so all of them fit on screen at once; expand one to see its types, or type into the **Filter** box at the top to narrow the list to matching names. The filter matches the full name including the category, so typing `Masks` lists every mask step. Filtering expands the remaining groups automatically, and pressing **Enter** picks the first match. Arrow keys move through the tree and **Down** from the filter box jumps into it.
 
 ### Step Types
 
-The dialog currently exposes **63** step types.
+The dialog has **71** step types in ten categories: Bones, Export, Import, Project, Shapes, Sliders, Shaders, Masks, Nodes and Script.
 
 Many of the geometry, slider and mask steps work off the current vertex mask. The mask is a per-shape state of the loaded project, not part of a step, so it survives from one step to the next — build it with the **Masks** steps first and then run the step that consumes it.
 
-#### Project & Reference
+#### Bones
 
-##### Clear Project
-Resets the entire project to a blank state, removing all shapes, sliders, and data.
-
-##### Load Reference
-Loads a reference (base) shape from a file.
+##### Add Custom Bone
+Adds a new custom bone to the project.
 
 | Option | Description |
 |---|---|
-| **Source File** | Path to a `.nif` file or a slider set project file (`.osp`, `.xml`). |
-| **Slider Set** | If loading from a project file, the name of the slider set to load. Leave empty to use template matching. |
-| **Shape** | The specific shape name to use as the reference. Leave empty to use the default. |
-| **Load All** | When using template matching (no set specified), load all shapes from the template. |
-| **Merge Sliders** | Merge incoming slider data with existing sliders of the same name. |
-| **Merge Zaps** | Merge incoming zap sliders with existing ones. |
-| **Append New Sliders** | Add sliders from the reference that don't already exist in the project. |
+| **Bone Name** | Name of the new bone. |
+| **Parent** | Name of the parent bone. |
+| **Translation X / Y / Z** | Position of the bone. |
+| **Rotation X / Y / Z** | Rotation of the bone. |
+
+##### Add Bone
+Adds bone references from the loaded skeleton to every shape of the project, the automation counterpart of *Add ▸ From Skeleton* in the bone list's context menu. Unlike **Add Custom Bone**, this only references bones that already exist in the skeleton.
+
+| Option | Description |
+|---|---|
+| **Bone Names** | Comma-separated list of bone names. Names that are not in the loaded skeleton are skipped with a warning. |
+
+##### Copy Bone Weights
+Copies bone weights from the reference shape to target shapes. See [[Weight Copy Options]] for how the radius and result count work.
+
+| Option | Description |
+|---|---|
+| **Proximity Radius** | Search radius for finding nearby reference vertices (default 10). |
+| **Max Results** | Maximum number of nearby vertices to consider (default 10). |
+| **Bone List** | Comma-separated list of specific bones to copy. Leave empty for all bones. |
+| **Normalize** | Make the weights of each vertex add up to 1 after copying. Off by default. |
+
+Leaving **Target Shapes** empty excludes the reference shape.
+
+##### Transfer Selected Weights
+Copies bone weights vertex by vertex from the reference shape, the automation counterpart of *Shape ▸ Transfer Selected Weights*. Unlike **Copy Bone Weights**, which searches for nearby reference vertices, this needs the target shape to have the same vertex count as the reference.
+
+| Option | Description |
+|---|---|
+| **Bone Names** | Comma-separated list of bones to transfer. Leave empty to transfer every bone of the reference. |
+| **Keep the weights of masked vertices** | On by default. The mask acts as a per-vertex blend factor: fully masked vertices keep the weights they already have. |
+
+Leaving **Target Shapes** empty excludes the reference shape. Shapes with a different vertex count are skipped with a warning.
+
+##### Delete Bones
+Removes bones or bone weights.
+
+| Option | Description |
+|---|---|
+| **Bone Names** | Comma-separated list of bone names to delete. |
+| **From Entire Project** | If checked (the default), deletes the bone entirely. If unchecked, only removes weights from target shapes. |
+
+##### Edit Custom Bone
+Modifies an existing custom bone's transform and parent.
+
+| Option | Description |
+|---|---|
+| **Bone Name** | Name of the bone to edit (must not be a standard skeleton bone). |
+| **Parent** | New parent bone name. |
+| **Translation X / Y / Z** | New position. |
+| **Rotation X / Y / Z** | New rotation. |
+
+##### Set Bone Transform
+Recalculates one of a bone's two transforms from the other one, the automation counterpart of *Bad Bone ▸ Set Skin Transform From Node / Set Node Transform From Skin* in the bone list's context menu.
+
+| Option | Description |
+|---|---|
+| **Bone Names** | Comma-separated list of bones to recalculate. |
+| **Mode** | *Set bone as skin* derives the skin-to-bone transform from the node transform, *set bone as node* does the opposite. |
+
+##### Remove Skinning
+Removes all bone weight data from target shapes. If no target shapes are specified, removes skinning from all shapes.
+
+#### Export
+
+##### Export: File
+Exports the project to a file.
+
+| Option | Description |
+|---|---|
+| **Export File Path** | Output path. Supported formats: `.nif`, `.obj`, `.fbx`, `.osd`, `.tri`. For `.osd` and `.tri`, the slider data (morphs) is exported rather than mesh geometry. |
+| **Export with reference shape (.nif only)** | Include the reference shape in the export. On by default. OBJ and FBX exports always include it. |
+| **Export head morphs of the target mesh (.tri only)** | Writes a head TRI file with the slider morphs of one shape instead of a body TRI file with the morphs of all shapes. Needs exactly one target shape; with **Target Shapes** empty, that's the only non-reference shape. |
+| **Filename Prefix** | Prepend this text to the output filename. |
+| **Filename Suffix** | Append this text to the output filename (before extension). |
+
+In batch modes, the path field becomes **Export Folder**:
+
+- **Folder Scan**: **Use original file path from batch operation** is always on, and the folder can't be chosen. Each file is exported to the path it was loaded from and **overwrites it**, unless **Prefix** or **Suffix** change the name.
+- **Slider Sets**: each set is exported into the export folder as `<set name>.nif`. If the configured path ends in a file name with one of the export extensions, its folder is used and the extension picks the format.
+
+When saving or exporting from the dialog and more than one cloth data block (BSClothExtraData) was loaded, you're asked which one to write. Headless runs take the preselected one.
+
+##### Export: Starfield Morphs
+Writes the sliders of one shape to a Starfield `morph.dat` file, like *Slider ▸ Export ▸ Export Starfield Morphs*.
+
+| Option | Description |
+|---|---|
+| **Output Folder** | Folder that receives the `morph.dat` file. Relative paths are resolved against the game data path. Use e.g. `{{BATCH_NAME}}` for one folder per batch item. |
+
+The shape is taken from **Target Shapes**. If that's empty, the project's morph target shape is used, or else the only non-reference shape.
+
+##### Export: Save Project
+Saves the current project as a BodySlide slider set. See [[Saving a project]] for what the fields mean.
+
+| Option | Description |
+|---|---|
+| **Display Name** | Name shown in BodySlide. |
+| **Output File Name** | The game output `.nif` filename. |
+| **Output Data Path** | The game data path for the output. |
+| **Slider Set File** | Path to the `.osp` project file. Required. |
+| **Shape Data Folder** | Folder for shape data files (`.osd` and base `.nif`). |
+| **Shape Data File** | The base shape data filename. |
+| **Morph Data Path** | Starfield only: folder BodySlide writes the `morph.dat` file to, relative to the game data path. Leave empty to not write one. |
+| **Morph Target Shape** | Starfield only: the shape whose morphs BodySlide writes to the `morph.dat` file. Leave empty to not write one. |
+| **Generate low/high weight outputs** | Create `_0.nif` and `_1.nif` weight variants. On by default. |
+| **Copy reference to output** | Include the reference shape in the output. On by default. |
+
+**Output File Name** is required as well. **Batch-specific options:**
+
+| Option | Description |
+|---|---|
+| **Use original project from batch** | Reads the save fields, including the Starfield morph path and target shape, from the original slider set being processed. Always on in **Slider Sets** mode and always off in **Folder Scan** mode. |
+| **Replace (from) / Replace (to)** | After loading original settings, replace all occurrences of one string with another in the output fields, the morph path and the slider set file name. Useful for redirecting output paths. |
+| **Suffix** | Append a suffix to the display name, shape data folder, and slider set filename. |
+| **Copy reference based on loaded project** | Only copy the reference shape if the loaded project had one. Always on in **Slider Sets** mode. |
+| **Ref shape names** | Comma-separated list of shape names. Only copy the reference if its name matches one of these. Leave empty to match any reference shape. |
+
+#### Import
+
+##### Import: File
+Imports a mesh file into the project as a new shape.
+
+| Option | Description |
+|---|---|
+| **File** | Path to a `.nif`, `.obj`, `.fbx` or head `.tri` file. |
+| **Import all files from folder** | Imports all supported files from the specified folder instead. |
+| **Load before batch file (step #1 only)** | In **Folder Scan** batch mode, if this is the first step, imports this file before each batch file so its root node and blocks become the base. |
+| **Import morphs of head TRI files as sliders** | On by default. Uncheck to only import the mesh of a head TRI file without adding its morphs as sliders. |
+
+When run from the dialog, OBJ and FBX imports show their import options dialog, once per file in a batch.
+
+##### Import: Slider Data
+Imports slider data from files.
+
+Supported formats for single-file mode:
+- **`.osd`** — Imports all slider diffs from the OSD file, auto-mapping to shapes by target name.
+- **`.tri`** — Imports all morphs from the TRI file, auto-mapping to shapes by name. UV morphs are preserved.
+- **`.nif`** / **`.obj`** / **`.fbx`** — Computes a slider diff by comparing the file's mesh geometry against the current shape. Requires a slider name (first entry of **Slider Names**, or the filename is used). Applied to all shapes that have a matching mesh in the file.
+- **`.bsd`** — Imports binary slider data. Requires a slider name (same as above).
+
+| Option | Description |
+|---|---|
+| **Slider Data File / Folder** | Path to a slider data file (`.osd`, `.bsd`, `.nif`, `.obj`, `.fbx`, `.tri`), or a folder containing them. |
+| **Import all files from folder** | Scans the folder for slider data files. For `.osd` and `.tri` files, all sliders/morphs are imported automatically (shape mapping is built into the file format). For `.nif`, `.obj`, `.fbx`, and `.bsd` files, filenames must follow the `ShapeName#SliderName.ext` naming pattern. |
+| **Merge into existing sliders** | Only import data for sliders that already exist (don't create new ones). |
+| **Slider Names** | Comma-separated list of specific sliders to import. For `.osd`/`.tri`, filters which sliders to import. For `.nif`/`.obj`/`.fbx`/`.bsd`, the first entry is used as the slider name. Leave empty to import all (`.osd`/`.tri`) or use the filename as slider name (others). |
+
+##### Import: From Other Game
+Imports the shapes of another game's NIF or BodySlide set in global space, e.g. Fallout 4 outfits into a Skyrim project.
+
+| Option | Description |
+|---|---|
+| **File** | NIF file of another game, or a slider set file (`.osp`) of another game's BodySlide folder. |
+| **Set** | The set of the slider set file, needed when it has more than one. |
+| **Data Folders** | Comma-separated Data folders of the source game or mod. Their material files (BGSM) set up the shaders. |
+| **Shapes** | Comma-separated shapes to import. Leave empty to import all. |
+| **Skip Shapes** | Comma-separated shapes to leave out, e.g. the source game's body. |
+| **Slider Data** | Slider data to take over from a set: `local` (the default: the outfit's own morphs and all zaps), `all` (also the body's shared data), `zaps` or `none`. |
+
+Bone weights aren't kept, since the skeletons differ: conform, copy bone weights from a body of this game and set partitions afterwards.
+
+#### Project
 
 ##### Add Project
 Adds shapes and sliders from another slider set project file into the current project.
@@ -155,19 +361,29 @@ Adds shapes and sliders from another slider set project file into the current pr
 | **Slider Set** | The slider set to add. |
 | **Append New Sliders** | Add new sliders that aren't already in the project. |
 
-##### Set Reference Shape
-Designates an existing shape in the project as the reference (base) shape, or clears the current reference when **Unset Reference** is enabled.
-
-| Option | Description |
-|---|---|
-| **Shape Name** | Name of the shape to set as reference. Ignored if **Unset Reference** is enabled. |
-| **Unset Reference** | Clears the current reference instead of selecting a shape. |
+##### Clear Project
+Resets the entire project to a blank state, removing all shapes, sliders, and data.
 
 ##### Clear Reference
 Removes the current reference shape from the project, keeping all other shapes and slider data intact.
 
+##### Load Reference
+Loads a reference (base) shape from a file, like *File ▸ Load Reference*.
+
+| Option | Description |
+|---|---|
+| **Template** | Pick one of the [[reference templates|Reference Templates]] to fill in the fields below. |
+| **Source File** | Path to a `.nif` file or a slider set project file (`.osp`, `.xml`). |
+| **Slider Set** | If loading from a project file, the name of the slider set to load. Leave empty to use template matching. |
+| **Shape** | The specific shape name to use as the reference. Leave empty to use the default. |
+| **Load all shapes** | When using template matching (no set specified), load all shapes from the template. |
+| **Merge sliders** | Merge incoming slider data with existing sliders of the same name. |
+| **Merge zaps** | Merge incoming zap sliders with existing ones. |
+| **Append new sliders** | Add sliders from the reference that don't already exist in the project. |
+| **Load sliders of installed add-ons** | Also loads the sliders that installed add-on projects of the reference project add to it. Off by default. Sliders conformed from them are saved as needing their add-on, so BodySlide only shows them when it is installed. See [[Base projects and add-ons]]. |
+
 ##### Make Conversion Reference
-Turns the currently applied slider values into a single conversion slider, the automation counterpart of *Slider ▸ Conversion ▸ Make Conversion Reference*. The deformed reference becomes the new base geometry and the new slider undoes that deformation, so a project built on the old body can be retargeted to the new one.
+Turns the currently applied slider values into a single conversion slider, the automation counterpart of *File ▸ Make Conversion Reference*. The deformed reference becomes the new base geometry and the new slider undoes that deformation, so a project built on the old body can be retargeted to the new one.
 
 | Option | Description |
 |---|---|
@@ -175,18 +391,42 @@ Turns the currently applied slider values into a single conversion slider, the a
 
 Requires at least one non-zero slider value. **All other sliders of the project are deleted**, so put this step after the ones that set up the slider values and before anything that creates sliders you want to keep.
 
-#### Shapes
+##### Set Base Shape
+Bakes the current slider values into the base shape geometry. After this, the shape's rest position reflects the currently applied slider values, and slider values are reset.
 
-##### Delete Shape
-Deletes shapes from the project. Uses the **Target Meshes** filter to select which shapes to delete.
-
-##### Rename Shape
-Renames a single shape.
+##### Set Reference Shape
+Designates an existing shape in the project as the reference (base) shape, or clears the current reference when **Unset Reference** is enabled.
 
 | Option | Description |
 |---|---|
-| **Old Name** | Current name of the shape. |
-| **New Name** | New name for the shape. |
+| **Shape Name** | Name of the shape to set as reference. Ignored if **Unset Reference** is enabled. |
+| **Unset Reference** | Clears the current reference instead of selecting a shape. |
+| **Skip if the shape doesn't exist** | Keep the current reference and continue with the next step instead of failing when no shape has this name. |
+
+#### Shapes
+
+##### Apply Pose
+Applies a loaded pose to the mesh geometry, permanently deforming it.
+
+| Option | Description |
+|---|---|
+| **Pose Name** | Name of the pose (must be loaded in Outfit Studio's pose list). |
+
+##### Copy Segments/Partitions
+Assigns every triangle of the target shapes to the segment or partition of the nearest reference triangle, clearing the existing ones. Requires a reference shape; leaving **Target Shapes** empty excludes it. Triangles that could not be matched are reported as a warning.
+
+##### Delete Shape
+Deletes shapes from the project. Uses the **Target Shapes** field to select which shapes to delete; when it's empty, every shape is deleted.
+
+##### Delete Vertices
+Deletes vertices and the triangles that use them from the target shapes, the automation counterpart of *Shape ▸ Delete Vertices*.
+
+| Option | Description |
+|---|---|
+| **Delete the masked vertices instead of the unmasked ones** | Off by default, matching the menu item: the mask protects vertices and everything else is deleted. |
+| **Delete shapes that lose all of their triangles** | On by default. Turn it off to leave such shapes untouched instead of removing them. |
+
+Without a mask every vertex counts as unmasked, so a step with the default settings and no preceding **Masks** step deletes the whole shape. Bones that no longer have any weights are cleaned up afterwards.
 
 ##### Duplicate Shape
 Creates a copy of target shapes with a new name.
@@ -214,66 +454,47 @@ Pushes target geometry or slider morphs outward to reduce clipping against the c
 | Option | Description |
 |---|---|
 | **Mode** | **Shapes** fixes the current base geometry of target shapes. **Sliders** fixes each slider's morph data individually. |
-| **Strength** | Clipping-fix strength (0% to 100%). |
+| **Strength** | Clipping-fix strength (0 to 100, default 50). |
 | **Slider Names** | In **Sliders** mode, optional comma-separated list of sliders to process. Leave empty to process all non-zap/non-UV sliders. |
 
-Requires a reference shape.
+Requires a reference shape. The fix is weighted by the mask, so mask everything but the area that clips and start with a low strength.
+
+##### Invert UVs
+Flips UV coordinates for target shapes.
+
+| Option | Description |
+|---|---|
+| **Invert U** | Flip the U (horizontal) texture coordinate. |
+| **Invert V** | Flip the V (vertical) texture coordinate. |
+
+##### Merge Geometry
+Merges the geometry of one shape into another one, the automation counterpart of *Shape ▸ Merge Geometry*. This step names both shapes itself and ignores **Target Shapes**.
+
+| Option | Description |
+|---|---|
+| **Source Shape** | Name of the shape whose geometry is copied. |
+| **Target Shape** | Name of the shape the geometry is merged into. |
+| **Delete the source shape afterwards** | Removes the source shape once the merge succeeded. |
+| **Skip if either shape doesn't exist** | Continue with the next step instead of failing when the source or target shape is missing. |
+
+The step fails if the shaders or alpha properties of the two shapes do not match, if they are the same shape, or if the result would exceed the vertex or triangle limit of the NIF version. Mismatching partitions, segments, textures and transforms only produce a warning: matching slots and IDs are reconciled, missing ones are created, the texture paths of the target shape are kept, and mismatching transforms are applied to the geometry of both shapes and cleared, without moving the meshes.
 
 ##### Mirror Shape
 Mirrors target shapes along one or more axes.
 
 | Option | Description |
 |---|---|
-| **Mirror X / Y / Z** | Which axes to mirror along. |
+| **Mirror X / Y / Z** | Which axes to mirror along. X is on by default. |
 | **Swap Bones L↔R** | Swap left/right bone names (e.g. `NPC L Hand` ↔ `NPC R Hand`). |
 
-##### Import File
-Imports a mesh file into the project as a new shape.
-
-| Option | Description |
-|---|---|
-| **File Path** | Path to a `.nif`, `.obj`, or `.fbx` file. |
-| **From Folder** | If checked, imports all supported files from the specified folder. |
-| **Load before batch file (step #1 only)** | In **Folder Scan** batch mode, if this is the first step, imports this file before each batch file so its root node and blocks become the base. |
-
-##### Set Geometry Properties
-Toggles geometry flags on target shapes.
-
-| Option | Description |
-|---|---|
-| **Properties** | Add one or more property rows. Supported properties are `Skinned`, `Dynamic`, `Full Precision`, and `Sub Index`. |
-
-`Skinned` adds or removes skinning data. `Dynamic` only applies to stream 100 NIFs. `Sub Index` requires stream 130 or newer. `Full Precision` only works on editable `BSTriShape` geometry.
-
-##### Set Extra Data
-Sets or creates named extra data blocks on target shapes, or on the NIF root node when **Target Meshes** is empty.
-
-| Option | Description |
-|---|---|
-| **Block Type** | `NiStringExtraData`, `NiIntegerExtraData`, `NiFloatExtraData`, or `NiBooleanExtraData`. |
-| **Name** | Extra data name. |
-| **Value** | Value text. Boolean values accept `true/false`, `yes/no`, `on/off`, or `1/0`. |
-
-If a block with the same name and type already exists, its value is updated. If the name already exists with a different type, automation logs a warning and does not create a duplicate block.
-
-##### Delete Extra Data
-Deletes named extra data blocks from target shapes, or from the NIF root node when **Target Meshes** is empty.
-
-| Option | Description |
-|---|---|
-| **Name** | Extra data name to remove. |
-
-##### Refine Mesh
-Subdivides all shape meshes by splitting every triangle edge, increasing vertex and triangle density. Useful before conforming for better detail.
-
 ##### Recalculate Normals
-Recalculates smooth vertex normals and tangents for the target shapes and writes them into the project right away. Unlike the *Shape ▸ Recalculate Normals* menu item, which only affects the viewport until the project is saved, this step modifies the loaded NIF data directly.
+Recalculates smooth vertex normals and tangents for the target shapes and writes them into the project right away. Unlike the *Edit ▸ Recalculate Normals* menu item, which only affects the viewport until the project is saved, this step modifies the loaded NIF data directly.
 
-Leaving **Target Meshes** empty includes the reference shape, which a plain **Save Project** never touches. Vertices locked through a `LOCKEDNORM` extra data block are never changed.
+Leaving **Target Shapes** empty includes the reference shape, which a plain **Save Project** never touches. Vertices locked through a `LOCKEDNORM` extra data block are never changed.
 
 | Option | Description |
 |---|---|
-| **Force** | Recalculate even if the shape's normals are locked. Also recalculates model space normals of Skyrim shapes, which are skipped otherwise. |
+| **Force** | Recalculate even if the shape's normals are locked. Also recalculates model space normals of Skyrim shapes, which are skipped otherwise. On by default. |
 | **Seam Smoothing** | Sets the shape's *smooth seam normals* flag in the project before recalculating. Leave at *No change* to use each shape's current setting. |
 | **Seam Angle** | Seam smoothing angle in degrees (default 60). Leave empty to keep the value of each shape. |
 | **Lock Normals** | Sets the shape's *lock normals* flag in the project after recalculating, so later steps and the running application leave the normals alone. |
@@ -282,15 +503,25 @@ Setting any of the three options writes a `<Shape>` entry for the target shapes 
 
 Run this step with all sliders at 0. **Save Project** rewrites the normals of non-reference shapes from the currently displayed meshes, so recalculating while a slider is applied causes the deformed normals to be saved.
 
-##### Delete Vertices
-Deletes vertices and the triangles that use them from the target shapes, the automation counterpart of *Shape ▸ Delete Vertices*.
+##### Refine Mesh
+Subdivides the target shapes by splitting edges, increasing vertex and triangle density, like *Shape ▸ Refine Mesh*. Only the unmasked vertices are refined, so mask what should stay as it is. Shapes that would go over the vertex or triangle limit of the NIF version are skipped with a warning.
+
+##### Rename Shape
+Renames a single shape.
 
 | Option | Description |
 |---|---|
-| **Delete the masked vertices instead of the unmasked ones** | Off by default, matching the menu item: the mask protects vertices and everything else is deleted. |
-| **Delete shapes that lose all of their triangles** | On by default. Turn it off to leave such shapes untouched instead of removing them. |
+| **Old Name** | Current name of the shape. |
+| **New Name** | New name for the shape. |
+| **Skip if the shape doesn't exist** | Continue with the next step instead of failing when no shape has the old name. |
 
-Without a mask every vertex counts as unmasked, so a step with the default settings and no preceding **Masks** step deletes the whole shape. Bones that no longer have any weights are cleaned up afterwards.
+Shapes of an add-on belong to its base project and can't be renamed.
+
+##### Apply Transforms
+Applies the shape-to-global transform of each target shape to its geometry and clears it afterwards, so the meshes don't effectively move. This is the same as setting the origin/rotation to 0,0,0 and the scale to 1.0 in the "Coordinates" tab of [[Shape Properties]] with the option to recalculate the geometry's coordinates enabled. Shapes without a transform are left alone.
+
+##### Reset Transforms
+Resets the global-to-skin transforms of all skinned shapes, like *Edit ▸ Reset Transforms*: the transform is applied to the vertices and then cleared, together with the shape and root node transforms. Unskinned shapes aren't changed, and **Target Shapes** is ignored. See [[Clearing all transforms]].
 
 ##### Separate Vertices
 Moves the masked vertices of one shape into a new shape, the automation counterpart of *Shape ▸ Separate Vertices*.
@@ -299,35 +530,30 @@ Moves the masked vertices of one shape into a new shape, the automation counterp
 |---|---|
 | **New Shape Name** | Name of the new shape. It must not exist yet. |
 
-Needs exactly one target mesh and a non-empty mask.
-
-##### Merge Geometry
-Merges the geometry of one shape into another one, the automation counterpart of *Shape ▸ Merge Geometry*. This step names both shapes itself and ignores **Target Meshes**.
-
-| Option | Description |
-|---|---|
-| **Source Shape** | Name of the shape whose geometry is copied. |
-| **Target Shape** | Name of the shape the geometry is merged into. |
-| **Delete the source shape afterwards** | Removes the source shape once the merge succeeded. |
-
-The step fails if the shaders or alpha properties of the two shapes do not match, if they are the same shape, or if the result would exceed the vertex or triangle limit of the NIF version. Mismatching partitions, segments, textures and transforms only produce a warning: matching slots and IDs are reconciled, missing ones are created, the texture paths of the target shape are kept, and mismatching transforms are applied to the geometry of both shapes and cleared, without moving the meshes.
-
-##### Copy Segments/Partitions
-Assigns every triangle of the target shapes to the segment or partition of the nearest reference triangle, clearing the existing ones. Requires a reference shape; leaving **Target Meshes** empty excludes it. Triangles that could not be matched are reported as a warning.
+Needs exactly one target shape and a non-empty mask.
 
 ##### Symmetrize Vertices
-Mirrors the selected kinds of data across the X axis for the unmasked vertices of the target shapes, the automation counterpart of *Shape ▸ Symmetry ▸ Symmetrize Vertices*. Masked vertices are left alone, just like in the vertex asymmetry dialog.
+Mirrors the selected kinds of data across the X axis for the unmasked vertices of the target shapes, the automation counterpart of *Shape ▸ Symmetrize Vertices*. Masked vertices are left alone, just like in the vertex asymmetry dialog.
 
 | Option | Description |
 |---|---|
-| **Vertex positions** | Mirror the rest positions of asymmetric vertex pairs. |
+| **Vertex positions** | Mirror the rest positions of asymmetric vertex pairs. On by default. |
 | **Unmatched vertices** | Also move vertices that have no mirrored counterpart onto the mirror plane. |
 | **Slider data (all sliders)** | Mirror the morph data of every slider. |
 | **Bone weights (all bones)** | Mirror the weights of every bone pair. |
 
 Unlike the dialog, which lets you pick individual sliders and bones, the step applies its choice to all of them.
 
-#### Transforms
+##### Smooth Vertices
+Smooths the unmasked vertices of the target shapes like the smooth brush: the base shape, or the slider being edited. Partly masked vertices change less, so a smoothed mask border (see **Smooth Mask**) fades the smoothing out.
+
+| Option | Description |
+|---|---|
+| **Iterations** | How many times the smoothing is applied (default 10). |
+| **Strength** | Strength of each iteration, like the smooth brush strength (default 0.1). |
+| **Follow Shapes** | Comma-separated shapes that move with the smoothed ones, such as trim or zippers lying on them. They take the moves of the nearest smoothed vertices. With **Regex** on, these are patterns too. |
+| **Follow Radius** | How far (NIF units) a follow shape vertex can be from the smoothed shapes to move with them (default 1.5). |
+| **Keep open mesh edges in place** | On by default. Smoothing pulls open edges in, opening gaps to zippers and trim attached there. |
 
 ##### Transform Shape
 Applies movement, rotation, scaling, and/or inflation to target shapes.
@@ -339,115 +565,34 @@ Applies movement, rotation, scaling, and/or inflation to target shapes.
 | **Scale X / Y / Z** | Scale factors (1.0 = no change). |
 | **Inflate X / Y / Z** | Move each vertex along its normal by this amount per axis. Useful for making shapes slightly larger/smaller while preserving form. |
 
-##### Invert UVs
-Flips UV coordinates for target shapes.
+##### Set Geometry Properties
+Toggles geometry flags on target shapes.
 
 | Option | Description |
 |---|---|
-| **Invert U** | Flip the U (horizontal) texture coordinate. |
-| **Invert V** | Flip the V (vertical) texture coordinate. |
+| **Properties** | Add one or more property rows. Supported properties are `Skinned`, `Dynamic`, `Full Precision`, and `Sub Index`. |
 
-##### Apply Transforms
-Applies the shape-to-global transform of each target shape to its geometry and clears it afterwards, so the meshes don't effectively move. This is the same as setting the origin/rotation to 0,0,0 and the scale to 1.0 in the "Coordinates" tab of [[Shape Properties]] with the option to recalculate the geometry's coordinates enabled. Shapes without a transform are left alone.
+`Skinned` adds or removes skinning data. `Dynamic` only applies to stream 100 NIFs. `Sub Index` requires stream 130 or newer. `Full Precision` only works on editable `BSTriShape` geometry.
 
-##### Reset Transforms
-Resets all shape transforms in the project back to identity (zero translation, zero rotation, unit scale).
+##### Set Extra Data
+Sets or creates named extra data blocks on target shapes, or on the NIF root node when **Target Shapes** is empty.
 
-##### Set Base Shape
-Bakes the current slider values into the base shape geometry. After this, the shape's rest position reflects the currently applied slider values, and slider values are reset.
+| Option | Description |
+|---|---|
+| **Block Type** | `NiStringExtraData`, `NiIntegerExtraData`, `NiFloatExtraData`, or `NiBooleanExtraData`. |
+| **Name** | Extra data name. |
+| **Value** | Value text. Boolean values accept `true/false`, `yes/no`, `on/off`, or `1/0`. |
+
+If a block with the same name and type already exists, its value is updated. If the name already exists with a different type, automation logs a warning and does not create a duplicate block.
+
+##### Delete Extra Data
+Deletes named extra data blocks from target shapes, or from the NIF root node when **Target Shapes** is empty.
+
+| Option | Description |
+|---|---|
+| **Name** | Extra data name to remove. |
 
 #### Sliders
-
-##### Set Slider Values
-Sets slider values without baking them into geometry.
-
-| Option | Description |
-|---|---|
-| **Slider Names** | Comma-separated list of slider names to set. Leave empty to set all sliders. |
-| **Value** | The value to set (0% to 100%). |
-
-##### Conform Sliders
-Generates slider data for target shapes by conforming them to the reference shape's slider deformations.
-
-| Option | Description |
-|---|---|
-| **Proximity Radius** | Search radius for finding nearby reference vertices. |
-| **Max Results** | Maximum number of nearby vertices to consider. |
-| **Smooth Results** | Smooth the generated result deltas after conforming. |
-| **Smoothing Iterations** | Number of smoothing passes to run when **Smooth Results** is enabled. |
-| **Smoothing Strength** | Strength used for smoothing result deltas. |
-| **No Squeeze** | Prevent vertices from being pushed inward. |
-| **Solid Mode** | Treat the reference as a solid volume instead of a surface. |
-| **Axis X / Y / Z** | Which axes to conform along. |
-| **Fix Clipping** | Run clipping fix immediately after conforming each shape/slider delta. |
-| **Clipping Strength** | Strength percentage used by the conform-time clipping fix. |
-| **Slider Names** | Comma-separated list of specific sliders to conform. Leave empty for all non-zap/non-UV sliders. |
-
-##### Set Slider Properties
-Sets metadata and default values on existing sliders.
-
-| Option | Description |
-|---|---|
-| **Slider Names** | Comma-separated list of sliders to update. Leave empty to apply to all sliders. |
-| **Zap** | Mark matching sliders as zap sliders, or leave unchanged. |
-| **Hidden** | Mark matching sliders as hidden, or leave unchanged. |
-| **Default (Small) / Default (Big)** | Default values for regular sliders. Leave blank for no change. |
-| **Default Zapped** | Shown when **Zap** is set to **Yes**. Controls whether matching zap sliders are zapped by default. |
-
-##### Delete Slider
-Removes a slider from the project.
-
-| Option | Description |
-|---|---|
-| **Slider Names** | Comma-separated list of slider names to delete. |
-| **Regex** | If checked, treats the name as a regular expression and deletes all matching sliders. |
-
-##### Import Slider Data
-Imports slider data from files.
-
-Supported formats for single-file mode:
-- **`.osd`** — Imports all slider diffs from the OSD file, auto-mapping to shapes by target name.
-- **`.tri`** — Imports all morphs from the TRI file, auto-mapping to shapes by name. UV morphs are preserved.
-- **`.nif`** / **`.obj`** / **`.fbx`** — Computes a slider diff by comparing the file's mesh geometry against the current shape. Requires a slider name (first entry of **Slider Names**, or the filename is used). Applied to all shapes that have a matching mesh in the file.
-- **`.bsd`** — Imports binary slider data. Requires a slider name (same as above).
-
-| Option | Description |
-|---|---|
-| **File/Folder** | Path to a slider data file (`.osd`, `.bsd`, `.nif`, `.obj`, `.fbx`, `.tri`), or a folder containing them. |
-| **From Folder** | If checked, scans the folder for slider data files. For `.osd` and `.tri` files, all sliders/morphs are imported automatically (shape mapping is built into the file format). For `.nif`, `.obj`, `.fbx`, and `.bsd` files, filenames must follow the `ShapeName#SliderName.ext` naming pattern. |
-| **Merge Only** | Only import data for sliders that already exist (don't create new ones). |
-| **Slider Names** | Comma-separated list of specific sliders to import. For `.osd`/`.tri`, filters which sliders to import. For `.nif`/`.obj`/`.fbx`/`.bsd`, the first entry is used as the slider name. Leave empty to import all (`.osd`/`.tri`) or use the filename as slider name (others). |
-
-##### New Zap Slider
-Creates a zap slider that removes the **unmasked** vertices of the target shapes, so the mask marks what to keep. The automation counterpart of *Slider ▸ New Zap*.
-
-| Option | Description |
-|---|---|
-| **Slider Name** | Name of the new zap. It must not exist yet. |
-
-Shapes without any unmasked vertices are skipped.
-
-##### New Combined Slider
-Creates a new slider from the combined result of the currently applied slider values, the automation counterpart of *Slider ▸ New Combined Slider*.
-
-| Option | Description |
-|---|---|
-| **Slider Name** | Name of the new slider. It must not exist yet. |
-
-##### Clone Slider
-Creates a copy of a slider, including its data for all shapes.
-
-| Option | Description |
-|---|---|
-| **Source Slider** | Name of the slider to clone. |
-| **New Slider** | Name of the copy. It must not exist yet. |
-
-##### Negate Slider
-Inverts the morph data of the given sliders for the target shapes.
-
-| Option | Description |
-|---|---|
-| **Slider Names** | Comma-separated list of sliders to negate. |
 
 ##### Clear Slider Data
 Removes the slider morph data of the target shapes without deleting the sliders themselves.
@@ -457,79 +602,91 @@ Removes the slider morph data of the target shapes without deleting the sliders 
 | **Slider Names** | Comma-separated list of sliders to clear. Leave empty to clear every slider of the project. |
 | **Keep the slider data of masked vertices** | On by default. With a mask set, only the unmasked vertices lose their data; without one, the whole slider is cleared for the shape. |
 
-#### Bones
-
-##### Copy Bone Weights
-Copies bone weights from the reference shape to target shapes.
+##### Clone Slider
+Creates a copy of a slider, including its data for all shapes.
 
 | Option | Description |
 |---|---|
-| **Proximity Radius** | Search radius for finding nearby reference vertices. |
-| **Max Results** | Maximum number of nearby vertices to consider. |
-| **Bone List** | Comma-separated list of specific bones to copy. Leave empty for all bones. |
+| **Source Slider** | Name of the slider to clone. |
+| **New Slider** | Name of the copy. It must not exist yet. |
 
-##### Delete Bones
-Removes bones or bone weights.
-
-| Option | Description |
-|---|---|
-| **Bone Names** | Comma-separated list of bone names to delete. |
-| **From Entire Project** | If checked, deletes the bone entirely. If unchecked, only removes weights from target shapes. |
-
-##### Add Custom Bone
-Adds a new custom bone to the project.
+##### Conform Sliders
+Generates slider data for target shapes by conforming them to the reference shape's slider deformations. Leaving **Target Shapes** empty excludes the reference shape.
 
 | Option | Description |
 |---|---|
-| **Bone Name** | Name of the new bone. |
-| **Parent** | Name of the parent bone. |
-| **Translation X / Y / Z** | Position of the bone. |
-| **Rotation X / Y / Z** | Rotation of the bone. |
+| **Proximity Radius** | Search radius for finding nearby reference vertices (default 10). |
+| **Max Results** | Maximum number of nearby vertices to consider (default 10). |
+| **Smooth Results** | Smooth the generated result deltas after conforming. |
+| **Smoothing Iterations** | Number of smoothing passes to run when **Smooth Results** is enabled (default 2). |
+| **Smoothing Strength** | Strength used for smoothing result deltas (default 0.5). |
+| **No Squeeze** | Prevent vertices from being pushed inward. |
+| **Solid Mode** | Treat the reference as a solid volume instead of a surface. |
+| **Axis X / Y / Z** | Which axes to conform along. All are on by default. |
+| **Fix Clipping** | Run clipping fix immediately after conforming each shape/slider delta. |
+| **Clipping Strength** | Strength percentage used by the conform-time clipping fix (default 50). |
+| **Slider Names** | Comma-separated list of specific sliders to conform. Leave empty for all non-zap/non-UV sliders. |
 
-##### Edit Custom Bone
-Modifies an existing custom bone's transform and parent.
-
-| Option | Description |
-|---|---|
-| **Bone Name** | Name of the bone to edit (must not be a standard skeleton bone). |
-| **Parent** | New parent bone name. |
-| **Translation X / Y / Z** | New position. |
-| **Rotation X / Y / Z** | New rotation. |
-
-##### Remove Skinning
-Removes all bone weight data from target shapes. If no target shapes are specified, removes skinning from all shapes.
-
-##### Apply Pose
-Applies a loaded pose to the mesh geometry, permanently deforming it.
+##### Delete Slider
+Removes a slider from the project.
 
 | Option | Description |
 |---|---|
-| **Pose Name** | Name of the pose (must be loaded in Outfit Studio's pose list). |
+| **Slider Names** | Comma-separated list of slider names to delete. |
+| **Regex** | If checked, deletes all sliders that match the name as a regular expression (ignoring upper and lower case, anywhere in the name). The entries are joined with `, ` into one pattern, so use a single entry such as `^(Belly|Waist)$`. |
 
-##### Add Bone
-Adds bone references from the loaded skeleton to every shape of the project, the automation counterpart of *Bones ▸ Add Bone*. Unlike **Add Custom Bone**, this only references bones that already exist in the skeleton.
-
-| Option | Description |
-|---|---|
-| **Bone Names** | Comma-separated list of bone names. Names that are not in the loaded skeleton are skipped with a warning. |
-
-##### Transfer Selected Weights
-Copies bone weights vertex by vertex from the reference shape, the automation counterpart of *Bones ▸ Transfer Selected Weights*. Unlike **Copy Bone Weights**, which searches for nearby reference vertices, this needs the target shape to have the same vertex count as the reference.
+##### Negate Slider
+Inverts the morph data of the given sliders for the target shapes.
 
 | Option | Description |
 |---|---|
-| **Bone Names** | Comma-separated list of bones to transfer. Leave empty to transfer every bone of the reference. |
-| **Keep the weights of masked vertices** | On by default. The mask acts as a per-vertex blend factor: fully masked vertices keep the weights they already have. |
+| **Slider Names** | Comma-separated list of sliders to negate. |
 
-Leaving **Target Meshes** empty excludes the reference shape. Shapes with a different vertex count are skipped with a warning.
-
-##### Set Bone Transform
-Recalculates one of a bone's two transforms from the other one, the automation counterpart of *Bones ▸ Set Bone as Skin / Set Bone as Node*.
+##### Rigidify Parts
+Makes the unmasked parts of the target shapes follow sliders without bending, e.g. buckles, gems and armor plates, like *Slider ▸ Rigidify Parts*. Mask everything else first. Masked vertices keep their morph, partly masked ones blend. The reference is never changed, and zap and UV sliders are skipped.
 
 | Option | Description |
 |---|---|
-| **Bone Names** | Comma-separated list of bones to recalculate. |
-| **Mode** | *Set bone as skin* derives the skin-to-bone transform from the node transform, *set bone as node* does the opposite. |
+| **Slider Names** | Comma-separated list of sliders to rigidify. Leave empty for every slider with data on the target shapes. |
+| **Mode** | *Each part moves and turns, keeping its size* (the default), *Each part moves, turns and scales evenly*, or *All unmasked vertices of a shape move as one part*. |
+| **Clearance** | Moves each part out as a whole where it would sink into the reference with the slider at 100, keeping it this far outside (e.g. 0.02). Leave empty to leave the parts where the fit puts them. |
+| **Max. Part Vertices** | Parts with more vertices keep bending with the morph, e.g. the cloth next to small clasps. 0 (the default) for no limit. |
+| **Max. Part Length** | Parts longer than this along their longest side keep bending with the morph, e.g. wires and chains. 0 (the default) for no limit. |
+
+##### New Combined Slider
+Creates a new slider from the combined result of the currently applied slider values, the automation counterpart of *Slider ▸ Coalesce sliders*.
+
+| Option | Description |
+|---|---|
+| **Slider Name** | Name of the new slider. It must not exist yet. |
+
+##### New Zap Slider
+Creates a zap slider that removes the **unmasked** vertices of the target shapes, so the mask marks what to keep. The automation counterpart of *Slider ▸ New Zap Slider*.
+
+| Option | Description |
+|---|---|
+| **Slider Name** | Name of the new zap. It must not exist yet. |
+
+Shapes without any unmasked vertices are skipped.
+
+##### Set Slider Values
+Sets slider values without baking them into geometry.
+
+| Option | Description |
+|---|---|
+| **Slider Names** | Comma-separated list of slider names to set. Leave empty to set all sliders. |
+| **Value** | The value to set (0% to 100%, default 100). |
+
+##### Set Slider Properties
+Sets metadata and default values on existing sliders.
+
+| Option | Description |
+|---|---|
+| **Slider Names** | Comma-separated list of sliders to update. Leave empty to apply to all sliders. |
+| **Zap** | Mark matching sliders as zap sliders, or leave unchanged. |
+| **Hidden** | Mark matching sliders as hidden, or leave unchanged. |
+| **Default (Small) / Default (Big)** | Default values (0-100) for regular sliders. Leave blank for no change. |
+| **Default Zapped** | Shown when **Zap** is set to **Yes**. Controls whether matching zap sliders are zapped by default. |
 
 #### Shaders
 
@@ -552,52 +709,23 @@ Sets one or more texture slots on target shapes.
 
 Only shapes with a `BSShaderTextureSet`-capable shader, and only slots valid for the current NIF version, are updated.
 
-#### Saving & Exporting
-
-##### Save Project
-Saves the current project as a BodySlide slider set.
-
-| Option | Description |
-|---|---|
-| **Display Name** | Name shown in BodySlide. |
-| **Slider Set File** | Path to the `.osp` project file. |
-| **Output File** | The game output `.nif` filename. |
-| **Output Data Path** | The game data path for the output. |
-| **Shape Data Folder** | Folder for shape data files (`.osd` and base `.nif`). |
-| **Shape Data File** | The base shape data filename. |
-| **Generate Weights** | Create `_0.nif` and `_1.nif` weight variants. |
-| **Copy Reference** | Include the reference shape in the output. |
-
-**Batch-specific options** (only relevant in Slider Sets batch mode):
-
-| Option | Description |
-|---|---|
-| **Use original project** | Instead of using manual settings, reads the save fields from the original slider set being processed. |
-| **Replace From / To** | After loading original settings, replace all occurrences of one string with another in the output fields. Useful for redirecting output paths. |
-| **Suffix** | Append a suffix to the display name, shape data folder, and slider set filename. |
-| **Copy reference from project** | Only copy the reference shape if the loaded project had one. Automatically enabled when "Use original project" is checked. |
-| **Ref shape names** | Comma-separated list of shape names. Only copy the reference if its name matches one of these. Leave empty to match any reference shape. |
-
-##### Export File
-Exports the project to a file.
-
-| Option | Description |
-|---|---|
-| **File Path** | Output path. Supported formats: `.nif`, `.obj`, `.fbx`, `.osd`, `.tri`. For `.osd` and `.tri`, the slider data (morphs) is exported rather than mesh geometry. In batch mode with a folder-type path, the original filename is used. |
-| **Include Reference** | Include the reference shape in the export (NIF only). |
-| **Prefix** | Prepend this text to the output filename. |
-| **Suffix** | Append this text to the output filename (before extension). |
-
-**Batch-specific option:**
-
-| Option | Description |
-|---|---|
-| **Use original file path** | Export directly to the path of the file that was loaded by the batch, overwriting it. |
-
 #### Masks
 
 ##### Clear Mask
-Clears the current vertex mask on target shapes. Uses **Target Meshes** to choose which shapes to clear.
+Clears the current vertex mask on target shapes. Uses **Target Shapes** to choose which shapes to clear.
+
+##### Grow/Shrink Mask
+Moves the mask border of the target shapes outwards or inwards, like the *Tool ▸ Mask More/Mask Less* menu items.
+
+| Option | Description |
+|---|---|
+| **Mode** | *Grow* extends the mask, *Shrink* pulls it back. |
+| **Iterations** | How many times the border is moved by one ring of vertices (default 1). |
+
+Each iteration first masks or unmasks the welded duplicates of the border vertices and only moves a full ring when there are none left, so the first iteration on a fresh mask usually only closes UV seams.
+
+##### Invert Mask
+Inverts the mask of the target shapes: fully masked vertices become unmasked and the other way around.
 
 ##### Load Mask
 Loads a vertex mask from a mask file and applies it to target shapes.
@@ -607,47 +735,8 @@ Loads a vertex mask from a mask file and applies it to target shapes.
 | **Mask File** | Path to the mask file. |
 | **Mask Name** | Name of the mask within the file. Must match the file's stored mask name. |
 
-##### Save Mask
-Writes the current mask of the target shapes into a named entry of an XML mask file, ready to be read back by **Load Mask**.
-
-| Option | Description |
-|---|---|
-| **Mask File** | Path of the file to write. Relative paths are resolved against the project folder; missing folders are created. |
-| **Mask Name** | Name of the entry inside the file. An entry of the same name is replaced. |
-| **Keep the other entries of an existing file** | On by default. Turn it off to overwrite the file with just this entry. |
-
-##### Invert Mask
-Inverts the mask of the target shapes: fully masked vertices become unmasked and the other way around.
-
-##### Grow/Shrink Mask
-Moves the mask border of the target shapes outwards or inwards, like the *Mask ▸ Grow/Shrink Mask* menu items.
-
-| Option | Description |
-|---|---|
-| **Mode** | *Grow* extends the mask, *Shrink* pulls it back. |
-| **Iterations** | How many times the border is moved by one ring of vertices. |
-
-Each iteration first masks or unmasks the welded duplicates of the border vertices and only moves a full ring when there are none left, so the first iteration on a fresh mask usually only closes UV seams.
-
-##### Mask Weighted Vertices
-Replaces the mask of the target shapes with the vertices that have a weight greater than zero for any of their bones. Everything else becomes unmasked.
-
-##### Mask Bone-Weighted Vertices
-Same as above, but only for the given bones.
-
-| Option | Description |
-|---|---|
-| **Bone Names** | Comma-separated list of bones whose weighted vertices are masked. |
-
-##### Mask Slider-Affected Vertices
-Replaces the mask of the target shapes with the vertices that the given slider has morph data for.
-
-| Option | Description |
-|---|---|
-| **Slider Name** | Name of the slider to read the affected vertices from. |
-
 ##### Mask Asymmetric
-Masks everything **except** the asymmetric parts of the target shapes, so the steps that follow only work on those. This matches *Shape ▸ Symmetry ▸ Mask Asymmetric Vertices/Triangles*, where the mask protects the symmetric part of the mesh.
+Masks everything **except** the asymmetric parts of the target shapes, so the steps that follow only work on those. This matches *Shape ▸ Mask Symmetric Vertices* and *Mask Symmetric Triangles*, where the mask protects the symmetric part of the mesh.
 
 | Option | Description |
 |---|---|
@@ -658,6 +747,61 @@ Masks everything **except** the asymmetric parts of the target shapes, so the st
 | **Bone weights (all bones)** | Vertex pairs whose weights do not mirror, for any bone pair. |
 
 Like the menu items, this step only ever adds to the mask — it never unmasks anything, so it narrows an existing mask instead of replacing it.
+
+##### Mask Box
+Masks the vertices of the target shapes that are inside a box, as the shapes are shown at that moment (with the current slider values).
+
+| Option | Description |
+|---|---|
+| **Min X / Y / Z** | Lower bounds of the box in NIF units (+X right, +Y front, +Z up). Default -100000. |
+| **Max X / Y / Z** | Upper bounds of the box. Default 100000. |
+| **Keep the mask outside the box** | Leave the mask of the vertices outside the box as it is instead of unmasking them. Off by default. |
+
+With the default bounds, the box masks the whole shape.
+
+##### Mask Covered Vertices
+Masks the vertices of the target shapes that the cover shapes cover along the vertex normal, and unmasks the others. With **Target Shapes** empty, it works on the reference, so it finds the part of the body that an outfit hides. Invert the mask and add a zap slider (**New Zap Slider**) to hide what's covered.
+
+| Option | Description |
+|---|---|
+| **Cover Shapes** | Comma-separated shapes that cover the target shapes. Leave empty for every outfit shape that isn't a target. |
+| **Outside** | How far in front of a vertex (NIF units) the covering surface may be (default 2.0). |
+| **Inside** | How far behind a vertex (NIF units) the covering surface may be, where it sinks in (default 1.0). |
+
+A zap removes every triangle that touches a zapped vertex, so grow the mask a step or two after inverting it to keep the zapped area inside the outfit.
+
+##### Mask Bone-Weighted Vertices
+Same as **Mask Weighted Vertices**, but only for the given bones.
+
+| Option | Description |
+|---|---|
+| **Bone Names** | Comma-separated list of bones whose weighted vertices are masked. |
+
+##### Mask Slider-Affected Vertices
+Replaces the mask of the target shapes with the vertices that the given slider has morph data for, like *Slider ▸ Mask Affected Vertices*.
+
+| Option | Description |
+|---|---|
+| **Slider Name** | Name of the slider to read the affected vertices from. |
+
+##### Mask Weighted Vertices
+Replaces the mask of the target shapes with the vertices that have a weight greater than zero for any of their bones, like *Shape ▸ Mask Weighted Vertices*. Everything else becomes unmasked.
+
+##### Save Mask
+Writes the current mask of the target shapes into a named entry of an XML mask file, ready to be read back by **Load Mask**.
+
+| Option | Description |
+|---|---|
+| **Mask File** | Path of the file to write. Relative paths are resolved against the project folder; missing folders are created. |
+| **Mask Name** | Name of the entry inside the file. An entry of the same name is replaced. |
+| **Keep the other entries of an existing file** | On by default. Turn it off to overwrite the file with just this entry. |
+
+##### Smooth Mask
+Smooths the mask of the target shapes, so a hard mask border becomes a gradient. Fixes and smoothing on the unmasked area then blend into their surroundings.
+
+| Option | Description |
+|---|---|
+| **Iterations** | How many times the mask is smoothed (default 1). |
 
 #### Nodes
 
@@ -676,7 +820,7 @@ Defines a `{{KEY}}` placeholder for the steps that follow.
 | **Name** | Name of the variable, without the curly braces. |
 | **Value** | Value to substitute. Placeholders of variables that are already known are resolved first, so variables can be built from other variables. |
 
-The placeholder variables from the collapsible section at the bottom of the dialog are substituted once before the run, so a name that is already defined there has been replaced everywhere by the time the step executes and cannot be overridden — the step logs a warning in that case. In batch mode the runtime variables are reset for every file or slider set.
+The placeholder variables from the collapsible section of the dialog are substituted once before the run, so a name that is already defined there has been replaced everywhere by the time the step executes and cannot be overridden — the step logs a warning in that case. In batch mode the runtime variables are reset for every file or slider set.
 
 ##### Log Message
 Writes a message to the automation log.
@@ -692,6 +836,7 @@ Writes a message to the automation log.
 
 - Use **placeholder variables** to make scripts reusable. For example, define `{{OUTPUT}}` as your output folder and reference it in export paths.
 - In batch mode, combine `{{BATCH_NAME}}` with custom variables to build dynamic paths: `{{OUTPUT}}/{{BATCH_NAME}}_modified.nif`.
-- Use the **Regex** option on target meshes to apply a step to shapes matching a pattern, e.g. `Body|Hands|Feet`.
+- Use the **Regex** option on target shapes to apply a step to shapes matching a pattern, e.g. `^(Body|Hands|Feet)$`, or `.*` for every outfit shape.
 - Steps that fail show the step's **Note** in the error dialog — use notes to remind yourself what each step does.
 - The **Execute Selected** right-click option is useful for testing individual steps before running the full script.
+- AI agents can run the same steps through the [[MCP server|MCP Server for AI agents]] (`run_steps`), with the step and field names of the saved XML.
