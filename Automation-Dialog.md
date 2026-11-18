@@ -68,6 +68,7 @@ The exit code tells you how the run went:
 | 5 | The batch checklist was cancelled. |
 | 6 | Nothing was selected in the batch checklist. |
 | 7 | The positional arguments resolved to no files or slider sets. |
+| 9 | The script couldn't be read. |
 | 10 | At least one step failed, a batch file or slider set couldn't be loaded, or the run was cancelled. |
 
 See [[Command‐line arguments]] for the other options.

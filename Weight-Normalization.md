@@ -2,9 +2,9 @@
 
 For skinned meshes in NIFs, the bone weights of every vertex must add up to a factor of 1. In addition, at most four bones may have weights on a single vertex.
 
-When a NIF file is saved, Outfit Studio keeps the four strongest bone influences on each vertex and throws out the rest. The kept weights are divided by the total weight of all of the vertex's bones, including the ones thrown out. A vertex with at most four bones therefore saves with weights that add up to exactly 1, but a vertex with more bones saves with weights that add up to less than 1. Live normalization and weight copy make the weights add up to 1, but they don't limit the number of bones, so keep vertices at four bones or fewer for their saved weights to add up to 1.
+When a NIF file is saved, Outfit Studio keeps the four strongest bone influences on each vertex and throws out the rest. The kept weights are scaled so they add up to 1 again. Live normalization and weight copy make the weights add up to 1, but they don't limit the number of bones, so the weights of a vertex with more than four bones change when it's saved. Keep vertices at four bones or fewer to save the weights as you painted them.
 
-Shapes with `NiSkinData` (older games such as Skyrim LE and Fallout 3) store the weights as they are, without normalizing them. Their skin partitions keep the four strongest weights of each vertex, also without normalizing them.
+Shapes with `NiSkinData` (older games such as Skyrim LE and Fallout 3) store the weights in it as they are, without normalizing them. Their skin partitions keep the four strongest weights of each vertex, scaled so they add up to 1.
 
 Starfield stores the number of bones per vertex in each mesh file, from 1 to 8 in the game's own meshes. Outfit Studio keeps the number of the mesh file a shape was loaded from, and uses 4 for shapes that didn't have one, such as imported or newly skinned shapes. The strongest bone influences up to that number are kept and scaled the same way.
 
