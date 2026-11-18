@@ -4,20 +4,23 @@
 
 ```
 BodySlide [--groupbuild <groups>] [--build <outfits>] [--filter <filter>] [--regexfilter]
-          [--targetdir <path>] [--preset <name|file>] [--trimorphs] [--preview <files>]
+          [--targetdir <path>] [--preset <name|file>] [--trimorphs] [--conformaddons] [--quiet]
+          [--preview <files>]
 ```
 
 ### Options
 
 | Short | Long | Type | Description |
 |-------|------|------|-------------|
-| `-gbuild` | `--groupbuild` | `string` | Comma-separated list of group names to build on launch. When specified, BodySlide performs a batch build and exits. |
-| `-b` | `--build` | `string` | Outfit(s) to build on launch, given by name. A single name, or several separated by `,`, `;` or `|`. Names are matched case-insensitively. |
+| `-gbuild` | `--groupbuild` | `string` | Comma-separated list of group names to build on launch. Group names must match exactly, including case. When specified, BodySlide performs a batch build and exits. |
+| `-b` | `--build` | `string` | Outfit(s) to build on launch, given by name. A single name, or several separated by `,`, `;` or `|`. Names are matched case-insensitively. An add-on that is built together with its base project builds that project. |
 | `-f` | `--filter` | `string` | Builds every outfit matching the filter, exactly like typing it into the outfit filter box. Case-insensitive substring by default. |
 | `-regex` | `--regexfilter` | switch | Treats the value of `--filter` as a case-insensitive regular expression, like enabling "Regular Expression" in the outfit filter box's context menu. |
-| `-t` | `--targetdir` | `string` | Output directory for the build. Defaults to the configured game data path. A path separator is appended automatically if missing. |
+| `-t` | `--targetdir` | `string` | Output directory for the build. Defaults to the output path of the settings, or the game data path when no output path is set. A path separator is appended automatically if missing. |
 | `-p` | `--preset` | `string` | Preset to select on launch, to use for the build when combined with `--groupbuild`, `--build` or `--filter`, or to apply in preview mode when combined with `--preview`. Either a preset name or the path to a preset XML file, optionally followed by `?` and the name of one of its presets. See [Preset Selection](#preset-selection) for details. Defaults to the last used preset. |
 | `-tri` | `--trimorphs` | switch | Enables tri morph output for the build. |
+| `-conformaddons` | `--conformaddons` | switch | Conforms the sliders of the body's add-ons to outfits that don't have them, like the "Conform Add-on Sliders" checkbox. Command-line builds ignore the checkbox and its setting, so without this switch add-on sliders aren't conformed. |
+| `-q` | `--quiet` | switch | Builds without dialogs. Outputs that several outfits write take the saved choice, else the outfit last built to that output, else the first outfit, and the choice isn't saved. Failures and missing permissions are only written to the log. |
 | `-preview` | `--preview` | `string` | Comma-, semicolon-, or pipe-separated list of file paths (`.nif` or `.osp`) to open in preview mode. When specified, BodySlide opens a preview window directly without showing the main frame. See [Preview Mode](#preview-mode) for details. |
 
 ### Usage Examples
@@ -50,6 +53,11 @@ BodySlide --filter "Vtaw Wardrobe 5 - Dress"
 **Build every outfit matching a regular expression:**
 ```
 BodySlide --filter "^Vtaw Wardrobe 5 - (DoS Boots|High Heels) \(CBBE SE\)$" --regexfilter
+```
+
+**Build a group without any dialogs, with the sliders of the body's add-ons conformed to its outfits:**
+```
+BodySlide --groupbuild "CBBE" --conformaddons --quiet
 ```
 
 **Build the outfits of a group whose names match a filter:**
@@ -150,9 +158,14 @@ so an outfit can be built without matching the filter. Outfits selected more tha
 built once, and the build order always follows the order the slider sets were loaded in.
 
 As in a GUI batch build, outfits that write to the same output file are resolved through the saved
-`BuildSelection.xml`, so losing choices are skipped. Outfit names that don't exist, filters that
-match nothing, and invalid regular expressions are written to the log and listed in the failure
-dialog at the end; the remaining outfits are still built.
+`BuildSelection.xml`, so losing choices are skipped. Where no choice was saved, the outfit that was
+last built to that output wins. Conflicts that are still open show the same selection dialog as in
+the GUI, unless `--quiet` is given. Outfit names that don't exist, filters that match nothing, and
+invalid regular expressions are written to the log and listed in the failure dialog at the end
+(only the log with `--quiet`); the remaining outfits are still built.
+
+Builds to the output folder are recorded in `BuildSelection.xml`, the same as builds from the GUI
+(see [[BodySlide main window]]). Builds to a different `--targetdir` aren't recorded.
 
 ### Notes
 
@@ -160,6 +173,8 @@ dialog at the end; the remaining outfits are still built.
 - The `--preview` option is mutually exclusive with normal operation; the main BodySlide window is not shown.
 - The `--targetdir` option is only meaningful when used with `--groupbuild`, `--build` or `--filter`.
 - The `--regexfilter` switch only affects `--filter`. It's independent of the "Regular Expression" setting saved from the GUI.
+- The `--conformaddons` switch only affects command-line builds. Sliders that an add-on keeps off outfits ("No Auto-Conform") still work on an outfit's body shape without it. See [[Base projects and add-ons]].
+- On Windows, BodySlide also accepts `/` instead of `-` in front of options.
 - Without `--groupbuild`, `--preset` selects the preset in the main window and applies it to the sliders and the preview. It only replaces the last used preset for that launch; if the preset isn't available for the currently selected outfit/body, the last used preset is kept and a warning is written to the log.
 - Combined with `--preview`, `--preset` is applied to the previewed slider sets. It's ignored for plain `.nif` files, which have no sliders. If the preset isn't available for the loaded sets, the first preset of the list is used and a warning is written to the log.
 
@@ -179,7 +194,7 @@ OutfitStudio [--project <name>] [--single-instance <yes|no>] [--automation <scri
 | `-single` | `--single-instance` | `string` | Force single-instance behavior. `yes` sends files to an already-running instance; `no` always opens a new instance. If omitted, the application uses its default/configured behavior. |
 | `-a` | `--automation` | `string` | Run an automation script by name (without the `.xml` extension) in headless mode. |
 | | `--mcp` | switch | Start the MCP server that lets AI agents control Outfit Studio. See [[MCP Server for AI agents]]. |
-| | `--mcp-port` | `number` | Port of the MCP server, instead of the one in the settings (default 47823). Only used together with `--mcp` or when the server is turned on in the settings. |
+| | `--mcp-port` | `number` | Port of the MCP server, instead of the one in the settings (default 47823). Only used together with `--mcp` or when the server is turned on in the settings; alone it doesn't start the server. |
 | | *(positional)* | `string` | One or more file paths to open. Multiple files can be specified. When `--automation` is used, these become batch inputs for batch-mode scripts instead. |
 
 ### Usage Examples
@@ -226,3 +241,5 @@ OutfitStudio --mcp --mcp-port 47824
 - The `--project` option specifies which project within the loaded files to select.
 - When `--automation` is used, positional arguments are treated as batch inputs: file paths or directories for **Folder Scan**, or slider set project names for **Slider Sets**.
 - Non-batch automation scripts ignore positional arguments.
+- `--automation` runs without the window and exits when the script is done, so `--mcp` has no effect with it. See [[Automation Dialog]] for the exit codes.
+- Outfit Studio only accepts `-` and `--` in front of options.
