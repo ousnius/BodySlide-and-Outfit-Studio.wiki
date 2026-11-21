@@ -1,3 +1,48 @@
+## 6.2.0
+Weight painting got an overhaul: the smooth brush blends all bones and keeps going over the same area, weights stay normalized and a Normalize button cleans up a whole shape at once.
+
+A preset row above Outfit Studio's slider list switches between presets and their low and high weights in one click (Ctrl+P), and BodySlide remembers what was last built to each output.
+
+### New Features:
+- **OS (Outfit Studio):** Added a preset row under the slider filter: pick a preset, switch between its Low and High weight or turn it Off. Ctrl+P toggles between Off and the last weight. The slider in edit mode keeps its value.
+- **OS:** Bones can be picked in the viewport: shown bones highlight on hover, clicking selects them with any tool, Ctrl+click toggles them, and right-clicking opens the bone menu at the cursor to add child bones. All selected bones are drawn, not just the active one.
+- **OS:** Added Duplicate, Duplicate Mirrored and Mirror on X Axis to the bone menu for custom bone chains, with find/replace and suffix renaming and a new parent. Added the Duplicate Bones and Mirror Bones automation steps.
+- **OS:** Added a Normalize button for weights: each vertex of the selected shapes keeps its largest weights up to the shape's bones per vertex, scaled to add up to 1. Masked vertices are kept.
+- **OS:** Added toggles for vertex colors (Shift+V, now on by default) and skin, hair and face tints (Shift+T). Wireframe, lighting, textures, vertex colors and tints have toggle buttons at the end of the vertical toolbar.
+- **OS:** Starfield shapes are saved with as many bones per vertex as their vertices need, from 1 to 8, instead of the loaded count or 4. Shape Properties can lock a shape to fewer.
+- **BS (BodySlide):** Builds are recorded per output: the outfit, preset, time and changed slider values. A label next to the output path shows how it was built, and the outfit last built to an output is the default conflict choice.
+- **BS:** The batch build dialog is a list with Built, Modified, Preset and Built Instead columns and "Select Built" / "Select Not Built With This Preset" buttons.
+- **General:** Add-ons can list more than one base project, so outfits made with any of a body's projects (e.g. the SliderSets project and its RefTemplates copies) get the sliders of its add-ons. Older versions only read the first one.
+- **General:** Add-on sliders can be kept off outfits with the new No Auto-Conform option in Slider Properties. BodySlide still applies them to the body shape of outfits.
+- **OS:** Added the "Sliders: Rigidify Parts" automation step. Slider > Rigidify Parts works on all checked sliders when no slider is in edit mode.
+- **OS:** Added MCP tools for SMP hair physics: making bone chains from the mesh, writing the physics XML from profiles and simulating it to find bones that explode, sag or jitter. Also MCP tools for duplicating and mirroring bones.
+
+### Improvements:
+- **OS:** The smooth weight brush smooths the other unlocked bones along with the active one, so weights stay normalized without sharp edges. Accumulate Smoothing (in the brush settings) lets the weight and mask smoothing brushes keep smoothing over the same area.
+- **OS:** With Normalize Weights Live on, painting a vertex without other weights gives it the full weight, and the erase brush normalizes the vertices it changed when the stroke ends instead of growing the other bones with each dab.
+- **OS:** Toolbar icons are now SVGs and stay sharp at any display scale.
+- **OS:** Added "Set for all" buttons to the Bad Bones dialog and made it wider.
+- **OS:** Separate Vertices moved to Ctrl+Shift+X, as Shift+S is used to resize the brush.
+- **OS:** Add From Skeleton opens with the parent bone expanded and skips bones the project already has. Deleting a bone keeps its node while it has child nodes.
+- **OS:** Saving and exporting ask for the cloth data again, as a single choice with a sensible default. Outfits that copied the physics bones of a body keep its cloth.
+- **OS:** Updated the FBX SDK to 2020.3.11.
+- **BS:** The outfit and preset lists search by typed prefix whether they're open or closed, keeping favorites first.
+- **General:** Saved vertex weights stay normalized when weaker bones are dropped.
+
+### Fixes:
+- **General:** Fixed the Project Path setting being ignored when the application folder has a SliderSets folder.
+- **OS:** Fixed separating, duplicating and restoring shapes mixing up or losing bone weights after bones were added or removed, and undoing a shape delete losing weight edits.
+- **OS:** Fixed changing the reference shape making a body's slider data local, so BodySlide and add-ons no longer knew the body. Saving as another project now takes over the saved data folder.
+- **OS:** Fixed loading the add-ons of a reference skipping sliders the outfit already has.
+- **OS:** Fixed a crash loading Starfield shapes with more vertex colors than vertices, and LOD triangle lists going stale when inserting or deleting vertices (also repaired in files from older versions).
+- **OS:** Fixed regex target patterns of automation steps matching the reference, and "Copy reference shape into output" turning off after saving without a reference.
+- **OS:** Fixed automation clearing a project but still writing the cloth data and physics links of the files loaded before, and headless automation not stopping when the script can't be read.
+- **OS:** Fixed Pack Projects: Invert Selection still packing unchecked projects, a leftover temporary project file, an error with short slider data file names and doubled separators in archives on Linux.
+- **OS:** Fixed Ctrl+Space not entering slider edit mode and the transform dialogs leaving extra previews and undo steps behind with mirroring.
+- **OS:** Fixed wizards and several dialogs opening off-center, and XRC errors being logged for some dialogs.
+- **BS:** Fixed crashes hovering the sliders with nothing focused (Linux) and generating a normal map for outfits without a CBBE preview shape.
+- **BS:** Fixed `--quiet` still showing the missing game data path dialogs, and batch builds not removing old body TRI files on non-ASCII paths.
+
 ## 6.1.0
 AI assistants can now drive Outfit Studio to convert, fit and fix outfits, and measure the result.
 
