@@ -81,7 +81,9 @@ Or put it into a `.mcp.json` file in the folder you start Claude Code in:
 }
 ```
 
-Type `/mcp` in Claude Code to see whether it's connected, and to reconnect after you started or restarted Outfit Studio. The VS Code extension and Claude Code in the desktop app use the same settings.
+Type `/mcp` in Claude Code to see whether it's connected, and to reconnect after you started or restarted Outfit Studio.
+
+The VS Code extension and the **Code** tab of the Claude desktop app use the same settings. The desktop app itself can't add the server, though: its **+** menu and **Connectors** only add connectors, and Claude reaches those from Anthropic's servers on the internet over HTTPS, not from your computer. A connector can't reach `http://127.0.0.1`. Add the server with the `claude mcp add` command above, or write it into `.mcp.json` (or `~/.claude.json`, `%USERPROFILE%\.claude.json` on Windows, for every folder) by hand. The desktop app then picks it up in its local Code sessions.
 
 ### Codex
 Add the server once:
