@@ -120,7 +120,7 @@ The repository also has a hand-maintained `BS_OS.sln` with `BodySlide.vcxproj`, 
 
 ```text
 ..\wxWidgets            (static build, lib\vc_x64_lib)
-..\FBX SDK\2020.3.7     (Outfit Studio only)
+..\FBX SDK\2020.3.11    (Outfit Studio only)
 ..\bullet3\install      (see "Building Bullet from source" below)
 ```
 
